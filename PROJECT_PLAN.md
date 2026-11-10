@@ -4,6 +4,23 @@ Güncelleme: 11 Kasım 2026. Kullanıcı kararları: [PROJECT_CONTEXT.md](PROJEC
 
 Aşama sırası kullanıcı kararıdır. Aşağıdaki ekran ayrıntıları, teknik yaklaşım ve kontrol senaryoları asistan önerisidir. Kullanıcı önerilen teknoloji setini denemeyi kabul etti. İlk Windows yerel prototipi geliştirildi; sonraki aşamalar henüz uygulanmadı. Çalıştırma bilgileri README.md içindedir.
 
+## İlerleme özeti ve sıradaki işler
+
+Bu dosya projenin ana ilerleme kaydıdır. İlk prototipin ayrıntılı görev ve test kaydı [uygulama planında](docs/superpowers/plans/2026-11-11-desktop-prototype.md) tutulur.
+
+- [x] İlk Windows masaüstü prototipi, paketleme ve yerel testler.
+- [x] Kaynak kodunun private GitHub deposuna gönderilmesi.
+- [ ] Kullanıcının çalışan masaüstü prototipini denemesi ve geri bildirim vermesi.
+- [ ] Geri bildirime göre gerekli düzeltmelerin belirlenmesi ve uygulanması.
+- [ ] QR müşteri web sitesi ve ortak sunucu/veritabanı entegrasyonu.
+- [ ] Telefondan verilen siparişin masaüstü ve mutfakta uçtan uca denenmesi.
+- [ ] Android garson uygulaması ve mobil bildirimler.
+- [ ] Kamera entegrasyonu ve olay bazında doğrulama.
+
+**Hemen sıradaki adım:** Kullanıcı masa kartlarını, yazı boyutlarını, açık/koyu temayı, sipariş ekleme ve mutfak–servis akışını, otomatik atamayı ve personel onayı seçeneğini değerlendirecek. Geri bildirim henüz alınmadı; gerekli düzeltmeler bu değerlendirmeden sonra belirlenecek.
+
+**Bu güncellemenin kapsamı:** Kullanıcı sonraki adımların belirlenmesini, belgelere işlenmesini ve Git ile gönderilmesini istedi. QR, sunucu, mobil veya kamera geliştirmesi başlatılmadı. Sonraki uygulama çalışması için yeni geliştirme talimatı beklenir.
+
 ## 1. Windows masaüstü uygulaması
 
 **Durum: ilk yerel prototip tamamlandı ve Windows paketi test edildi.** Masalar, Siparişler, Mutfak, Garsonlar ve Ayarlar aynı uygulamada bulunuyor. Örnek siparişler yerelde oluşturuluyor; canlı QR entegrasyonu yok.
@@ -22,6 +39,16 @@ Dokuz mantık testi, üretim derlemesi ve masaüstü/paket testleri geçti. Tema
 
 Next.js muhtemel tercih. Tek sitede işletme ve masaya göre ortak menü/sipariş sayfası önerilir. Menü, sepet, sipariş ve garson çağırma akışları hazırlanır. İlk denemelerde QR erişimi açık; kamera doğrulaması yok.
 
+Planlanan teknoloji yönü **Next.js + TypeScript ve Supabase/PostgreSQL**. Hesap, dağıtım ortamı ve gerçek servis kurulumu henüz yapılmadı. Başlamadan önce ortak veri yapısı, personel erişim yetkileri ve işletmelerin verilerinin ayrılması netleştirilecek.
+
+Bu aşamanın hedeflenen akışı:
+
+1. QR kod ilgili restoran ve masanın menüsünü açar.
+2. Müşteri ürünleri sepete ekleyip sipariş verir.
+3. Sipariş ortak sunucu üzerinden doğru masa bilgisiyle Windows uygulamasına ulaşır.
+4. Restoranın ayarına göre doğrudan mutfağa veya önce personel onayına gider.
+5. Garson çağır isteği sisteme kaydedilir; telefona bildirim gönderilmesi Android aşamasında eklenir.
+
 Ortak sunucu/veritabanı en geç bu aşamada bağlanır. Fiyat, masa, restoran ve sipariş kuralları sunucuda doğrulanmalıdır. Açık müşteri erişimi personel erişimini veya işletmelerin veri ayrımını kaldırmaz.
 
 İnternet kesildiğinde yeni işlem yapılmayacak. Önerilen davranış: bağlantı uyarısı, işlem düğmelerini durdurma ve yeniden bağlanınca sunucudaki durumu okuma. Sonucu belirsiz bir isteğin başarılı veya başarısız olduğu varsayılmamalı; çift sipariş önlenmeli. Çevrimdışı işlem kuyruğu kapsamda değil.
@@ -31,6 +58,8 @@ Ortak sunucu/veritabanı en geç bu aşamada bağlanır. Fiyat, masa, restoran v
 **Durum: web ve sunucu entegrasyonu bekleniyor.** Yerel masaüstü testleri bu aşamanın tamamlandığı anlamına gelmez.
 
 Mobil uygulamaya geçmeden QR → sipariş → restoran ayarı → mutfak akışı denenir. İki farklı masadan sipariş, doğrudan/onaylı mutfak akışı, otomatik atama, çift gönderim, bağlantı kaybı ve yeniden bağlanma kontrol edilir. Mobil teslim henüz uygulanmadıysa garson çağrıları bu aşamada yalnızca kaydedilmiş olarak gösterilir.
+
+**Önerilen tamamlanma ölçütü:** Gerçek telefondan QR ile verilen sipariş doğru restoran ve masaya düşer; hem doğrudan hem personel onaylı yönlendirme denenir ve sipariş masaüstü–mutfak akışında servis edildi durumuna kadar tamamlanır. Bu akış doğrulandıktan sonra Android garson uygulamasına geçilir.
 
 ## 4. Android garson uygulaması
 

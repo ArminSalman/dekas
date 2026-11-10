@@ -56,6 +56,14 @@ Sunucu sağlayıcısının gerçek kurulumu; kalıcı otomatik atama kuralları;
 
 İlk görüşmeler yalnızca fikir ve not kapsamındaydı. Kullanıcı daha sonra önerilen teknoloji setini denemeyi kabul etti, oluşturulan açık/koyu arayüz görselini beğendi ve ilk prototipin geliştirilmesini açıkça istedi. Güncel yetki ilk Windows masaüstü prototipini kapsar; sonraki QR, mobil ve kamera aşamalarının tamamlandığı anlamına gelmez.
 
+## Sonraki çalışma için bağlam
+
+Ana ilerleme kaydı `PROJECT_PLAN.md` dosyasıdır. Sıradaki adım, kullanıcının çalışan masaüstü prototipini değerlendirip geri bildirim vermesi; ardından gerekli düzeltmelerin belirlenmesidir. Değerlendirme masa kartları, yazı boyutları, temalar, sipariş–mutfak–servis akışı, otomatik atama ve personel onayı seçeneğini kapsar. Çalışan prototip için kullanıcı geri bildirimi henüz alınmadı.
+
+Bundan sonraki geliştirme aşaması QR müşteri web sitesi ve ortak sunucu/veritabanıdır. Planlanan yön Next.js + TypeScript ve Supabase/PostgreSQL; veri yapısı, personel erişimi ve işletmelerin veri ayrımı entegrasyondan önce netleştirilecek. Hedef, telefondan QR ile verilen siparişin doğru masaya ulaşması ve restoranın ayarına göre masaüstü–mutfak akışında tamamlanmasıdır. Garson çağrısı bu aşamada kaydedilir; mobil bildirim Android aşamasında eklenir. Web–masaüstü testi sonrasında Android, daha sonra kamera gelir.
+
+Kullanıcı bu adımlar konuşulurken yalnızca planlama istedi ve işlemlere başlanmamasını belirtti. Son talep bu notları güncelleyip Git ile pushlamaktır; yeni ürün geliştirmesini başlatma yetkisi değildir.
+
 ## İlk masaüstü prototipi — 11 Kasım 2026
 
 Electron + React + TypeScript + Vite ile yerel demo geliştirildi. Masalar, Siparişler, Mutfak, Garsonlar ve Ayarlar ekranları; örnek sipariş ekleme; açık/koyu tema; sipariş yönlendirme ayarı; yerel veri saklama bulunuyor. Gerçek sunucu, QR web sitesi, mobil uygulama, push bildirim ve kamera henüz bağlı değil.
