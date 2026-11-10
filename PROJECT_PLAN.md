@@ -6,17 +6,19 @@ Aşama sırası kullanıcı kararıdır. Aşağıdaki ekran ayrıntıları, tekn
 
 ## 1. Windows masaüstü uygulaması
 
-Aynı uygulama restoran ve mutfakta çalışacak. Önerilen görünümler: masalar, siparişler, mutfak, garsonlar ve ayarlar. Önce açıkça deneme olarak etiketlenen örnek siparişlerle ekranlar denenebilir; bu canlı QR entegrasyonu olarak sunulmamalı.
+**Durum: ilk yerel prototip tamamlandı ve Windows paketi test edildi.** Masalar, Siparişler, Mutfak, Garsonlar ve Ayarlar aynı uygulamada bulunuyor. Örnek siparişler yerelde oluşturuluyor; canlı QR entegrasyonu yok.
 
 Kullanıcı kararları: otomatik garson atama; restoranın seçtiği doğrudan mutfak veya personel onaylı sipariş akışı; dokunmatik kullanım; turuncu-beyaz açık ve turuncu-gri koyu tema.
 
-Atama önerisi: aktif garsonlar arasında en az aktif masası olanı seçmek, eşitlikte sırayla dağıtmak ve mevcut masa atamasını korumak. Uygun garson yoksa atama beklediğini göstermek. Bu algoritma ve masa sorumluluğunun bitiş kuralı henüz onaylanmadı.
+Prototipte uygulanan geçici atama: aktif garsonlar arasında en az aktif masası olanı seçmek, eşitlikte liste sırasını kullanmak ve mevcut masa atamasını korumak. Uygun garson yoksa sipariş atama bekler; garson aktif olduğunda atanır. Masadaki bütün siparişler servis edilince masa boşalır. Bunlar nihai işletme politikası olarak ayrıca kesinleştirilmeli.
 
-Sipariş yönlendirme ayarındaki değişikliklerin yalnızca yeni siparişlere uygulanması önerilir. Varsayılan mod, onay rolü ve sipariş durumları açık.
+Prototipte varsayılan doğrudan mutfak akışı; ayar değişiklikleri yalnızca yeni siparişleri etkiliyor. Durumlar: isteğe bağlı personel onayı → sipariş alındı → hazırlanıyor → servise hazır → servis edildi. Gerçek kullanıcı hesabı ve onay rolü henüz uygulanmadı.
 
-Kontroller: tema okunabilirliği, dokunmatik hedefler, iki yönlendirme modu, atama ve mutfak görünümü.
+Dokuz mantık testi, üretim derlemesi ve masaüstü/paket testleri geçti. Temalar görsel olarak incelendi, dokunmatik hedefler büyütüldü; 1024 pikselde yatay taşma kontrol edildi. Ayrıntılar uygulama planının doğrulama kaydında. Geliştirme modu için ek kontrol sonucu alınamadı; bu durum paket testlerinden ayrıdır.
 
 ## 2. QR müşteri web sitesi ve ortak sunucu
+
+**Durum: başlanmadı.** Masaüstü prototipinin kullanıcı değerlendirmesinden sonra sıradaki geliştirme aşaması.
 
 Next.js muhtemel tercih. Tek sitede işletme ve masaya göre ortak menü/sipariş sayfası önerilir. Menü, sepet, sipariş ve garson çağırma akışları hazırlanır. İlk denemelerde QR erişimi açık; kamera doğrulaması yok.
 
@@ -26,15 +28,21 @@ Ortak sunucu/veritabanı en geç bu aşamada bağlanır. Fiyat, masa, restoran v
 
 ## 3. Masaüstü ve web birlikte testi
 
+**Durum: web ve sunucu entegrasyonu bekleniyor.** Yerel masaüstü testleri bu aşamanın tamamlandığı anlamına gelmez.
+
 Mobil uygulamaya geçmeden QR → sipariş → restoran ayarı → mutfak akışı denenir. İki farklı masadan sipariş, doğrudan/onaylı mutfak akışı, otomatik atama, çift gönderim, bağlantı kaybı ve yeniden bağlanma kontrol edilir. Mobil teslim henüz uygulanmadıysa garson çağrıları bu aşamada yalnızca kaydedilmiş olarak gösterilir.
 
 ## 4. Android garson uygulaması
+
+**Durum: başlanmadı.**
 
 Atanmış masalar ve sipariş/çağrı bildirimleri gösterilir. Önerilen teknoloji React Native + Expo. Görüldü ve tamamlandı gibi görev durumları ayrıca seçilmeli.
 
 Kontroller: doğru garsona teslim, garson değişimi, bildirim izni reddi, uygulama kapalıyken bildirim, bağlantı sonrası güncelleme. Bildirimin gönderilmesi görüldüğü anlamına gelmez.
 
 ## 5. Kamera entegrasyonu
+
+**Durum: ertelendi; henüz uygulama veya model doğrulaması yok.**
 
 Masa bölgeleri kamerayla eşleştirilir; müşteri sayısı/doluluk, temizlik ihtiyacı ve tanımlı yardım hareketleri ayrı değerlendirilir. Kullanıcının müşteri erişimini kamera bilgisiyle düzenleme hedefi var; kabul/ret kuralları seçilmedi. Doluluk, sipariş veren kişinin fiziksel konumunu tek başına doğrulamaz.
 
@@ -62,14 +70,14 @@ React kullanmak, web ekranlarının Android üzerinde aynen çalışması demek 
 
 Kullanıcı kararı: turuncu-beyaz açık tema, turuncu-gri koyu tema, dokunmatik kullanım.
 
-Öneriler: koyuda antrasit yüzeyler, büyük masa kartları ve düğmeler, durumları renk yanında metin/simgeyle gösterme, mutfakta uzaktan okunabilir sipariş kartları. Kesin tonlar, font, logo, ekran düzeni ve varsayılan tema açık.
+Kullanıcı açık/koyu arayüz konseptini beğendi. İlk uygulamada antrasit koyu yüzeyler, büyük masa kartları, durum metinleri ve ayrı mutfak görünümü hazır. İlk açılış açık tema; seçim yerelde saklanır. Uygulanan renkler ve ölçüler `src/styles.css` içindedir; nihai marka tasarımı sayılmaz.
 
 ## Sıradaki kararlar
 
 1. İlk çalışan masaüstü prototipinin kullanıcı tarafından denenmesi ve geri bildirim.
 2. Otomatik atama algoritması ve masa sorumluluğunun süresi.
 3. Varsayılan sipariş yönlendirme modu, onay rolü ve sipariş durumları.
-4. Ekran taslağı ve kesin renk tonları.
+4. Çalışan ekranlar üzerinde kullanım ve görsel geri bildirim.
 5. Ortak sunucu ve test ortamı; gerçek entegrasyon öncesinde seçilmeli.
 
 Ödeme/kasa kapsamı açık; bileklik gelecekteki seçenek; müşteri var ama sipariş yok uyarısı kapsam dışı.
@@ -82,4 +90,8 @@ Kullanıcı kararı: turuncu-beyaz açık tema, turuncu-gri koyu tema, dokunmati
 - [Supabase canlı veritabanı olayları](https://supabase.com/docs/guides/realtime/subscribing-to-database-changes)
 - [Expo push bildirimleri](https://docs.expo.dev/push-notifications/overview/)
 
-Kaynaklar 11 Kasım 2026 tarihinde incelendi. Öneriler projeye yönelik değerlendirmedir; uygulanmış veya test edilmiş entegrasyon iddiası değildir.
+Kaynaklar 11 Kasım 2026 tarihinde incelendi. Electron masaüstü yerel prototipi uygulandı ve test edildi; web, sunucu, mobil ve kamera entegrasyonları henüz uygulanmadı.
+
+## Kaynak kodunun teslimi
+
+[ArminSalman/dekas](https://github.com/ArminSalman/dekas) private deposu oluşturuldu. İlk prototip `master` dalına `807cafd` commit'iyle Git üzerinden gönderildi. Windows paketi yerelde bulunur; derleme çıktıları ve bağımlılıklar kaynak deposuna dahil edilmedi.

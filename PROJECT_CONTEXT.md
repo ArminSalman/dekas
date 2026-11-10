@@ -52,7 +52,7 @@ Sunucu sağlayıcısının gerçek kurulumu; kalıcı otomatik atama kuralları;
 
 ## Plan ve çalışma durumu
 
-[PROJECT_PLAN.md](PROJECT_PLAN.md) güncel sıra, teknoloji alternatifleri ve önerilen kontrolleri içerir. Teknoloji önerileri seçilmiş gereksinim sayılmaz.
+[PROJECT_PLAN.md](PROJECT_PLAN.md) tamamlanan aşamayı ve sonraki işleri içerir. Kullanıcı önerilen teknoloji setini prototip için denemeyi kabul etti; alternatifler ve henüz uygulanmamış entegrasyonlar tamamlanmış iş sayılmaz.
 
 İlk görüşmeler yalnızca fikir ve not kapsamındaydı. Kullanıcı daha sonra önerilen teknoloji setini denemeyi kabul etti, oluşturulan açık/koyu arayüz görselini beğendi ve ilk prototipin geliştirilmesini açıkça istedi. Güncel yetki ilk Windows masaüstü prototipini kapsar; sonraki QR, mobil ve kamera aşamalarının tamamlandığı anlamına gelmez.
 
@@ -63,3 +63,18 @@ Electron + React + TypeScript + Vite ile yerel demo geliştirildi. Masalar, Sipa
 Prototip için asistanın geçici uygulama kararları: en az aktif masası olan garsona atama, eşitlikte liste sırası; aktif masa atamasını koruma; bütün siparişleri servis edilince masayı boşaltma; varsayılan doğrudan mutfak akışı; ayar değişikliğini yalnızca yeni siparişlere uygulama. Bu kurallar nihai işletme politikası sayılmaz.
 
 Deneme bağlantısı ve işletim sisteminin çevrimdışı sinyali işlem yapmayı engeller; gerçek sunucu sağlığı ölçülmez. Yerel veriyi korumak için uygulama tek örnek çalışır. Çalıştırma ve test bilgileri README.md içindedir. Mevcut durum sonraki çalışmalarda dosyalardan doğrulanmalı.
+
+## Doğrulama ve teslim
+
+- Dokuz mantık testi ve üretim derlemesi başarılı. GitHub'a ilk gönderimden önce mantık testleri ve derleme yeniden çalıştırıldı.
+- Kaynaktan Electron ve paketlenmiş Windows uygulaması üzerinde sipariş oluşturma, personel onayı, mutfak aşamaları, servis, tema kalıcılığı, bağlantı kesintisi, garson ekranı ve 1024 piksel genişlik testleri geçti.
+- Bağımsız kod incelemesinde bulunan eşzamanlı uygulama örneklerinin yerel veriyi ezme riski, tek örnek kilidiyle giderildi ve test edildi.
+- Yerel Windows paketi: `release/Dekas-win32-x64/Dekas.exe`. Yanındaki dosyalarla birlikte çalışır; imzalı kurulum paketi değildir.
+- Ek geliştirme modu kontrolünün sonucu oturum kesintisi nedeniyle alınamadı. Paketlenmiş uygulamanın başarılı testleri bundan ayrıdır.
+- Kullanıcı arayüz konseptini beğendi; çalışan prototip hakkındaki kullanıcı geri bildirimi henüz alınmadı.
+
+## GitHub ve Git
+
+Kullanıcının talebiyle [ArminSalman/dekas](https://github.com/ArminSalman/dekas) deposu 11 Kasım 2026 tarihinde **private** olarak oluşturuldu. Yerel `origin` bu depoya bağlı; `master` dalı `origin/master` dalını izliyor.
+
+İlk kaynak kod commit'i: `807cafd` — `feat: add Dekas Windows desktop prototype`. Git ile push edildi ve yerel/uzak commit eşleşmesi doğrulandı. Kaynak kodu, testler, kilit dosyası ve proje belgeleri depoda; `node_modules`, `dist`, `release`, `artifacts` ve ortam dosyaları `.gitignore` ile dışarıda. Windows paketi GitHub Release olarak yayımlanmadı.

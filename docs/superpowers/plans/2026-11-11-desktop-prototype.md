@@ -12,7 +12,7 @@
 - Bağlantı kesintisi simülasyonunda iş akışı değişiklikleri engellenir.
 
 ## Implementation rulings
-- Henüz commit olmayan boş depoda kullanıcı klasöründe çalışılacak; bir taban commit olmadığı için ayrı worktree oluşturulmayacak. Kullanıcı dosyaları commit edilmez.
+- Uygulama başlangıcında taban commit bulunmadığından kullanıcı klasöründe çalışıldı; ayrı worktree oluşturulmadı. Sonraki açık GitHub talebiyle kaynaklar ve belgeler commit edilip private depoya gönderildi.
 - Kullanıcının teknoloji, görsel ve başlama onayı uygulanır; tekrar plan onayı istenmez.
 - Geçici atama: en az aktif masası olan aktif garson, eşitlikte listedeki sıra. Aktif masa ataması korunur; tüm siparişler servis edilince masa boşalır.
 - Demo verileri yerelde saklanır. Sunucu bağlantısı yerine açıkça belirtilmiş kesinti simülasyonu bulunur; işletim sisteminin çevrimdışı sinyali de yazmayı engeller.
@@ -33,4 +33,5 @@ Onay bekleyen siparişin mutfağa erken gitmesi; aynı masaya ikinci siparişte 
 - Kaynaktan Electron ve paketlenmiş Dekas.exe testleri geçti: iki tema, ikinci örnek koruması, sipariş oluşturma/onay/mutfak/servis, çevrimdışı engeli, kalıcılık, garson ekranı ve 1024 piksel düzen.
 - Bağımsız incelemedeki ikinci örneğin veri ezmesi bulgusu testle yeniden üretildi; tek örnek kilidiyle giderildi ve tekrar test edildi.
 - Ek geliştirme modu kontrolünün sonucu oturum kesintisi nedeniyle alınamadı. Bu, test edilmiş paketlenmiş uygulamadan ayrı bir kontroldür.
-- Ürün kodu commit/push edilmedi; kullanıcı klasöründe bırakıldı.
+- Kullanıcının GitHub talebiyle [ArminSalman/dekas](https://github.com/ArminSalman/dekas) private deposu oluşturuldu; `807cafd` ilk commit'i `master` dalına Git ile push edildi. Yerel ve uzak commit eşleşmesi doğrulandı.
+- GitHub gönderimi öncesi dokuz mantık testi ve üretim derlemesi yeniden başarılı çalıştı. Yalnız kaynaklar ve belgeler gönderildi; Windows paketi ve bağımlılıklar yerelde kaldı.

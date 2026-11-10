@@ -2,9 +2,11 @@
 
 Turuncu-beyaz / turuncu-antrasit temalı, dokunmatik kullanıma uygun restoran ve mutfak uygulaması. Electron + React + TypeScript + Vite.
 
+Kaynak deposu: [ArminSalman/dekas](https://github.com/ArminSalman/dekas) — **private**. İlk prototip `master` dalına `807cafd` commit'iyle gönderildi.
+
 ## Çalıştırma
 
-Hazır Windows paketi oluşturulduğunda `release/Dekas-win32-x64/Dekas.exe` dosyasını açın. Yanındaki dosyalarla aynı klasörde kalmalıdır; tek başına EXE kopyalanmaz. Bu yerel geliştirme paketi kod imzalı bir kurulum dosyası değildir.
+Bu bilgisayarda oluşturulup test edilen Windows paketini `release/Dekas-win32-x64/Dekas.exe` dosyasından açın. Yanındaki dosyalarla aynı klasörde kalmalıdır; tek başına EXE kopyalanmaz. Bu yerel geliştirme paketi kod imzalı bir kurulum dosyası değildir. Paket GitHub'a yüklenmedi; yeni klonda `npm run package:win` ile oluşturulur.
 
 Kaynak üzerinden (Node.js 22.12+ veya 24):
 
@@ -41,8 +43,13 @@ Garsonlar ekranında aktif masası olmayan personel pasife alınabilir. Hiç akt
 npm test
 npm run build
 npm run test:desktop
+npm run test:packaged
 ```
 
 Mantık testleri sipariş yönlendirme, atama, geçersiz girdiler, çevrimdışı işlem engeli ve kayıt kurtarmayı kontrol eder. Masaüstü testi ayrı geçici profil kullanır; ikinci örnek koruması, iki tema, sipariş ekleme/onay/mutfak/servis, kalıcılık, bağlantı kesintisi ve 1024 piksel genişlik kontrol edilir. Ekran görüntüleri `artifacts/` altında oluşturulur.
+
+11 Kasım 2026 doğrulaması: **9 mantık testi, üretim derlemesi, kaynaktan Electron testi ve paketlenmiş uygulama testi başarılı.** Paket testi öncesinde Windows paketi oluşturulmuş olmalı. Ek geliştirme modu kontrolünün sonucu oturum kesintisi nedeniyle alınamadı; geliştirme modu başarıyla doğrulandı şeklinde değerlendirilmemeli.
+
+Git deposu kaynak kodu, testleri ve belgeleri içerir. `node_modules`, `dist`, `release`, `artifacts` ve ortam dosyaları Git'e dahil edilmez.
 
 Ürün kararları: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md). Genel yol haritası: [PROJECT_PLAN.md](PROJECT_PLAN.md).
