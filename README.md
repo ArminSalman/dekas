@@ -6,7 +6,7 @@ Kaynak deposu: [ArminSalman/dekas](https://github.com/ArminSalman/dekas) — **p
 
 ## Çalıştırma
 
-Bu bilgisayarda oluşturulup test edilen Windows paketini `release/Dekas-win32-x64/Dekas.exe` dosyasından açın. Yanındaki dosyalarla aynı klasörde kalmalıdır; tek başına EXE kopyalanmaz. Bu yerel geliştirme paketi kod imzalı bir kurulum dosyası değildir. Paket GitHub'a yüklenmedi; yeni klonda `npm run package:win` ile oluşturulur.
+Bu bilgisayarda bulunan önceki yerel demo Windows paketini `release/Dekas-win32-x64/Dekas.exe` dosyasından açın. Yanındaki dosyalarla aynı klasörde kalmalıdır; tek başına EXE kopyalanmaz. Bu yerel geliştirme paketi kod imzalı bir kurulum dosyası değildir. Paket GitHub'a yüklenmedi; yeni klonda `npm run package:win` ile oluşturulur.
 
 Kaynak üzerinden (Node.js 22.12+ veya 24):
 
@@ -30,7 +30,7 @@ Garsonlar ekranında aktif masası olmayan personel pasife alınabilir. Hiç akt
 
 ## Sınırlar
 
-- Bu aşama **yerel demo**: gerçek QR sitesi, bulut veritabanı, kullanıcı hesabı, mobil push ve kamera yoktur.
+- Bağlantı ayarı yokken **yerel demo** çalışır. Supabase ayarları girildiğinde personel girişi ve ortak veritabanı kullanılır. Mobil push ve kamera yoktur; gerçek bulut kurulumu henüz doğrulanmadı.
 - Siparişler/ayarlar bu bilgisayarda Electron profilindeki yerel depoda tutulur. Uygulamayı tekrar açınca korunur. Ayarlar ekranından örnek veriler sıfırlanabilir.
 - Demo bağlantısı sunucunun sağlıklı olduğu iddiası değildir. Ağın çevrimdışı sinyali veya simülasyon işlemleri durdurur. Gerçek internet/sunucu erişimi, web entegrasyonunda doğrulanacak.
 - Geçici atama kuralı: en az aktif masası olan aktif garson; eşitlikte listedeki sıra. Aktif masanın ataması korunur.
@@ -53,3 +53,19 @@ Mantık testleri sipariş yönlendirme, atama, geçersiz girdiler, çevrimdış�
 Git deposu kaynak kodu, testleri ve belgeleri içerir. `node_modules`, `dist`, `release`, `artifacts` ve ortam dosyaları Git'e dahil edilmez.
 
 Ürün kararları: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md). Genel yol haritası: [PROJECT_PLAN.md](PROJECT_PLAN.md).
+
+Ekranları denemek ve geri bildirim vermek için: [Kullanıcı kontrol listesi](USER_CHECKLIST.md). Supabase olmadan menü önizlemesi ve masaüstü demo; kurulum sonrasında gerçek bağlantı kontrolleri ayrı adımlarla açıklanır.
+
+## QR menüsü ve ortak veritabanı — 12 Kasım 2026
+
+[Supabase kurulum rehberi](SUPABASE_SETUP.md), başlangıç migration'ı ve örnek restoran verileri hazır. `npm test` dokuz mevcut mantık, sekiz SQL ve dört bağlantı/tekrar gönderim testi çalıştırır. SQL testleri PGlite üzerinde; gerçek Supabase Auth/API veya telefon entegrasyonunu doğrulamaz.
+
+QR menüsü: `npm run web:dev` ardından http://localhost:3000/preview. Önizlemede gerçek sipariş gönderilmez. Masaların gerçek adresi `/t/<masa-tokeni>` şeklindedir.
+
+Ortak bağlantı için rehberdeki Supabase şemasını yükleyip iki `.env.local` dosyasını doldur. Sonra web sunucusu ile `npm run desktop:dev` komutunu ayrı terminallerde çalıştır. Masaüstü personel girişi, sipariş/çağrı takibi, QR görüntüleme ve sunucuda durum güncelleme içerir. Veriler 3 saniyede bir yenilenir; bağlantı kesilince işlemler kapanır. Müşteri gönderiminin yanıtı kaybolursa sayfa aynı sipariş kimliğiyle tekrarlar; çevrimdışı kuyruk yoktur.
+
+`npm run test:connected` iki arayüzü PGlite SQL ile sınar; Supabase Auth/API taşıması test içinde taklit edilir. Bu test canlı Supabase veya gerçek telefon denemesinin yerine geçmez. Test için yüklü Chrome gerekir (alternatif: `DEKAS_TEST_BROWSER=msedge`). Görseller `artifacts/qr-mobile-light.png`, `artifacts/qr-mobile-dark.png`, `artifacts/desktop-connected.png` içinde.
+
+Web derlemesi: `npm run web:build`; üretim sunucusu: `npm run web:start`. Önceden oluşturulan Windows EXE bu kodla henüz yeniden paketlenmedi; güncel sürüm kaynak komutlarıyla çalışır. Gerçek Supabase projesi ve yayın ortamı henüz kurulmadı.
+
+Son arayüz düzenlemesi: logo ve karşılama başlıklarındaki dekoratif noktalar kaldırıldı. Güncel görünümü geliştirme sunucusundan kontrol et; önceki ekran görüntüleri eski metinleri gösterebilir. Yukarıdaki başarılı testler bağlantı geliştirmesinin kaydıdır; son metin değişikliğinden sonra tam test paketi tekrar çalıştırılmadı.

@@ -1,8 +1,8 @@
 # Restoran ve kafe sistemi — prototip planı
 
-Güncelleme: 11 Kasım 2026. Kullanıcı kararları: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
+Güncelleme: 12 Kasım 2026. Kullanıcı kararları: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
 
-Aşama sırası kullanıcı kararıdır. Aşağıdaki ekran ayrıntıları, teknik yaklaşım ve kontrol senaryoları asistan önerisidir. Kullanıcı önerilen teknoloji setini denemeyi kabul etti. İlk Windows yerel prototipi geliştirildi; sonraki aşamalar henüz uygulanmadı. Çalıştırma bilgileri README.md içindedir.
+Aşama sırası kullanıcı kararıdır. Aşağıdaki ekran ayrıntıları, teknik yaklaşım ve kontrol senaryoları asistan önerisidir. Kullanıcı önerilen teknoloji setini denemeyi kabul etti. İlk Windows yerel prototipi geliştirildi; QR/ortak veri istemcileri ve SQL hazır; canlı Supabase doğrulaması bekliyor. Çalıştırma bilgileri README.md içindedir.
 
 ## İlerleme özeti ve sıradaki işler
 
@@ -10,16 +10,21 @@ Bu dosya projenin ana ilerleme kaydıdır. İlk prototipin ayrıntılı görev v
 
 - [x] İlk Windows masaüstü prototipi, paketleme ve yerel testler.
 - [x] Kaynak kodunun private GitHub deposuna gönderilmesi.
-- [ ] Kullanıcının çalışan masaüstü prototipini denemesi ve geri bildirim vermesi.
-- [ ] Geri bildirime göre gerekli düzeltmelerin belirlenmesi ve uygulanması.
-- [ ] QR müşteri web sitesi ve ortak sunucu/veritabanı entegrasyonu.
+- [x] Kullanıcının yapılanları beğendiğini belirtmesi ve sonraki aşamaya başlama talimatı.
+- [ ] Ayrıntılı kullanım geri bildirimi ve gerekirse düzeltmeler.
+- [x] Ortak veritabanı başlangıç şeması, örnek veriler ve Supabase kurulum rehberi.
+- [ ] Supabase projesinin oluşturulması ve şemanın gerçek serviste doğrulanması.
+- [x] QR müşteri web sitesi ve masaüstü ortak veri bağlantı kodu.
+- [x] Kullanıcı geri bildirimiyle logo ve karşılama başlıklarındaki dekoratif noktaların kaldırılması.
+- [x] Önizleme, yerel demo ve gerçek bağlantı için [kullanıcı kontrol listesi](USER_CHECKLIST.md).
+- [ ] Gerçek Supabase Auth/API üzerinden entegrasyonun doğrulanması.
 - [ ] Telefondan verilen siparişin masaüstü ve mutfakta uçtan uca denenmesi.
 - [ ] Android garson uygulaması ve mobil bildirimler.
 - [ ] Kamera entegrasyonu ve olay bazında doğrulama.
 
-**Hemen sıradaki adım:** Kullanıcı masa kartlarını, yazı boyutlarını, açık/koyu temayı, sipariş ekleme ve mutfak–servis akışını, otomatik atamayı ve personel onayı seçeneğini değerlendirecek. Geri bildirim henüz alınmadı; gerekli düzeltmeler bu değerlendirmeden sonra belirlenecek.
+**Hemen sıradaki adım:** [Supabase kurulum rehberi](SUPABASE_SETUP.md) ile test projesi ve personel hesabı hazırlanacak. Kod tarafında Next.js müşteri ekranı ve masaüstü uzak veri bağlantısı uygulandı. Ortam ayarları sağlandıktan sonra gerçek telefon–masaüstü denemesi yapılacak.
 
-**Bu güncellemenin kapsamı:** Kullanıcı sonraki adımların belirlenmesini, belgelere işlenmesini ve Git ile gönderilmesini istedi. QR, sunucu, mobil veya kamera geliştirmesi başlatılmadı. Sonraki uygulama çalışması için yeni geliştirme talimatı beklenir.
+**Bu güncellemenin kapsamı:** Kullanıcı geliştirmeye başlamayı istedi; Supabase hesabı olmadığı için kurulum adımları hazırlandı. SQL migration/seed ve yerel testler eklendi. QR arayüzü ve masaüstü bağlantı kodu eklendi; canlı sunucu kurulumu ve gerçek Supabase doğrulaması bekliyor. Ayrıntılı görevler [entegrasyon planında](docs/superpowers/plans/2026-11-12-qr-integration.md).
 
 ## 1. Windows masaüstü uygulaması
 
@@ -29,17 +34,17 @@ Kullanıcı kararları: otomatik garson atama; restoranın seçtiği doğrudan m
 
 Prototipte uygulanan geçici atama: aktif garsonlar arasında en az aktif masası olanı seçmek, eşitlikte liste sırasını kullanmak ve mevcut masa atamasını korumak. Uygun garson yoksa sipariş atama bekler; garson aktif olduğunda atanır. Masadaki bütün siparişler servis edilince masa boşalır. Bunlar nihai işletme politikası olarak ayrıca kesinleştirilmeli.
 
-Prototipte varsayılan doğrudan mutfak akışı; ayar değişiklikleri yalnızca yeni siparişleri etkiliyor. Durumlar: isteğe bağlı personel onayı → sipariş alındı → hazırlanıyor → servise hazır → servis edildi. Gerçek kullanıcı hesabı ve onay rolü henüz uygulanmadı.
+Prototipte varsayılan doğrudan mutfak akışı; ayar değişiklikleri yalnızca yeni siparişleri etkiliyor. Durumlar: isteğe bağlı personel onayı → sipariş alındı → hazırlanıyor → servise hazır → servis edildi. İlk yerel demoda hesap yoktu; bağlantı sürümünde Supabase personel girişi ve restoran üyeliği var. Ayrı onay/yönetici/mutfak rolleri henüz uygulanmadı.
 
 Dokuz mantık testi, üretim derlemesi ve masaüstü/paket testleri geçti. Temalar görsel olarak incelendi, dokunmatik hedefler büyütüldü; 1024 pikselde yatay taşma kontrol edildi. Ayrıntılar uygulama planının doğrulama kaydında. Geliştirme modu için ek kontrol sonucu alınamadı; bu durum paket testlerinden ayrıdır.
 
 ## 2. QR müşteri web sitesi ve ortak sunucu
 
-**Durum: başlanmadı.** Masaüstü prototipinin kullanıcı değerlendirmesinden sonra sıradaki geliştirme aşaması.
+**Durum: SQL ve iki istemcinin bağlantı kodu hazır; canlı doğrulama bekliyor.** Migration; restoran üyeliği, masa/QR, menü, sunucuda fiyat hesaplama, tekrar gönderim koruması, sipariş aşamaları ve garson çağrılarını kapsar. Sekiz SQL testi PGlite üzerinde geçti; bunlar Supabase Auth/PostgREST veya gerçek çoklu bağlantı testi değildir.
 
-Next.js muhtemel tercih. Tek sitede işletme ve masaya göre ortak menü/sipariş sayfası önerilir. Menü, sepet, sipariş ve garson çağırma akışları hazırlanır. İlk denemelerde QR erişimi açık; kamera doğrulaması yok.
+Next.js ile tek sitede masanın tokenine göre açılan `/t/[token]` menüsü uygulandı. Menü, kategori/sepet, sipariş, son sipariş durumu ve garson çağırma mevcut. `/preview` gerçek sipariş göndermeyen örnek menüdür. İlk denemelerde QR erişimi açık; kamera doğrulaması yok.
 
-Planlanan teknoloji yönü **Next.js + TypeScript ve Supabase/PostgreSQL**. Hesap, dağıtım ortamı ve gerçek servis kurulumu henüz yapılmadı. Başlamadan önce ortak veri yapısı, personel erişim yetkileri ve işletmelerin verilerinin ayrılması netleştirilecek.
+Uygulanan teknoloji **Next.js + TypeScript ve Supabase/PostgreSQL**. Hesap, dağıtım ortamı ve gerçek servis kurulumu henüz yapılmadı. Ortak veri yapısı, restoran üyeliği ve işletme ayrımı SQL'de tanımlandı; gerçek Auth/API ve eşzamanlı istemci doğrulaması bekliyor.
 
 Bu aşamanın hedeflenen akışı:
 
@@ -55,7 +60,7 @@ Ortak sunucu/veritabanı en geç bu aşamada bağlanır. Fiyat, masa, restoran v
 
 ## 3. Masaüstü ve web birlikte testi
 
-**Durum: web ve sunucu entegrasyonu bekleniyor.** Yerel masaüstü testleri bu aşamanın tamamlandığı anlamına gelmez.
+**Durum: yerel tarayıcı/SQL entegrasyon testi geçti; gerçek Supabase ve telefon denemesi bekleniyor.** Testin taşıma katmanı Auth/PostgREST yerine geçici test kodu kullanır; bulut ortamının doğrulandığı anlamına gelmez.
 
 Mobil uygulamaya geçmeden QR → sipariş → restoran ayarı → mutfak akışı denenir. İki farklı masadan sipariş, doğrudan/onaylı mutfak akışı, otomatik atama, çift gönderim, bağlantı kaybı ve yeniden bağlanma kontrol edilir. Mobil teslim henüz uygulanmadıysa garson çağrıları bu aşamada yalnızca kaydedilmiş olarak gösterilir.
 
@@ -101,9 +106,11 @@ Kullanıcı kararı: turuncu-beyaz açık tema, turuncu-gri koyu tema, dokunmati
 
 Kullanıcı açık/koyu arayüz konseptini beğendi. İlk uygulamada antrasit koyu yüzeyler, büyük masa kartları, durum metinleri ve ayrı mutfak görünümü hazır. İlk açılış açık tema; seçim yerelde saklanır. Uygulanan renkler ve ölçüler `src/styles.css` içindedir; nihai marka tasarımı sayılmaz.
 
+QR menüsünde de iki tema var (`web/app/style.css`). Kullanıcı isteğiyle logo, karşılama başlıkları ve alt slogandaki dekoratif noktalar kaldırıldı. Son metin değişiklikleri mevcut kaynakta; eski EXE ve önceki ekran görüntüleri bu değişikliği içermeyebilir.
+
 ## Sıradaki kararlar
 
-1. İlk çalışan masaüstü prototipinin kullanıcı tarafından denenmesi ve geri bildirim.
+1. Supabase test projesinin kurulması; ayrıntılı masaüstü kullanım geri bildiriminin toplanması.
 2. Otomatik atama algoritması ve masa sorumluluğunun süresi.
 3. Varsayılan sipariş yönlendirme modu, onay rolü ve sipariş durumları.
 4. Çalışan ekranlar üzerinde kullanım ve görsel geri bildirim.
@@ -119,7 +126,7 @@ Kullanıcı açık/koyu arayüz konseptini beğendi. İlk uygulamada antrasit ko
 - [Supabase canlı veritabanı olayları](https://supabase.com/docs/guides/realtime/subscribing-to-database-changes)
 - [Expo push bildirimleri](https://docs.expo.dev/push-notifications/overview/)
 
-Kaynaklar 11 Kasım 2026 tarihinde incelendi. Electron masaüstü yerel prototipi uygulandı ve test edildi; web, sunucu, mobil ve kamera entegrasyonları henüz uygulanmadı.
+Kaynaklar ilk kez 11 Kasım 2026 tarihinde incelendi; kurulum rehberindeki Supabase kaynakları 12 Kasım'da tekrar kontrol edildi. Electron, Next.js ve SQL bağlantı kodu mevcut; gerçek Supabase üzerinde web–sunucu–masaüstü doğrulaması, mobil ve kamera henüz tamamlanmadı.
 
 ## Kaynak kodunun teslimi
 

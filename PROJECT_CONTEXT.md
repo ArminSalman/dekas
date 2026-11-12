@@ -1,6 +1,6 @@
 # Restoran ve kafe sistemi — proje bağlamı
 
-Son güncelleme: 11 Kasım 2026.
+Son güncelleme: 12 Kasım 2026.
 
 Bu belge kullanıcı kararlarını kaydeder; tamamlanmış uygulamanın kanıtı değildir. Öneriler ile açık kararlar ayrı tutulmalıdır.
 
@@ -21,6 +21,7 @@ Masa servisi yapılan restoran ve kafelere satılabilecek, farklı işletmelerde
 - İnternet kesildiğinde işlemler devam etmeyecek; çevrimdışı işlem desteği istenmiyor. Yeniden bağlanma ve yarım kalmış isteklerin davranışı tasarlanmalı.
 - İlk denemelerde QR sayfasına erişen herkes sipariş verebilecek. Bu karar personel ekranlarının herkese açılması anlamına gelmez.
 - Açık ve koyu tema ile dokunmatik kullanım olacak. Açık tema turuncu-beyaz; koyu tema son renk düzeltmesine göre turuncu-gri. Kesin tonlar seçilmedi.
+- Kullanıcı QR arayüzünü beğendi; logo ve karşılama başlıklarındaki dekoratif noktaların kaldırılmasını istedi. `dekas`, `İyi ki geldiniz`, ana sayfa başlığı ve alt slogan noktasız güncellendi; masaüstü/giriş logosu da düzenlendi.
 
 ## Kamera aşaması
 
@@ -54,19 +55,21 @@ Sunucu sağlayıcısının gerçek kurulumu; kalıcı otomatik atama kuralları;
 
 [PROJECT_PLAN.md](PROJECT_PLAN.md) tamamlanan aşamayı ve sonraki işleri içerir. Kullanıcı önerilen teknoloji setini prototip için denemeyi kabul etti; alternatifler ve henüz uygulanmamış entegrasyonlar tamamlanmış iş sayılmaz.
 
-İlk görüşmeler yalnızca fikir ve not kapsamındaydı. Kullanıcı daha sonra önerilen teknoloji setini denemeyi kabul etti, oluşturulan açık/koyu arayüz görselini beğendi ve ilk prototipin geliştirilmesini açıkça istedi. Güncel yetki ilk Windows masaüstü prototipini kapsar; sonraki QR, mobil ve kamera aşamalarının tamamlandığı anlamına gelmez.
+İlk görüşmeler yalnızca fikir ve not kapsamındaydı. Kullanıcı daha sonra önerilen teknoloji setini denemeyi kabul etti, oluşturulan açık/koyu arayüz görselini beğendi ve ilk prototipin geliştirilmesini açıkça istedi. Sonrasında yapılanları beğendiğini belirterek sonraki QR/ortak veri aşamasına başlamayı istedi. Bu yetki mobil ve kamera aşamalarının tamamlandığı anlamına gelmez.
 
 ## Sonraki çalışma için bağlam
 
-Ana ilerleme kaydı `PROJECT_PLAN.md` dosyasıdır. Sıradaki adım, kullanıcının çalışan masaüstü prototipini değerlendirip geri bildirim vermesi; ardından gerekli düzeltmelerin belirlenmesidir. Değerlendirme masa kartları, yazı boyutları, temalar, sipariş–mutfak–servis akışı, otomatik atama ve personel onayı seçeneğini kapsar. Çalışan prototip için kullanıcı geri bildirimi henüz alınmadı.
+Ana ilerleme kaydı `PROJECT_PLAN.md` dosyasıdır. Kullanıcı yapılanları beğendiğini söyledi ve geliştirmeye devam edilmesini istedi; bütün masaüstü senaryolarını tek tek denediği varsayılmamalı. Güncel çalışma QR müşteri web sitesi ve ortak veritabanı aşamasıdır.
 
-Bundan sonraki geliştirme aşaması QR müşteri web sitesi ve ortak sunucu/veritabanıdır. Planlanan yön Next.js + TypeScript ve Supabase/PostgreSQL; veri yapısı, personel erişimi ve işletmelerin veri ayrımı entegrasyondan önce netleştirilecek. Hedef, telefondan QR ile verilen siparişin doğru masaya ulaşması ve restoranın ayarına göre masaüstü–mutfak akışında tamamlanmasıdır. Garson çağrısı bu aşamada kaydedilir; mobil bildirim Android aşamasında eklenir. Web–masaüstü testi sonrasında Android, daha sonra kamera gelir.
+QR müşteri web sitesi Next.js + TypeScript, ortak veri katmanı Supabase/PostgreSQL olarak uygulandı. Restoran üyeliği ve veri ayrımı SQL'de tanımlandı; gerçek servis üzerinde doğrulama bekliyor. Sıradaki hedef, Supabase test ortamını kurup fiziksel telefondan verilen siparişin doğru masaya ulaşmasını ve restoran ayarına göre masaüstü–mutfak akışını doğrulamaktır. Garson çağrısı bu aşamada kaydedilir; mobil bildirim Android aşamasında eklenir. Web–masaüstü testi sonrasında Android, daha sonra kamera gelir.
 
-Kullanıcı bu adımlar konuşulurken yalnızca planlama istedi ve işlemlere başlanmamasını belirtti. Son talep bu notları güncelleyip Git ile pushlamaktır; yeni ürün geliştirmesini başlatma yetkisi değildir.
+Önceki yalnızca planlama talimatı daha sonraki “başlayalım” talimatıyla ilerletildi. Kullanıcı Supabase projesinin henüz olmadığını belirtti ve kurulum adımlarının hazırlanmasını istedi. [SUPABASE_SETUP.md](SUPABASE_SETUP.md) bu hazırlığı içerir. Proje oluşturma, SQL'i buluta uygulama ve gerçek bağlantı doğrulaması henüz yapılmadı.
+
+12 Kasım geliştirmesi: SQL migration ve örnek restoran verileri, Next.js QR menüsü, sepet, sipariş makbuzu/durum takibi ve garson çağırma eklendi. Masaüstüne Supabase personel girişi, ortak sipariş/çağrı görünümü, durum komutları ve masa QR kodu eklendi. Ayarlar yoksa mevcut demo çalışır; eksik ayar veya sunucu hatasında demoya geçilmez. Siparişler üç saniyede bir sorgulanır. Yanıtı belirsiz müşteri gönderimi aynı kimlikle tekrar edilir; sunucu çift kaydı engeller. Gerçek Supabase kurulum ve doğrulaması henüz yapılmadı. SQL şemasında tüm restoran üyeleri aynı personel yetkisine sahip; ayrıntılı rol ayrımı açık karar olarak kalır. Sunucu ataması geçici olarak en az aktif masalı garsonu, eşitlikte garson kimliğini kullanır; demo uygulamasının liste sırası kuralından farklıdır ve nihai işletme politikası değildir.
 
 ## İlk masaüstü prototipi — 11 Kasım 2026
 
-Electron + React + TypeScript + Vite ile yerel demo geliştirildi. Masalar, Siparişler, Mutfak, Garsonlar ve Ayarlar ekranları; örnek sipariş ekleme; açık/koyu tema; sipariş yönlendirme ayarı; yerel veri saklama bulunuyor. Gerçek sunucu, QR web sitesi, mobil uygulama, push bildirim ve kamera henüz bağlı değil.
+Electron + React + TypeScript + Vite ile yerel demo geliştirildi. Masalar, Siparişler, Mutfak, Garsonlar ve Ayarlar ekranları; örnek sipariş ekleme; açık/koyu tema; sipariş yönlendirme ayarı; yerel veri saklama bulunuyor. İlk teslimde gerçek sunucu, QR web sitesi, mobil uygulama, push bildirim ve kamera yoktu. QR ve sunucu bağlantı kodunun 12 Kasım durumu yukarıda ayrıca kayıtlıdır; mobil, push ve kamera hâlâ uygulanmadı.
 
 Prototip için asistanın geçici uygulama kararları: en az aktif masası olan garsona atama, eşitlikte liste sırası; aktif masa atamasını koruma; bütün siparişleri servis edilince masayı boşaltma; varsayılan doğrudan mutfak akışı; ayar değişikliğini yalnızca yeni siparişlere uygulama. Bu kurallar nihai işletme politikası sayılmaz.
 
@@ -79,10 +82,16 @@ Deneme bağlantısı ve işletim sisteminin çevrimdışı sinyali işlem yapmay
 - Bağımsız kod incelemesinde bulunan eşzamanlı uygulama örneklerinin yerel veriyi ezme riski, tek örnek kilidiyle giderildi ve test edildi.
 - Yerel Windows paketi: `release/Dekas-win32-x64/Dekas.exe`. Yanındaki dosyalarla birlikte çalışır; imzalı kurulum paketi değildir.
 - Ek geliştirme modu kontrolünün sonucu oturum kesintisi nedeniyle alınamadı. Paketlenmiş uygulamanın başarılı testleri bundan ayrıdır.
-- Kullanıcı arayüz konseptini beğendi; çalışan prototip hakkındaki kullanıcı geri bildirimi henüz alınmadı.
+- Kullanıcı arayüz konseptini ve sonrasında yapılanları beğendiğini belirtti; ayrıntılı saha değerlendirmesi henüz kaydedilmedi.
 
 ## GitHub ve Git
 
 Kullanıcının talebiyle [ArminSalman/dekas](https://github.com/ArminSalman/dekas) deposu 11 Kasım 2026 tarihinde **private** olarak oluşturuldu. Yerel `origin` bu depoya bağlı; `master` dalı `origin/master` dalını izliyor.
 
 İlk kaynak kod commit'i: `807cafd` — `feat: add Dekas Windows desktop prototype`. Git ile push edildi ve yerel/uzak commit eşleşmesi doğrulandı. Kaynak kodu, testler, kilit dosyası ve proje belgeleri depoda; `node_modules`, `dist`, `release`, `artifacts` ve ortam dosyaları `.gitignore` ile dışarıda. Windows paketi GitHub Release olarak yayımlanmadı.
+
+## QR/ortak veri doğrulaması — 12 Kasım 2026
+
+21 birim/SQL testi ve yerel Electron demo regresyonu geçti. Yerel tarayıcı testinde Next.js müşteri ekranı ile masaüstü React ekranı aynı PGlite SQL fonksiyonlarına bağlandı; sipariş, yanıt kaybı/tekrar, çağrı, QR, doğrudan/onaylı akış, mutfak/servis, yeniden bağlantı ve oturumdan çıkma denendi. Barındırılan Auth/PostgREST testte taklit edildi; gerçek Supabase, fiziksel telefon ve paketlenmiş EXE üzerinden bulut bağlantısı henüz doğrulanmadı. İlk EXE yeniden paketlenmedi; güncel geliştirme kaynak komutlarıyla çalıştırılır.
+
+Son dekoratif nokta değişikliği kaynak metinlerinden kontrol edildi; bu metin düzenlemesinden sonra tam test paketi yeniden çalıştırılmadı. Kullanıcının kontrol edeceği ekranlar ve beklenen davranışlar [USER_CHECKLIST.md](USER_CHECKLIST.md) içinde. QR/bağlantı değişiklikleri mevcut özellik dalında; bu belge güncellemesinde commit/push yapılmadı.
