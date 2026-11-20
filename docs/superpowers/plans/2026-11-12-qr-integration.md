@@ -46,3 +46,23 @@ Son doğrulama: 21 birim/SQL testi, npm run build, npm run web:build, npm run te
 Kullanıcı QR görünümünü beğendi, `dekas` ve `İyi ki geldiniz` gibi yerlerdeki dekoratif noktaların kaldırılmasını istedi. Web logosu, karşılama ve ana sayfa başlıkları, alt slogan, masaüstü/giriş logosu güncellendi. Kaynak metin kontrolü yapıldı; bu metin değişikliğinden sonra tüm testler tekrar çalıştırılmadı.
 
 İlerleme ve bağlam dosyaları güncellendi; [USER_CHECKLIST.md](../../../USER_CHECKLIST.md) eklendi. Kullanıcının yapacağı kontroller tamamlanmış sayılmadı. Öncelik: önizlemenin görsel değerlendirmesi, ardından Supabase kurulumu ve fiziksel telefonla gerçek bağlantı testi. Bu belge güncellemesi commit/push veya EXE paketleme içermez.
+
+## Gerçek Supabase kontrolü — 20 Kasım 2026
+
+- `dekas-dev` test projesinde başlangıç migration ve seed SQL Editor üzerinden başarıyla uygulandı. SQL Editor uygulaması migration geçmişine CLI kaydı eklemez; başlangıç migration yeniden çalıştırılmamalı.
+- 1 restoran, 12 masa, 8 ürün, 4 garson doğrulandı. Anonim sipariş tablosu okuma ve personel komutu kapalı; anonim menü fonksiyonu açık.
+- Kullanıcının oluşturduğu tek test personeli örnek restorana bağlandı. Kök ve web `.env.local` dosyaları publishable key ile hazırlandı; Git dışında oldukları doğrulandı. Veritabanı/personel parolası dosyalara yazılmadı.
+- Gerçek Supabase Auth ile personel girişi ve PostgREST/RPC üzerinden arayüzler birlikte denendi. Masa 1: 1 burger (320 TL), doğrudan mutfak → hazırlanıyor → hazır → servis edildi. Masa 2: 1 çay (40 TL), onay beklerken mutfak boş; personel onayından sonra bütün servis aşamaları tamamlandı. Müşteri makbuzları servis edildi durumuna güncellendi.
+- Garson otomatik ataması, garson çağrısının görünmesi/kapatılması ve servis sonunda atamaların kalkması doğrulandı. Son durumda 12 boş masa, 0 aktif sipariş. Yönlendirme tekrar doğrudan mutfağa alındı. İki test siparişi tamamlanan kayıtlarda bırakıldı.
+- Bu oturum başında 21 test geçti. Canlı arayüz testi Electron kabuğu yerine masaüstünün Vite/React ön yüzünde yapıldı (`http://127.0.0.1:5174`); yeni EXE doğrulanmadı. Web sunucusu 3000 portunda.
+- Fiziksel telefon, canlı bağlantı kesintisi/yanıt kaybı, başka restoran/üyeliksiz hesap ve eşzamanlı yük kontrolleri henüz yapılmadı. Android ve kamera başlanmadı.
+- Telefon için aynı Wi-Fi üzerinde bu oturumun adresi: `http://192.168.1.107:3000/t/807a6e0f-ad16-49c3-bb04-6b02e4b7d8d2`. IP değişebilir; güvenlik duvarı değiştirilmedi. Masaüstü QR kökü hâlâ localhost; telefon testinde yukarıdaki açık adres kullanılmalı.
+- Kanıt görseli: `artifacts/supabase-live-staff.png`. Kod değişikliği, commit/push veya yeniden paketleme yapılmadı.
+
+### Telefon ağ adresi düzeltmesi — 20 Kasım 2026
+
+Kullanıcının telefonda “Menü yükleniyor” bildirimini aynı LAN adresinde Chrome ile yeniden ürettik. Next.js dev sunucusu 192.168.1.107 kaynaklı geliştirme isteklerini engelliyordu. `web/next.config.mjs` içinde yalnız `DEKAS_DEV_HOST` değerine izin eklendi; yerel ortam ve boş örnek ayar belgelendi. Sunucu yeniden başlayınca aynı LAN sayfasında gerçek menü/masa/ürünler yüklendi, tarayıcı hata/uyarı kaydı boştu. Kanıt: `artifacts/lan-menu-fixed.png`. Fiziksel telefonda kullanıcının yeniden denemesi bekliyor; EXE testi istenmedi.
+
+### Fiziksel telefon kontrolü — 20 Kasım 2026
+
+Kullanıcı aynı Wi-Fi üzerinden menünün, sipariş gönderiminin ve garson çağırmanın çalıştığını doğruladı. Personel ekranında önceki iki test kaydına ek yeni Masa 1 burger siparişi (320 TL, sonu 6c291) servis edildi durumunda görüldü; aktif sipariş ve açık çağrı görünmüyordu. Çağrı gönderiminin telefon tarafı sonucu kullanıcı beyanıdır; bu kontrolde açık çağrı gözlenmedi. Eski EXE testi yapılmadı. Sonraki açık kontroller: bağlantı kaybı/yeniden bağlanma, gerçek Auth/API ile yetkisiz hesap/restoran ayrımı, güncel Electron/Windows paket doğrulaması. Android/push henüz başlanmadı.

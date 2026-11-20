@@ -1,5 +1,17 @@
 # Dekas — Windows masaüstü prototipi
 
+## Güncel durum — 20 Kasım 2026
+
+- `dekas-dev` Supabase test projesi kuruldu; migration ve seed SQL Editor üzerinden uygulandı. Örnek restoran, 12 masa, 8 ürün ve 4 garson doğrulandı. Migration SQL Editor ile uygulandığı için bulut migration geçmişinde CLI kaydı yoktur; başlangıç SQL dosyası yeniden uygulanmamalı.
+- Test personeli oluşturulup restorana bağlandı. Yerel ortam dosyaları hazır ve Git dışında; parola veya gizli sunucu anahtarı depoya eklenmedi.
+- Gerçek Supabase Auth/API ile personel girişi, iki masada doğrudan/onaylı sipariş, otomatik atama, mutfak–servis ve müşteri makbuz güncellemeleri denendi. Garson çağrısı görünüp kapatıldı. Bu test masaüstünün Vite/React arayüzünde yapıldı; güncel Electron/EXE bulut testi değildir.
+- Kullanıcı fiziksel telefonda menü, sipariş ve garson çağırmanın çalıştığını doğruladı. Ek telefon siparişi personel ekranında servis edildi durumunda görüldü.
+- Telefonun ağ adresinde menünün yüklenmede kalması yeniden üretildi. Next.js geliştirme kaynakları için yalnız `DEKAS_DEV_HOST` adresine izin eklendi; aynı LAN adresinde menünün açıldığı doğrulandı. Kurulum rehberi ve ortam örneği güncellendi.
+- Son kod düzenlemesinden sonra 21 test geçti. Test sonuçları canlı bağlantı kaybı, yetkisiz hesap/restoran ayrımı veya yük testinin yerine geçmez.
+- Sıradaki işler: gerçek bağlantı kaybı/yeniden bağlanma ve belirsiz yanıt kontrolü; yetkisiz hesap/başka restoran erişim testi; güncel Electron/Windows paketini hazırlayıp doğrulama. Ardından Android garson uygulaması ve bildirimler, daha sonra kamera. Web henüz internete yayımlanmadı; telefon denemesi aynı Wi-Fi ile yerel sunucuda yapıldı.
+
+
+
 Turuncu-beyaz / turuncu-antrasit temalı, dokunmatik kullanıma uygun restoran ve mutfak uygulaması. Electron + React + TypeScript + Vite.
 
 Kaynak deposu: [ArminSalman/dekas](https://github.com/ArminSalman/dekas) — **private**. İlk prototip `master` dalına `807cafd` commit'iyle gönderildi.
@@ -30,7 +42,7 @@ Garsonlar ekranında aktif masası olmayan personel pasife alınabilir. Hiç akt
 
 ## Sınırlar
 
-- Bağlantı ayarı yokken **yerel demo** çalışır. Supabase ayarları girildiğinde personel girişi ve ortak veritabanı kullanılır. Mobil push ve kamera yoktur; gerçek bulut kurulumu henüz doğrulanmadı.
+- Bağlantı ayarı yokken **yerel demo** çalışır. Supabase ayarları girildiğinde personel girişi ve ortak veritabanı kullanılır. Mobil push ve kamera yoktur; temel gerçek Supabase ve telefon akışı 20 Kasım’da doğrulandı; güncel EXE bulut testi bekliyor.
 - Siparişler/ayarlar bu bilgisayarda Electron profilindeki yerel depoda tutulur. Uygulamayı tekrar açınca korunur. Ayarlar ekranından örnek veriler sıfırlanabilir.
 - Demo bağlantısı sunucunun sağlıklı olduğu iddiası değildir. Ağın çevrimdışı sinyali veya simülasyon işlemleri durdurur. Gerçek internet/sunucu erişimi, web entegrasyonunda doğrulanacak.
 - Geçici atama kuralı: en az aktif masası olan aktif garson; eşitlikte listedeki sıra. Aktif masanın ataması korunur.
@@ -66,6 +78,6 @@ Ortak bağlantı için rehberdeki Supabase şemasını yükleyip iki `.env.local
 
 `npm run test:connected` iki arayüzü PGlite SQL ile sınar; Supabase Auth/API taşıması test içinde taklit edilir. Bu test canlı Supabase veya gerçek telefon denemesinin yerine geçmez. Test için yüklü Chrome gerekir (alternatif: `DEKAS_TEST_BROWSER=msedge`). Görseller `artifacts/qr-mobile-light.png`, `artifacts/qr-mobile-dark.png`, `artifacts/desktop-connected.png` içinde.
 
-Web derlemesi: `npm run web:build`; üretim sunucusu: `npm run web:start`. Önceden oluşturulan Windows EXE bu kodla henüz yeniden paketlenmedi; güncel sürüm kaynak komutlarıyla çalışır. Gerçek Supabase projesi ve yayın ortamı henüz kurulmadı.
+Web derlemesi: `npm run web:build`; üretim sunucusu: `npm run web:start`. Önceden oluşturulan Windows EXE bu kodla henüz yeniden paketlenmedi; güncel sürüm kaynak komutlarıyla çalışır. Gerçek Supabase test projesi kuruldu ve temel akış denendi. Web yayın ortamı henüz kurulmadı.
 
-Son arayüz düzenlemesi: logo ve karşılama başlıklarındaki dekoratif noktalar kaldırıldı. Güncel görünümü geliştirme sunucusundan kontrol et; önceki ekran görüntüleri eski metinleri gösterebilir. Yukarıdaki başarılı testler bağlantı geliştirmesinin kaydıdır; son metin değişikliğinden sonra tam test paketi tekrar çalıştırılmadı.
+Son arayüz düzenlemesi: logo ve karşılama başlıklarındaki dekoratif noktalar kaldırıldı. Güncel görünümü geliştirme sunucusundan kontrol et; önceki ekran görüntüleri eski metinleri gösterebilir. 20 Kasım LAN ayarı düzeltmesinden sonra 21 test yeniden geçti. Önceki derleme/Electron sonuçları tarihsel kayıttır; güncel Windows paketi henüz oluşturulmadı.

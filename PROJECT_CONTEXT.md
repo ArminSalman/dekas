@@ -1,8 +1,18 @@
 # Restoran ve kafe sistemi — proje bağlamı
 
-Son güncelleme: 12 Kasım 2026.
+Son güncelleme: 20 Kasım 2026.
 
 Bu belge kullanıcı kararlarını kaydeder; tamamlanmış uygulamanın kanıtı değildir. Öneriler ile açık kararlar ayrı tutulmalıdır.
+
+## Güncel durum — 20 Kasım 2026
+
+- `dekas-dev` Supabase test projesi kuruldu; migration ve seed SQL Editor üzerinden uygulandı. Örnek restoran, 12 masa, 8 ürün ve 4 garson doğrulandı. Migration SQL Editor ile uygulandığı için bulut migration geçmişinde CLI kaydı yoktur; başlangıç SQL dosyası yeniden uygulanmamalı.
+- Test personeli oluşturulup restorana bağlandı. Yerel ortam dosyaları hazır ve Git dışında; parola veya gizli sunucu anahtarı depoya eklenmedi.
+- Gerçek Supabase Auth/API ile personel girişi, iki masada doğrudan/onaylı sipariş, otomatik atama, mutfak–servis ve müşteri makbuz güncellemeleri denendi. Garson çağrısı görünüp kapatıldı. Bu test masaüstünün Vite/React arayüzünde yapıldı; güncel Electron/EXE bulut testi değildir.
+- Kullanıcı fiziksel telefonda menü, sipariş ve garson çağırmanın çalıştığını doğruladı. Ek telefon siparişi personel ekranında servis edildi durumunda görüldü.
+- Telefonun ağ adresinde menünün yüklenmede kalması yeniden üretildi. Next.js geliştirme kaynakları için yalnız `DEKAS_DEV_HOST` adresine izin eklendi; aynı LAN adresinde menünün açıldığı doğrulandı. Kurulum rehberi ve ortam örneği güncellendi.
+- Son kod düzenlemesinden sonra 21 test geçti. Test sonuçları canlı bağlantı kaybı, yetkisiz hesap/restoran ayrımı veya yük testinin yerine geçmez.
+- Sıradaki işler: gerçek bağlantı kaybı/yeniden bağlanma ve belirsiz yanıt kontrolü; yetkisiz hesap/başka restoran erişim testi; güncel Electron/Windows paketini hazırlayıp doğrulama. Ardından Android garson uygulaması ve bildirimler, daha sonra kamera. Web henüz internete yayımlanmadı; telefon denemesi aynı Wi-Fi ile yerel sunucuda yapıldı.
 
 ## Amaç
 
@@ -49,7 +59,7 @@ Kullanıcı son tarifinde masadaki müşteri sayısını/doluluğunu kamerayla k
 
 ## Açık kararlar
 
-Sunucu sağlayıcısının gerçek kurulumu; kalıcı otomatik atama kuralları; onay rolü; kullanıcı hesapları ve işletme ayrımı; bildirim altyapısı; gerçek sunucuda yeniden bağlanma davranışı; kamera, model, veri ve donanım ayrıntıları.
+Üretim sunucusu/yayın ortamı (Supabase test projesi kuruldu); kalıcı otomatik atama kuralları; onay rolü; kullanıcı hesapları ve işletme ayrımı; bildirim altyapısı; gerçek sunucuda yeniden bağlanma davranışı; kamera, model, veri ve donanım ayrıntıları.
 
 ## Plan ve çalışma durumu
 
@@ -59,11 +69,13 @@ Sunucu sağlayıcısının gerçek kurulumu; kalıcı otomatik atama kuralları;
 
 ## Sonraki çalışma için bağlam
 
-Ana ilerleme kaydı `PROJECT_PLAN.md` dosyasıdır. Kullanıcı yapılanları beğendiğini söyledi ve geliştirmeye devam edilmesini istedi; bütün masaüstü senaryolarını tek tek denediği varsayılmamalı. Güncel çalışma QR müşteri web sitesi ve ortak veritabanı aşamasıdır.
+Aşağıdaki 11–12 Kasım kayıtları tarihsel durumu anlatır; tamamlanma durumu için üstteki 20 Kasım bölümünü esas al.
 
-QR müşteri web sitesi Next.js + TypeScript, ortak veri katmanı Supabase/PostgreSQL olarak uygulandı. Restoran üyeliği ve veri ayrımı SQL'de tanımlandı; gerçek servis üzerinde doğrulama bekliyor. Sıradaki hedef, Supabase test ortamını kurup fiziksel telefondan verilen siparişin doğru masaya ulaşmasını ve restoran ayarına göre masaüstü–mutfak akışını doğrulamaktır. Garson çağrısı bu aşamada kaydedilir; mobil bildirim Android aşamasında eklenir. Web–masaüstü testi sonrasında Android, daha sonra kamera gelir.
+Ana ilerleme kaydı `PROJECT_PLAN.md` dosyasıdır. Kullanıcı yapılanları beğendiğini söyledi ve geliştirmeye devam edilmesini istedi; bütün masaüstü senaryolarını tek tek denediği varsayılmamalı. Güncel çalışma QR müşteri web sitesi ve ortak veritabanı aşamasının kalan hata/erişim kontrolleri ve Windows paket doğrulamasıdır.
 
-Önceki yalnızca planlama talimatı daha sonraki “başlayalım” talimatıyla ilerletildi. Kullanıcı Supabase projesinin henüz olmadığını belirtti ve kurulum adımlarının hazırlanmasını istedi. [SUPABASE_SETUP.md](SUPABASE_SETUP.md) bu hazırlığı içerir. Proje oluşturma, SQL'i buluta uygulama ve gerçek bağlantı doğrulaması henüz yapılmadı.
+QR müşteri web sitesi Next.js + TypeScript, ortak veri katmanı Supabase/PostgreSQL olarak uygulandı. Restoran üyeliği ve veri ayrımı SQL'de tanımlandı; gerçek servis üzerinde doğrulama bekliyor. Bu temel akış 20 Kasım’da gerçek Supabase ve telefonla doğrulandı; kalan kontroller yukarıdaki güncel durum bölümündedir. Garson çağrısı bu aşamada kaydedilir; mobil bildirim Android aşamasında eklenir. Web–masaüstü testi sonrasında Android, daha sonra kamera gelir.
+
+Önceki yalnızca planlama talimatı daha sonraki “başlayalım” talimatıyla ilerletildi. Kullanıcı Supabase projesinin henüz olmadığını belirtti ve kurulum adımlarının hazırlanmasını istedi. [SUPABASE_SETUP.md](SUPABASE_SETUP.md) bu hazırlığı içerir. Bu hazırlığın ardından 20 Kasım’da test projesi kuruldu ve temel gerçek bağlantı doğrulandı.
 
 12 Kasım geliştirmesi: SQL migration ve örnek restoran verileri, Next.js QR menüsü, sepet, sipariş makbuzu/durum takibi ve garson çağırma eklendi. Masaüstüne Supabase personel girişi, ortak sipariş/çağrı görünümü, durum komutları ve masa QR kodu eklendi. Ayarlar yoksa mevcut demo çalışır; eksik ayar veya sunucu hatasında demoya geçilmez. Siparişler üç saniyede bir sorgulanır. Yanıtı belirsiz müşteri gönderimi aynı kimlikle tekrar edilir; sunucu çift kaydı engeller. Gerçek Supabase kurulum ve doğrulaması henüz yapılmadı. SQL şemasında tüm restoran üyeleri aynı personel yetkisine sahip; ayrıntılı rol ayrımı açık karar olarak kalır. Sunucu ataması geçici olarak en az aktif masalı garsonu, eşitlikte garson kimliğini kullanır; demo uygulamasının liste sırası kuralından farklıdır ve nihai işletme politikası değildir.
 

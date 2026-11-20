@@ -1,6 +1,6 @@
 # Dekas — Supabase test ortamı kurulumu
 
-12 Kasım 2026. Bu rehber yeni bir geliştirme projesi içindir. Supabase hesabı/projesi henüz oluşturulmadı; aşağıdaki işlemler bulutta çalıştırılmadı. QR menüsü ve masaüstü bağlantı kodu hazır. Bağlantı ayarı yoksa Windows uygulaması yerel demoda açılır; geçerli ayarlar sağlandığında personel girişi ister. Eksik ayar veya sunucu hatasında demoya dönmez. Gerçek Supabase Auth/API bağlantısı henüz doğrulanmadı.
+Güncelleme: 20 Kasım 2026. Bu rehber yeni bir geliştirme projesi içindir. Mevcut `dekas-dev` test projesinde migration/seed zaten uygulandı; başlangıç migration tekrar çalıştırılmamalı. QR menüsü ve masaüstü bağlantı kodu hazır. Bağlantı ayarı yoksa Windows uygulaması yerel demoda açılır; geçerli ayarlar sağlandığında personel girişi ister. Eksik ayar veya sunucu hatasında demoya dönmez. Gerçek Auth/API ile temel giriş, sipariş ve çağrı akışı doğrulandı. Fiziksel telefon denemesi kullanıcı tarafından onaylandı; kalan kontroller proje planında.
 
 ## 1. Test projesini oluştur
 
@@ -128,9 +128,9 @@ npm run web:start
 
 Windows EXE içine bağlantı ayarları derleme anında girer. `.env.local` değişikliği eski EXE'yi güncellemez; `npm run package:win` ile yeniden paketlemek gerekir. Personel parolası ortam dosyasına yazılmaz; uygulamanın giriş ekranında kullanılır.
 
-## 7. Gerçek Supabase uçtan uca kontrol — henüz yapılmadı
+## 7. Gerçek Supabase uçtan uca kontrol
 
-Yerel testte arayüzler ve SQL birlikte denendi. Aşağıdaki kontrol gerçek Supabase ve telefon üzerinden ayrıca yapılmalı:
+20 Kasım’da temel giriş, iki masada doğrudan/onaylı servis ve çağrı akışı gerçek Supabase ile denendi; fiziksel telefon kullanımı doğrulandı. Aşağıdaki liste yeni kurulumlar ve kalan kontroller için referanstır. Özellikle 7–8 numaralı hata/erişim kontrolleri açıktır:
 
 1. Masaüstünde test personeliyle giriş yap; doğru restoranın 12 masasını gör.
 2. Masa 1 QR bağlantısını telefonda aç. Telefon için `localhost` kendi telefonudur; ortak ağdaki bilgisayar adresi veya yayınlanmış HTTPS adresi gerekir. Web dağıtımı henüz seçilmedi.
@@ -152,3 +152,5 @@ npm run build
 `tests/database.test.ts`, PGlite PostgreSQL motorunda migration ve seed'i çalıştırır; test içinde Supabase Auth için küçük bir taklit şema oluşturur. Bu test şemasını Supabase'e yükleme. Testler SQL iş kurallarını doğrular; gerçek Auth, PostgREST, eşzamanlı bağlantılar, yük veya telefon–masaüstü entegrasyonunun kanıtı değildir. `npm run build` Windows ön yüzünü, `npm run web:build` QR web sitesini derler. `npm run test:connected` yüklü Chrome ile iki arayüzü ve gerçek SQL fonksiyonlarını birlikte sınar; barındırılan Supabase Auth/PostgREST yerine yalnız test süresince bellek içi bir taşıma katmanı kullanır. Bu test gerçek Supabase projesine veri yazmaz. Test sunucuları işlem sonunda kapatılır; Chrome yerine Edge için DEKAS_TEST_BROWSER=msedge kullanılabilir.
 
 Kurulum sırasında paylaşılabilecek sonuç: projenin oluşturulduğu, migration/seed'in uygulanma durumu ve varsa gizli bilgi içermeyen hata mesajı. Anahtar veya parola paylaşman gerekmez.
+
+Telefonla geliştirme sunucusunu denerken `web/.env.local` dosyasına `DEKAS_DEV_HOST=192.168.1.107` gibi bilgisayarın güncel Wi-Fi IP adresini ekle (protokol/port yazma), ardından web sunucusunu yeniden başlat. Next.js geliştirme kaynaklarını yalnız localhost ve bu belirtilen adresten kabul eder. Bu ayar olmazsa sayfanın ilk metni açılıp “Menü yükleniyor” aşamasında kalabilir. IP değiştiğinde bu değeri de güncelle. Eski EXE yerine gerçek bağlantı testi için güncel personel arayüzünü veya kaynak masaüstü uygulamasını kullan.

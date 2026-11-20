@@ -1,6 +1,6 @@
 # Dekas — kullanıcı kontrol listesi
 
-Güncelleme: 12 Kasım 2026. Kutular kullanıcının henüz kaydedilmemiş kontrolleridir; otomatik testlerin sonuçları değildir.
+Güncelleme: 20 Kasım 2026. İşaretli kontrollerde kullanıcı doğrulaması veya gözlenen arayüz testi belirtilir; diğerleri bekler.
 
 ## 1. Şimdi kontrol edilebilen QR menü önizlemesi
 
@@ -44,19 +44,20 @@ Supabase URL/anahtar/restoran değişkenleri tanımlı değilken yerel demo aç�
 
 Önce [Supabase kurulum rehberini](SUPABASE_SETUP.md) uygula: proje, migration/seed, personel hesabı ve restoran üyeliği; ardından kök ve web klasöründeki ortam ayarları. İki uygulamayı yukarıdaki komutlarla ayrı terminallerde çalıştır.
 
-- [ ] Personel hesabıyla giriş yapılınca doğru restoran ve masalar geliyor. Yetkisiz hesap restoran verisini göremiyor.
+- [x] Personel hesabıyla doğru restoran ve 12 masa geliyor (gerçek Auth/API arayüz testi).
+- [ ] Yetkisiz hesap ve başka restoran erişim ayrımı gerçek API üzerinden doğrulanıyor.
 - [ ] Masa seçip **Seçili masanın QR kodu** ile açılan bağlantı doğru masayı gösteriyor. İkinci masayı da ayrı test et.
-- [ ] Telefondan gönderilen sipariş doğru ürün, adet ve fiyatla doğru masada görünüyor; yaklaşık üç saniyelik sorgulama aralığına izin ver.
-- [ ] Hem doğrudan mutfak hem personel onaylı akış gerçek bağlantıda tamamlanıyor; müşterinin son sipariş durumu yenileniyor.
-- [ ] Garson çağrısı masaüstünde doğru masayla görünüyor; tamamlayınca listeden kalkıyor. Android bildirimi henüz yok.
+- [x] Fiziksel telefonda menü/sipariş çalışıyor (kullanıcı doğrulaması); yeni Masa 1 burger siparişi 320 TL ile personel ekranında görüldü.
+- [x] Doğrudan ve personel onaylı akışlar gerçek bağlantıda servis edildi durumuna ulaştı; müşteri durumu yenilendi (iki masa, tarayıcı testi).
+- [x] Garson çağrısı personel arayüzünde göründü ve kapatıldı; kullanıcı telefondan çağrının çalıştığını da doğruladı. Android bildirimi henüz yok.
 - [ ] Bağlantı kesilince işlemler kapanıyor; geri gelince sunucu durumu yeniden okunuyor. Masaüstü örnek verilere dönmüyor.
 - [ ] Sipariş gönderiminin yanıtı kaybolursa aynı sekmede yeniden deneme tek sipariş oluşturuyor. Bekleyen isteği çözmeden sekmeyi kapatma veya tarayıcı verisini silme; tekrar kimliği sekmede tutulur.
 - [ ] Çıkış yapınca personel ekranı kapanıyor; yeni girişte sunucudaki veriler geliyor.
 
-Telefon için QR adresinde `localhost` kullanma; aynı ağdaki bilgisayarın web adresi veya yayınlanmış HTTPS adresi gerekir. Ayrıntılar kurulum rehberinde. Fiziksel telefon, gerçek Supabase Auth/API ve paketlenmiş EXE ile bulut testi henüz yapılmadı.
+Telefon için QR adresinde `localhost` kullanma; aynı ağdaki bilgisayarın web adresi veya yayınlanmış HTTPS adresi gerekir. Ayrıntılar kurulum rehberinde. Fiziksel telefon ve temel gerçek Auth/API testi yapıldı. Güncel Electron/paketlenmiş EXE, canlı kesinti/yanıt kaybı ve erişim ayrımı testleri bekliyor.
 
 ## Önceki otomatik doğrulamalar
 
-Son bağlantı geliştirmesinde 21 birim/SQL testi, masaüstü ve web üretim derlemeleri, Electron demo testi ve yerel QR–SQL–masaüstü testi geçti. Yerel entegrasyonda Auth/PostgREST taşıması taklit edildi. Makbuzun ilk hata sonrası kurtarılması, geciken eski yanıtın yeni siparişi ezmemesi, çift gönderim koruması ve bağlantı dönüşü kontrol edildi. Son nokta kaldırma değişikliği metin düzenlemesidir; ardından tam test paketi yeniden çalıştırılmadı.
+Son bağlantı geliştirmesinde 21 birim/SQL testi, masaüstü ve web üretim derlemeleri, Electron demo testi ve yerel QR–SQL–masaüstü testi geçti. Yerel entegrasyonda Auth/PostgREST taşıması taklit edildi. Makbuzun ilk hata sonrası kurtarılması, geciken eski yanıtın yeni siparişi ezmemesi, çift gönderim koruması ve bağlantı dönüşü kontrol edildi. 20 Kasım’daki LAN geliştirme ayarı düzeltmesinden sonra 21 test yeniden geçti.
 
 Geri bildirimi ekran adı + yaptığın işlem + beklediğin sonuç + gördüğün sonuç şeklinde iletebilirsin. Anahtar veya parola paylaşman gerekmez.
