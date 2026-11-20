@@ -1,6 +1,6 @@
 # Dekas — kullanıcı kontrol listesi
 
-Güncelleme: 20 Kasım 2026. İşaretli kontrollerde kullanıcı doğrulaması veya gözlenen arayüz testi belirtilir; diğerleri bekler.
+Güncelleme: 21 Kasım 2026. İşaretli kontrollerde kullanıcı doğrulaması veya gözlenen arayüz testi belirtilir; diğerleri bekler.
 
 ## 1. Şimdi kontrol edilebilen QR menü önizlemesi
 
@@ -45,19 +45,22 @@ Supabase URL/anahtar/restoran değişkenleri tanımlı değilken yerel demo aç�
 Önce [Supabase kurulum rehberini](SUPABASE_SETUP.md) uygula: proje, migration/seed, personel hesabı ve restoran üyeliği; ardından kök ve web klasöründeki ortam ayarları. İki uygulamayı yukarıdaki komutlarla ayrı terminallerde çalıştır.
 
 - [x] Personel hesabıyla doğru restoran ve 12 masa geliyor (gerçek Auth/API arayüz testi).
-- [ ] Yetkisiz hesap ve başka restoran erişim ayrımı gerçek API üzerinden doğrulanıyor.
+- [x] Üyeliği olmayan gerçek hesabın restoran snapshot erişimi reddedildi; doğru yetki mesajı gözlendi.
+- [ ] İkinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı doğrulanıyor.
 - [ ] Masa seçip **Seçili masanın QR kodu** ile açılan bağlantı doğru masayı gösteriyor. İkinci masayı da ayrı test et.
 - [x] Fiziksel telefonda menü/sipariş çalışıyor (kullanıcı doğrulaması); yeni Masa 1 burger siparişi 320 TL ile personel ekranında görüldü.
 - [x] Doğrudan ve personel onaylı akışlar gerçek bağlantıda servis edildi durumuna ulaştı; müşteri durumu yenilendi (iki masa, tarayıcı testi).
 - [x] Garson çağrısı personel arayüzünde göründü ve kapatıldı; kullanıcı telefondan çağrının çalıştığını da doğruladı. Android bildirimi henüz yok.
-- [ ] Bağlantı kesilince işlemler kapanıyor; geri gelince sunucu durumu yeniden okunuyor. Masaüstü örnek verilere dönmüyor.
-- [ ] Sipariş gönderiminin yanıtı kaybolursa aynı sekmede yeniden deneme tek sipariş oluşturuyor. Bekleyen isteği çözmeden sekmeyi kapatma veya tarayıcı verisini silme; tekrar kimliği sekmede tutulur.
+- [x] Kullanıcı telefon ve personel ekranında bağlantı kesintisi/geri dönüşün çalıştığını bildirdi; telefondan geri dönüş sonrası yeni sipariş ulaştı.
+- [x] Gerçek API ile yanıt kaybı fetch sınırında enjekte edilerek aynı kimlikle tekrarın aynı kayda döndüğü doğrulandı; kalıcı istek kaydı da yeniden açılarak denendi. Tarayıcı/OS yanıt kaybı ayrıca otomatik denenmedi.
 - [ ] Çıkış yapınca personel ekranı kapanıyor; yeni girişte sunucudaki veriler geliyor.
 
-Telefon için QR adresinde `localhost` kullanma; aynı ağdaki bilgisayarın web adresi veya yayınlanmış HTTPS adresi gerekir. Ayrıntılar kurulum rehberinde. Fiziksel telefon ve temel gerçek Auth/API testi yapıldı. Güncel Electron/paketlenmiş EXE, canlı kesinti/yanıt kaybı ve erişim ayrımı testleri bekliyor.
+Telefon için QR adresinde `localhost` kullanma; aynı ağdaki bilgisayarın web adresi veya yayınlanmış HTTPS adresi gerekir. Ayrıntılar kurulum rehberinde. Fiziksel telefon ve temel gerçek Auth/API testi yapıldı. Güncel Electron/paketlenmiş EXE ve ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı testleri bekliyor.
 
 ## Önceki otomatik doğrulamalar
 
 Son bağlantı geliştirmesinde 21 birim/SQL testi, masaüstü ve web üretim derlemeleri, Electron demo testi ve yerel QR–SQL–masaüstü testi geçti. Yerel entegrasyonda Auth/PostgREST taşıması taklit edildi. Makbuzun ilk hata sonrası kurtarılması, geciken eski yanıtın yeni siparişi ezmemesi, çift gönderim koruması ve bağlantı dönüşü kontrol edildi. 20 Kasım’daki LAN geliştirme ayarı düzeltmesinden sonra 21 test yeniden geçti.
 
 Geri bildirimi ekran adı + yaptığın işlem + beklediğin sonuç + gördüğün sonuç şeklinde iletebilirsin. Anahtar veya parola paylaşman gerekmez.
+
+21 Kasım doğrulaması: yetki/ağ hatası ayrımı için beş yeni test dahil 26 test geçti; masaüstü ön yüz derlemesi başarılı. Gerçek yetkisiz hesap ekranı da kontrol edildi. Ayrıntılı test kapsamı entegrasyon planında.

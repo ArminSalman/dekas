@@ -1,14 +1,17 @@
 # Dekas — Windows masaüstü prototipi
 
-## Güncel durum — 20 Kasım 2026
+## Güncel durum — 21 Kasım 2026
 
 - `dekas-dev` Supabase test projesi kuruldu; migration ve seed SQL Editor üzerinden uygulandı. Örnek restoran, 12 masa, 8 ürün ve 4 garson doğrulandı. Migration SQL Editor ile uygulandığı için bulut migration geçmişinde CLI kaydı yoktur; başlangıç SQL dosyası yeniden uygulanmamalı.
 - Test personeli oluşturulup restorana bağlandı. Yerel ortam dosyaları hazır ve Git dışında; parola veya gizli sunucu anahtarı depoya eklenmedi.
 - Gerçek Supabase Auth/API ile personel girişi, iki masada doğrudan/onaylı sipariş, otomatik atama, mutfak–servis ve müşteri makbuz güncellemeleri denendi. Garson çağrısı görünüp kapatıldı. Bu test masaüstünün Vite/React arayüzünde yapıldı; güncel Electron/EXE bulut testi değildir.
 - Kullanıcı fiziksel telefonda menü, sipariş ve garson çağırmanın çalıştığını doğruladı. Ek telefon siparişi personel ekranında servis edildi durumunda görüldü.
 - Telefonun ağ adresinde menünün yüklenmede kalması yeniden üretildi. Next.js geliştirme kaynakları için yalnız `DEKAS_DEV_HOST` adresine izin eklendi; aynı LAN adresinde menünün açıldığı doğrulandı. Kurulum rehberi ve ortam örneği güncellendi.
-- Son kod düzenlemesinden sonra 21 test geçti. Test sonuçları canlı bağlantı kaybı, yetkisiz hesap/restoran ayrımı veya yük testinin yerine geçmez.
-- Sıradaki işler: gerçek bağlantı kaybı/yeniden bağlanma ve belirsiz yanıt kontrolü; yetkisiz hesap/başka restoran erişim testi; güncel Electron/Windows paketini hazırlayıp doğrulama. Ardından Android garson uygulaması ve bildirimler, daha sonra kamera. Web henüz internete yayımlanmadı; telefon denemesi aynı Wi-Fi ile yerel sunucuda yapıldı.
+- 21 Kasım: kullanıcı fiziksel telefonda bağlantı kesilince işlem düğmelerinin pasifleşmesini, internet geri gelince yenilemeden etkinleşmesini ve ardından yeni siparişin ulaşmasını doğruladı. Personel ekranı bağlantı kesintisi/geri dönüş kontrolünün de çalıştığını bildirdi.
+- Gerçek Supabase API üzerinde yanıt kaybı fetch sınırında enjekte edildi: kaydedilen siparişin tekrarı aynı kimlik/makbuzla sonuçlandı; farklı içerikle aynı kimlik reddedildi. Anonim personel işlemleri, doğrudan sipariş tablosu okuma ve başka masadan makbuz okuma reddedildi. Bu test işletim sistemi ağ kesintisinin yerine geçmez.
+- Üyeliği olmayan gerçek test hesabında snapshot erişimi reddedildi. Yanıltıcı bağlantı uyarısı düzeltildi: artık “Restorana erişilemiyor” / “Bu restorana erişim yetkiniz yok.” gösteriliyor. Yetki reddinde eski snapshot ve QR temizlenir; ağ hatasında varsa eski snapshot salt okunur korunur.
+- Son düzeltmede 26 test ve masaüstü ön yüz üretim derlemesi geçti; mevcut 500 kB parça boyutu uyarısı sürüyor.
+- Sıradaki işler: ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı; ardından güncel Electron/Windows paketi ve gerçek sunucu doğrulaması. Android/bildirimler ve kamera henüz başlamadı. Web yayında değil; telefon testi aynı Wi-Fi üzerinde yapıldı.
 
 
 

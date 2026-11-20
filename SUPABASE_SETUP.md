@@ -1,6 +1,6 @@
 # Dekas — Supabase test ortamı kurulumu
 
-Güncelleme: 20 Kasım 2026. Bu rehber yeni bir geliştirme projesi içindir. Mevcut `dekas-dev` test projesinde migration/seed zaten uygulandı; başlangıç migration tekrar çalıştırılmamalı. QR menüsü ve masaüstü bağlantı kodu hazır. Bağlantı ayarı yoksa Windows uygulaması yerel demoda açılır; geçerli ayarlar sağlandığında personel girişi ister. Eksik ayar veya sunucu hatasında demoya dönmez. Gerçek Auth/API ile temel giriş, sipariş ve çağrı akışı doğrulandı. Fiziksel telefon denemesi kullanıcı tarafından onaylandı; kalan kontroller proje planında.
+Güncelleme: 21 Kasım 2026. Bu rehber yeni bir geliştirme projesi içindir. Mevcut `dekas-dev` test projesinde migration/seed zaten uygulandı; başlangıç migration tekrar çalıştırılmamalı. QR menüsü ve masaüstü bağlantı kodu hazır. Bağlantı ayarı yoksa Windows uygulaması yerel demoda açılır; geçerli ayarlar sağlandığında personel girişi ister. Eksik ayar veya sunucu hatasında demoya dönmez. Gerçek Auth/API ile temel giriş, sipariş ve çağrı akışı doğrulandı. Fiziksel telefon denemesi kullanıcı tarafından onaylandı; kalan kontroller proje planında.
 
 ## 1. Test projesini oluştur
 
@@ -154,3 +154,5 @@ npm run build
 Kurulum sırasında paylaşılabilecek sonuç: projenin oluşturulduğu, migration/seed'in uygulanma durumu ve varsa gizli bilgi içermeyen hata mesajı. Anahtar veya parola paylaşman gerekmez.
 
 Telefonla geliştirme sunucusunu denerken `web/.env.local` dosyasına `DEKAS_DEV_HOST=192.168.1.107` gibi bilgisayarın güncel Wi-Fi IP adresini ekle (protokol/port yazma), ardından web sunucusunu yeniden başlat. Next.js geliştirme kaynaklarını yalnız localhost ve bu belirtilen adresten kabul eder. Bu ayar olmazsa sayfanın ilk metni açılıp “Menü yükleniyor” aşamasında kalabilir. IP değiştiğinde bu değeri de güncelle. Eski EXE yerine gerçek bağlantı testi için güncel personel arayüzünü veya kaynak masaüstü uygulamasını kullan.
+
+21 Kasım test durumu: kullanıcı telefon/personel ekranı bağlantı geri dönüşünü doğruladı. Gerçek API üzerinde enjekte edilmiş yanıt kaybı ve anonim erişim kontrolleri geçti. Üyeliği olmayan hesap giriş yapabilir ancak restoran verilerini alamaz; ekranda “Bu restorana erişim yetkiniz yok.” görünmelidir. İkinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı ve güncel EXE kontrolü bekliyor.

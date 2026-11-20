@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createClient, type Session } from '@supabase/supabase-js';
 import QRCode from 'qrcode';
 import { connectionConfig } from '../shared/connection';
+import { staffReadFailure } from '../shared/staff-error';
 import type { State } from './domain';
 import App from './App';
 export type RemoteState = Omit<State,'tables'> & {restaurantName:string;calls:{id:string;tableId:number;createdAt:number}[];tables:(State['tables'][number]&{token:string})[]};
@@ -19,13 +20,14 @@ const client=config&&!configError?createClient(config.url,config.key,{auth:{dete
 export default function ConnectedApp(){
   const [session,setSession]=useState<Session|null>(null); const [loaded,setLoaded]=useState(!client);
   const [data,setData]=useState<RemoteState|null>(null);const [error,setError]=useState('');
+  const [accessDenied,setAccessDenied]=useState(false);
   const [busy,setBusy]=useState(false);const [email,setEmail]=useState('');const [password,setPassword]=useState('');
   const [qr,setQr]=useState<{image:string;url:string;tableId:number}|null>(null);
-  const generation=useRef(0);const writing=useRef(false);
+  const generation=useRef(0);const writing=useRef(false);const hasSnapshot=useRef(false);
   useEffect(()=>{
     if(!client)return;
     let alive=true;
-    const apply=(s:Session|null)=>{if(!alive)return;generation.current++;setSession(s);setLoaded(true);setData(null);setError('');};
+    const apply=(s:Session|null)=>{if(!alive)return;generation.current++;hasSnapshot.current=false;setSession(s);setLoaded(true);setData(null);setError('');setAccessDenied(false);};
     client.auth.getSession().then(({data,error})=>{if(alive){if(error){setError(error.message);setLoaded(true);}else apply(data.session);}});
     const {data:listener}=client.auth.onAuthStateChange((event,s)=>{if(event==='SIGNED_IN'||event==='SIGNED_OUT')apply(s);});
     return()=>{alive=false;generation.current++;listener.subscription.unsubscribe();};
@@ -39,8 +41,13 @@ export default function ConnectedApp(){
         if(!navigator.onLine)throw new Error('İnternet bağlantısı yok.');
         const {data,error}=await client!.rpc('staff_snapshot',{p_restaurant:env.VITE_RESTAURANT_ID});
         if(!alive||version!==generation.current)return;
-        if(error)throw error;setData(data);setError('');
-      }catch(e){if(alive&&version===generation.current){setError(e instanceof Error?e.message:'Sunucuya ulaşılamıyor. Son bilinen veriler gösteriliyor.');setData(s=>s?{...s,online:false}:null);}}
+        if(error)throw error;hasSnapshot.current=true;setData(data);setError('');setAccessDenied(false);
+      }catch(e){if(alive&&version===generation.current){
+        const failure=staffReadFailure(e,hasSnapshot.current);
+        setError(failure.message);setAccessDenied(failure.accessDenied);
+        setData(s=>failure.accessDenied?null:s?{...s,online:false}:null);
+        if(failure.accessDenied){hasSnapshot.current=false;setQr(null);}
+      }}
       finally{polling=false;}
     }
     void refresh();const timer=setInterval(refresh,3000);
@@ -73,5 +80,5 @@ export default function ConnectedApp(){
   return <div className="remote-login"><form className="remote-card" onSubmit={async e=>{
     e.preventDefault();if(!client||busy)return;setBusy(true);setError('');
     try{const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;setPassword('');}catch{setError('Giriş yapılamadı. E-posta, parola ve bağlantıyı kontrol edin.');}finally{setBusy(false);}
-  }}><div className="brand">dekas</div><h1>{configError?'Bağlantı ayarları eksik':session?'Restoran yükleniyor':'Restoranınıza giriş yapın'}</h1><p>Ortak siparişler ve mutfak ekranı</p>{(configError||error)&&<p role="alert" className="alert">{configError||error}</p>}{!configError&&loaded&&!session&&<><label>E-posta<input type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Parola<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button className="button primary full" disabled={busy}>{busy?'Giriş yapılıyor…':'Giriş yap'}</button></>}{!loaded&&<p>Oturum kontrol ediliyor…</p>}{session&&<><p>Bağlantı üç saniyede bir yeniden kontrol edilir.</p><button type="button" className="button secondary" onClick={logout}>Çıkış yap</button></>}<small>Hesabınızın restoran üyeliği Supabase üzerinden tanımlanmalıdır.</small></form></div>;
+  }}><div className="brand">dekas</div><h1>{configError?'Bağlantı ayarları eksik':session?(accessDenied?'Restorana erişilemiyor':'Restoran yükleniyor'):'Restoranınıza giriş yapın'}</h1><p>Ortak siparişler ve mutfak ekranı</p>{(configError||error)&&<p role="alert" className="alert">{configError||error}</p>}{!configError&&loaded&&!session&&<><label>E-posta<input type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Parola<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button className="button primary full" disabled={busy}>{busy?'Giriş yapılıyor…':'Giriş yap'}</button></>}{!loaded&&<p>Oturum kontrol ediliyor…</p>}{session&&<><p>{accessDenied?'Bu hesabın restoran üyeliğini yöneticinizden kontrol etmesini isteyin.':'Bağlantı üç saniyede bir yeniden kontrol edilir.'}</p><button type="button" className="button secondary" onClick={logout}>Çıkış yap</button></>}<small>Hesabınızın restoran üyeliği Supabase üzerinden tanımlanmalıdır.</small></form></div>;
 }

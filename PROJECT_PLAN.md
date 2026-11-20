@@ -1,6 +1,6 @@
 # Restoran ve kafe sistemi — prototip planı
 
-Güncelleme: 20 Kasım 2026. Kullanıcı kararları: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
+Güncelleme: 21 Kasım 2026. Kullanıcı kararları: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
 
 Aşama sırası kullanıcı kararıdır. Aşağıdaki ekran ayrıntıları, teknik yaklaşım ve kontrol senaryoları asistan önerisidir. Kullanıcı önerilen teknoloji setini denemeyi kabul etti. İlk Windows yerel prototipi geliştirildi; QR/ortak veri istemcileri ve SQL hazır; gerçek Supabase ve fiziksel telefonla temel akış doğrulandı; hata/erişim ve güncel Windows paket kontrolleri bekliyor. Çalıştırma bilgileri README.md içindedir.
 
@@ -18,25 +18,31 @@ Bu dosya projenin ana ilerleme kaydıdır. İlk prototipin ayrıntılı görev v
 - [x] Kullanıcı geri bildirimiyle logo ve karşılama başlıklarındaki dekoratif noktaların kaldırılması.
 - [x] Önizleme, yerel demo ve gerçek bağlantı için [kullanıcı kontrol listesi](USER_CHECKLIST.md).
 - [x] Gerçek Supabase Auth/API ile temel giriş, sipariş, çağrı ve servis akışı.
-- [ ] Canlı bağlantı kesintisi/yanıt kaybı ve yetkisiz hesap/restoran ayrımı kontrolleri.
+- [x] Kullanıcıyla telefon/personel bağlantı kesintisi ve geri dönüş kontrolü.
+- [x] Gerçek API yanıt kaybı/aynı kimlikle tekrar ve anonim erişim kontrolü.
+- [x] Üyeliği olmayan gerçek hesabın snapshot erişiminin reddi ve doğru hata ekranı.
+- [ ] İkinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı.
 - [x] Fiziksel telefonda menü/sipariş/çağrı ve personel React arayüzünde servis doğrulaması.
 - [ ] Güncel Electron/Windows EXE ile gerçek sunucu testi ve yeniden paketleme.
 - [ ] Android garson uygulaması ve mobil bildirimler.
 - [ ] Kamera entegrasyonu ve olay bazında doğrulama.
 
-**Hemen sıradaki adım:** Canlı bağlantı kesintisi ve yetkisiz erişim kontrolleri; ardından güncel Windows paketi ve Electron üzerinden bulut doğrulaması. Android aşaması bunlardan sonra.
+**Hemen sıradaki adım:** İkinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı; ardından güncel Windows paketi ve Electron üzerinden bulut doğrulaması. Android aşaması bunlardan sonra.
 
 **Bu güncellemenin kapsamı:** Supabase test kurulumu, gerçek Auth/API ve telefonla temel akış testi, LAN geliştirme erişimi düzeltmesi. Ayrıntılı geçmiş ve test sınırları [entegrasyon planında](docs/superpowers/plans/2026-11-12-qr-integration.md).
 
-## Güncel durum — 20 Kasım 2026
+## Güncel durum — 21 Kasım 2026
 
 - `dekas-dev` Supabase test projesi kuruldu; migration ve seed SQL Editor üzerinden uygulandı. Örnek restoran, 12 masa, 8 ürün ve 4 garson doğrulandı. Migration SQL Editor ile uygulandığı için bulut migration geçmişinde CLI kaydı yoktur; başlangıç SQL dosyası yeniden uygulanmamalı.
 - Test personeli oluşturulup restorana bağlandı. Yerel ortam dosyaları hazır ve Git dışında; parola veya gizli sunucu anahtarı depoya eklenmedi.
 - Gerçek Supabase Auth/API ile personel girişi, iki masada doğrudan/onaylı sipariş, otomatik atama, mutfak–servis ve müşteri makbuz güncellemeleri denendi. Garson çağrısı görünüp kapatıldı. Bu test masaüstünün Vite/React arayüzünde yapıldı; güncel Electron/EXE bulut testi değildir.
 - Kullanıcı fiziksel telefonda menü, sipariş ve garson çağırmanın çalıştığını doğruladı. Ek telefon siparişi personel ekranında servis edildi durumunda görüldü.
 - Telefonun ağ adresinde menünün yüklenmede kalması yeniden üretildi. Next.js geliştirme kaynakları için yalnız `DEKAS_DEV_HOST` adresine izin eklendi; aynı LAN adresinde menünün açıldığı doğrulandı. Kurulum rehberi ve ortam örneği güncellendi.
-- Son kod düzenlemesinden sonra 21 test geçti. Test sonuçları canlı bağlantı kaybı, yetkisiz hesap/restoran ayrımı veya yük testinin yerine geçmez.
-- Sıradaki işler: gerçek bağlantı kaybı/yeniden bağlanma ve belirsiz yanıt kontrolü; yetkisiz hesap/başka restoran erişim testi; güncel Electron/Windows paketini hazırlayıp doğrulama. Ardından Android garson uygulaması ve bildirimler, daha sonra kamera. Web henüz internete yayımlanmadı; telefon denemesi aynı Wi-Fi ile yerel sunucuda yapıldı.
+- 21 Kasım: kullanıcı fiziksel telefonda bağlantı kesilince işlem düğmelerinin pasifleşmesini, internet geri gelince yenilemeden etkinleşmesini ve ardından yeni siparişin ulaşmasını doğruladı. Personel ekranı bağlantı kesintisi/geri dönüş kontrolünün de çalıştığını bildirdi.
+- Gerçek Supabase API üzerinde yanıt kaybı fetch sınırında enjekte edildi: kaydedilen siparişin tekrarı aynı kimlik/makbuzla sonuçlandı; farklı içerikle aynı kimlik reddedildi. Anonim personel işlemleri, doğrudan sipariş tablosu okuma ve başka masadan makbuz okuma reddedildi. Bu test işletim sistemi ağ kesintisinin yerine geçmez.
+- Üyeliği olmayan gerçek test hesabında snapshot erişimi reddedildi. Yanıltıcı bağlantı uyarısı düzeltildi: artık “Restorana erişilemiyor” / “Bu restorana erişim yetkiniz yok.” gösteriliyor. Yetki reddinde eski snapshot ve QR temizlenir; ağ hatasında varsa eski snapshot salt okunur korunur.
+- Son düzeltmede 26 test ve masaüstü ön yüz üretim derlemesi geçti; mevcut 500 kB parça boyutu uyarısı sürüyor.
+- Sıradaki işler: ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı; ardından güncel Electron/Windows paketi ve gerçek sunucu doğrulaması. Android/bildirimler ve kamera henüz başlamadı. Web yayında değil; telefon testi aynı Wi-Fi üzerinde yapıldı.
 
 ## 1. Windows masaüstü uygulaması
 

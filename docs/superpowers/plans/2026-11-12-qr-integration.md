@@ -66,3 +66,29 @@ Kullanıcının telefonda “Menü yükleniyor” bildirimini aynı LAN adresind
 ### Fiziksel telefon kontrolü — 20 Kasım 2026
 
 Kullanıcı aynı Wi-Fi üzerinden menünün, sipariş gönderiminin ve garson çağırmanın çalıştığını doğruladı. Personel ekranında önceki iki test kaydına ek yeni Masa 1 burger siparişi (320 TL, sonu 6c291) servis edildi durumunda görüldü; aktif sipariş ve açık çağrı görünmüyordu. Çağrı gönderiminin telefon tarafı sonucu kullanıcı beyanıdır; bu kontrolde açık çağrı gözlenmedi. Eski EXE testi yapılmadı. Sonraki açık kontroller: bağlantı kaybı/yeniden bağlanma, gerçek Auth/API ile yetkisiz hesap/restoran ayrımı, güncel Electron/Windows paket doğrulaması. Android/push henüz başlanmadı.
+
+### Canlı API yanıt kaybı ve erişim kontrolleri — 21 Kasım 2026
+
+- `artifacts/live-recovery.mjs` ile gerçek Supabase Auth/PostgREST altyapısında publishable istemci sınandı. Bu denemede müşteri RPC'leri anonim kullanıldı; personel hesabı Node aracına aktarılmadı.
+- İstemci fetch sınırında ulaşım hatası enjekte edildi: menü isteği hata döndürdü; kesinti kaldırıldığında aynı gerçek menü tekrar okunabildi. Bu, işletim sistemi veya tarayıcı çevrimdışı testi değildir.
+- Masa 1 için bir çay siparişi gerçek sunucuda kaydedildi, başarılı yanıt istemciye verilmeden düşürüldü. Gerçek `OrderAttempt` sınıfının kaydı yeniden açıldığında aynı kimlik ve ürün korundu. Tekrarlar aynı makbuz/oluşturulma zamanını verdi; farklı ürünle aynı kimlik P0001 ile reddedildi. Personel arayüzünde bu kimliğin tek aktif siparişi gözlendi. Test siparişi (sonu 59f57) personel arayüzünden servis edildi aşamasına getirildi; aktif liste tekrar boşaldı.
+- Başka masa tokeniyle bu siparişin makbuzu okunamadı. Anonim `staff_snapshot`, `staff_command` ve doğrudan orders SELECT erişimi gerçek API tarafından reddedildi.
+- Sonuç ve tekrar kimliği yerel/Git dışı `artifacts/live-recovery-result.json` ve `artifacts/live-recovery-state.json` içinde. Görsel: `artifacts/live-recovery-staff.png`. Ham rapor UTC zamanını kullanır; belge günü Europe/Istanbul'a göre 21 Kasım'dır.
+- Açık sınırlar: gerçek telefon/tarayıcı çevrimdışı → geri dönüş kontrolü kullanıcıya soruldu ve yanıt bekleniyor. Oturum açmış üyeliği olmayan hesap / başka gerçek restoran ayrımı, masaüstü arayüzünün çevrimdışı ve geri dönüşü, güncel EXE hâlâ doğrulanmadı. Bu API kontrolleri bu maddeleri tamamlanmış saymaz.
+- Tarayıcı geliştirme araçları native otomasyonuyla açılamadı; ağ/Windows ayarları değiştirilmedi. Uygulama kodu veya bulut şeması değiştirilmedi, commit/push yapılmadı.
+
+### Fiziksel telefonda çevrimdışı düğmeler — 21 Kasım 2026
+
+Kullanıcı açık müşteri menüsünde internet kesildiğinde işlem düğmelerinin pasifleştiğini, internet geri gelince sayfayı yenilemeden etkinleştiğini doğruladı. Yeniden bağlantı sonrası yeni siparişin sunucuda oluştuğu bu geri bildirimde ayrıca doğrulanmadı. Personel arayüzünün çevrimdışı/geri dönüş testi ve oturum açmış yetkisiz hesap/başka restoran erişimi kontrolleri açık kalır.
+
+### Fiziksel telefonda yeniden bağlantı sonrası sipariş — 21 Kasım 2026
+
+Kullanıcı internet geri geldikten ve düğmeler yenilemeden etkinleştikten sonra yeni sipariş gönderdiğini ve siparişin personel tarafına ulaştığını doğruladı. Böylece fiziksel müşteri telefonunda çevrimdışı düğme engeli → yeniden bağlantı → başarılı yeni sipariş senaryosu kullanıcı kontrolüyle tamamlandı. Personel arayüzünün kendi bağlantı kesintisi ve oturum açmış yetkisiz hesap/başka restoran kontrolleri bu sonuçtan ayrı, açık maddelerdir.
+
+### Yetkisiz hesap hata mesajı düzeltmesi — 21 Kasım 2026
+
+- Üyeliği olmayan ikinci hesapta kullanıcı ağ hatası mesajı gördü. `staff_snapshot` PostgREST hata nesnesi normal `Error` olmadığı için mevcut catch, SQL'deki P0001 üyelik reddini genel bağlantı mesajına dönüştürüyordu.
+- `shared/staff-error.ts` bu üyelik reddini ayırır. `ConnectedApp` erişim reddinde başlığı ve açıklamayı değiştirir, önceki restoran snapshot'ını ve QR penceresini temizler. Ağ hatasında ise varsa önceki snapshot salt okunur kalır; hiç veri yoksa son veriler gösteriliyormuş gibi bir mesaj verilmez. Üyelik kontrolü polling ile devam eder.
+- Eski hata davranışıyla üç regresyon testi başarısız görüldü; düzeltme sonrasında beş yeni test dahil toplam 26 test geçti. `npm run build` başarılı; mevcut 500 kB parça boyutu uyarısı sürüyor.
+- Gerçek test hesabının açık oturumunda arayüzde “Restorana erişilemiyor” ve “Bu restorana erişim yetkiniz yok.” gözlendi. Kanıt: `artifacts/staff-access-denied-fixed.png`. Bu kontrol üyeliği olmayan gerçek hesabın snapshot erişimini doğrular; ikinci gerçek restoran için bütün yazma/okuma ayrımı kontrolleri ayrıca açık kalır.
+- Kullanıcı personel ekranı bağlantı kesintisi/geri dönüş kontrolünün de çalıştığını bildirdi. Yeni Windows paketi henüz oluşturulmadı. Bu düzeltmede commit/push yapılmadı.
