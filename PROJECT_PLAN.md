@@ -2,7 +2,7 @@
 
 Güncelleme: 21 Kasım 2026. Kullanıcı kararları: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
 
-Aşama sırası kullanıcı kararıdır. Aşağıdaki ekran ayrıntıları, teknik yaklaşım ve kontrol senaryoları asistan önerisidir. Kullanıcı önerilen teknoloji setini denemeyi kabul etti. İlk Windows yerel prototipi geliştirildi; QR/ortak veri istemcileri ve SQL hazır; gerçek Supabase ve fiziksel telefonla temel akış doğrulandı; hata/erişim ve güncel Windows paket kontrolleri bekliyor. Çalıştırma bilgileri README.md içindedir.
+Aşama sırası kullanıcı kararıdır. Aşağıdaki ekran ayrıntıları, teknik yaklaşım ve kontrol senaryoları asistan önerisidir. Kullanıcı önerilen teknoloji setini denemeyi kabul etti. İlk Windows yerel prototipi geliştirildi; QR/ortak veri istemcileri ve SQL hazır; gerçek Supabase ve fiziksel telefonla temel akış doğrulandı; güncel Windows paketi ve telefon–EXE sipariş alımı da doğrulandı; kalan erişim/regresyon kontrolleri aşağıda. Çalıştırma bilgileri README.md içindedir.
 
 ## İlerleme özeti ve sıradaki işler
 
@@ -23,11 +23,12 @@ Bu dosya projenin ana ilerleme kaydıdır. İlk prototipin ayrıntılı görev v
 - [x] Üyeliği olmayan gerçek hesabın snapshot erişiminin reddi ve doğru hata ekranı.
 - [ ] İkinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı.
 - [x] Fiziksel telefonda menü/sipariş/çağrı ve personel React arayüzünde servis doğrulaması.
-- [ ] Güncel Electron/Windows EXE ile gerçek sunucu testi ve yeniden paketleme.
+- [x] Güncel Windows x64 paketi, gerçek giriş/QR ve telefondan doğru masaya sipariş alımı.
+- [ ] Yeni EXE’de servis aşamaları ve bağlantı kesintisi/geri dönüş regresyonunun tamamı.
 - [ ] Android garson uygulaması ve mobil bildirimler.
 - [ ] Kamera entegrasyonu ve olay bazında doğrulama.
 
-**Hemen sıradaki adım:** İkinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı; ardından güncel Windows paketi ve Electron üzerinden bulut doğrulaması. Android aşaması bunlardan sonra.
+**Hemen sıradaki adım:** İkinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı ve yeni EXE’de kalan servis/çevrimdışı kontrolleri. Kullanıcının son çalışması yalnız EXE kapsamındaydı; Android aşaması henüz başlamadı.
 
 **Bu güncellemenin kapsamı:** Supabase test kurulumu, gerçek Auth/API ve telefonla temel akış testi, LAN geliştirme erişimi düzeltmesi. Ayrıntılı geçmiş ve test sınırları [entegrasyon planında](docs/superpowers/plans/2026-11-12-qr-integration.md).
 
@@ -35,18 +36,20 @@ Bu dosya projenin ana ilerleme kaydıdır. İlk prototipin ayrıntılı görev v
 
 - `dekas-dev` Supabase test projesi kuruldu; migration ve seed SQL Editor üzerinden uygulandı. Örnek restoran, 12 masa, 8 ürün ve 4 garson doğrulandı. Migration SQL Editor ile uygulandığı için bulut migration geçmişinde CLI kaydı yoktur; başlangıç SQL dosyası yeniden uygulanmamalı.
 - Test personeli oluşturulup restorana bağlandı. Yerel ortam dosyaları hazır ve Git dışında; parola veya gizli sunucu anahtarı depoya eklenmedi.
-- Gerçek Supabase Auth/API ile personel girişi, iki masada doğrudan/onaylı sipariş, otomatik atama, mutfak–servis ve müşteri makbuz güncellemeleri denendi. Garson çağrısı görünüp kapatıldı. Bu test masaüstünün Vite/React arayüzünde yapıldı; güncel Electron/EXE bulut testi değildir.
+- Gerçek Supabase Auth/API ile personel girişi, iki masada doğrudan/onaylı sipariş, otomatik atama, mutfak–servis ve müşteri makbuz güncellemeleri denendi. Garson çağrısı görünüp kapatıldı. İlk iki akış Vite/React arayüzünde denendi; sonrasında aşağıda belirtilen yeni EXE’de giriş ve telefondan sipariş alımı ayrıca doğrulandı.
 - Kullanıcı fiziksel telefonda menü, sipariş ve garson çağırmanın çalıştığını doğruladı. Ek telefon siparişi personel ekranında servis edildi durumunda görüldü.
 - Telefonun ağ adresinde menünün yüklenmede kalması yeniden üretildi. Next.js geliştirme kaynakları için yalnız `DEKAS_DEV_HOST` adresine izin eklendi; aynı LAN adresinde menünün açıldığı doğrulandı. Kurulum rehberi ve ortam örneği güncellendi.
 - 21 Kasım: kullanıcı fiziksel telefonda bağlantı kesilince işlem düğmelerinin pasifleşmesini, internet geri gelince yenilemeden etkinleşmesini ve ardından yeni siparişin ulaşmasını doğruladı. Personel ekranı bağlantı kesintisi/geri dönüş kontrolünün de çalıştığını bildirdi.
 - Gerçek Supabase API üzerinde yanıt kaybı fetch sınırında enjekte edildi: kaydedilen siparişin tekrarı aynı kimlik/makbuzla sonuçlandı; farklı içerikle aynı kimlik reddedildi. Anonim personel işlemleri, doğrudan sipariş tablosu okuma ve başka masadan makbuz okuma reddedildi. Bu test işletim sistemi ağ kesintisinin yerine geçmez.
 - Üyeliği olmayan gerçek test hesabında snapshot erişimi reddedildi. Yanıltıcı bağlantı uyarısı düzeltildi: artık “Restorana erişilemiyor” / “Bu restorana erişim yetkiniz yok.” gösteriliyor. Yetki reddinde eski snapshot ve QR temizlenir; ağ hatasında varsa eski snapshot salt okunur korunur.
 - Son düzeltmede 26 test ve masaüstü ön yüz üretim derlemesi geçti; mevcut 500 kB parça boyutu uyarısı sürüyor.
-- Sıradaki işler: ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı; ardından güncel Electron/Windows paketi ve gerçek sunucu doğrulaması. Android/bildirimler ve kamera henüz başlamadı. Web yayında değil; telefon testi aynı Wi-Fi üzerinde yapıldı.
+- Güncel Windows x64 paketi 21 Kasım’da `release/Dekas-win32-x64/Dekas.exe` yolunda oluşturuldu (Electron 39.8.10, kaynak 15b92c5). Gerçek Supabase girişi, 12 masa/mevcut sipariş ve LAN adresli masa QR penceresi EXE içinde gözlendi. Kullanıcı bu QR kodunu fiziksel telefonda okutup sipariş verdiğini ve siparişin EXE’de doğru masaya düştüğünü doğruladı.
+- Paket klasörünün bütün dosyaları birlikte tutulmalı. Bu taşınabilir test paketi imzalı kurulum değildir; müşteri web sunucusunu içermez/başlatmaz. QR kökü mevcut Wi-Fi adresi `http://192.168.1.107:3000`; IP değişirse yeniden derleme/paketleme gerekir. Paket ve yerel ortam dosyaları Git dışında kalır. EXE’de bütün servis/çevrimdışı regresyonları bu yeni paketle yeniden denenmedi.
+- Sıradaki açık işler: ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı ve yeni EXE’de kalan servis/çevrimdışı kontrolleri. Android/bildirimler ve kamera henüz başlamadı. Web yayında değil; telefon testi aynı Wi-Fi üzerinde yapıldı.
 
 ## 1. Windows masaüstü uygulaması
 
-**Durum: ilk yerel prototip tamamlandı ve Windows paketi test edildi.** Masalar, Siparişler, Mutfak, Garsonlar ve Ayarlar aynı uygulamada bulunuyor. Eski EXE yerel demodur. Güncel React arayüzüyle gerçek QR/Supabase bağlantısı doğrulandı; yeni EXE henüz oluşturulmadı.
+**Durum: ilk yerel prototip tamamlandı ve Windows paketi test edildi.** Masalar, Siparişler, Mutfak, Garsonlar ve Ayarlar aynı uygulamada bulunuyor. 21 Kasım’da eski yerel demo paketi güncel Supabase bağlantılı paketle yenilendi; gerçek giriş ve telefon–EXE QR sipariş alımı doğrulandı.
 
 Kullanıcı kararları: otomatik garson atama; restoranın seçtiği doğrudan mutfak veya personel onaylı sipariş akışı; dokunmatik kullanım; turuncu-beyaz açık ve turuncu-gri koyu tema.
 
@@ -78,7 +81,7 @@ Ortak sunucu/veritabanı en geç bu aşamada bağlanır. Fiyat, masa, restoran v
 
 ## 3. Masaüstü ve web birlikte testi
 
-**Durum: Yerel testin ardından gerçek Supabase ile temel akış ve fiziksel telefon denemesi yapıldı. Electron/EXE, canlı kesinti ve erişim ayrımı kontrolleri bekliyor.** Önceki yerel otomatik testin taşıma katmanı taklitti; 20 Kasım’daki manuel arayüz kontrolleri gerçek Auth/API kullandı.
+**Durum: Yerel testin ardından gerçek Supabase ile temel akış ve fiziksel telefon denemesi yapıldı. Güncel EXE’de temel giriş/sipariş alımı doğrulandı; paket içi tam servis/çevrimdışı regresyonu ve ikinci restoran erişim ayrımı açık.** Önceki yerel otomatik testin taşıma katmanı taklitti; 20 Kasım’daki manuel arayüz kontrolleri gerçek Auth/API kullandı.
 
 Mobil uygulamaya geçmeden QR → sipariş → restoran ayarı → mutfak akışı denenir. İki farklı masadan sipariş, doğrudan/onaylı mutfak akışı, otomatik atama, çift gönderim, bağlantı kaybı ve yeniden bağlanma kontrol edilir. Mobil teslim henüz uygulanmadıysa garson çağrıları bu aşamada yalnızca kaydedilmiş olarak gösterilir.
 
@@ -128,7 +131,7 @@ QR menüsünde de iki tema var (`web/app/style.css`). Kullanıcı isteğiyle log
 
 ## Sıradaki kararlar
 
-1. Canlı kesinti/erişim testleri ve güncel Windows paketi; ayrıntılı kullanım geri bildirimi.
+1. İkinci restoran erişim ayrımı ve güncel EXE’nin kalan regresyon kontrolleri; ayrıntılı kullanım geri bildirimi.
 2. Otomatik atama algoritması ve masa sorumluluğunun süresi.
 3. Varsayılan sipariş yönlendirme modu, onay rolü ve sipariş durumları.
 4. Çalışan ekranlar üzerinde kullanım ve görsel geri bildirim.

@@ -92,3 +92,18 @@ Kullanıcı internet geri geldikten ve düğmeler yenilemeden etkinleştikten so
 - Eski hata davranışıyla üç regresyon testi başarısız görüldü; düzeltme sonrasında beş yeni test dahil toplam 26 test geçti. `npm run build` başarılı; mevcut 500 kB parça boyutu uyarısı sürüyor.
 - Gerçek test hesabının açık oturumunda arayüzde “Restorana erişilemiyor” ve “Bu restorana erişim yetkiniz yok.” gözlendi. Kanıt: `artifacts/staff-access-denied-fixed.png`. Bu kontrol üyeliği olmayan gerçek hesabın snapshot erişimini doğrular; ikinci gerçek restoran için bütün yazma/okuma ayrımı kontrolleri ayrıca açık kalır.
 - Kullanıcı personel ekranı bağlantı kesintisi/geri dönüş kontrolünün de çalıştığını bildirdi. Yeni Windows paketi henüz oluşturulmadı. Bu düzeltmede commit/push yapılmadı.
+
+### Güncel Windows EXE — 21 Kasım 2026
+
+Kullanıcı yalnız EXE işini istedi; başka restoran testi veya mobil geliştirme yapılmadı. `npm run package:win` başarılı: Electron 39.8.10, Windows x64, kaynak commit 15b92c5. Çıktı: `release/Dekas-win32-x64/Dekas.exe`; klasörün tüm dosyaları birlikte tutulur. İmzalı kurulum değildir.
+
+Yerel QR kökü mevcut Wi-Fi adresi `http://192.168.1.107:3000` olarak derlendi. EXE müşteri web sunucusunu içermez/başlatmaz; web sunucusu ayrıca çalışmalı ve telefon aynı ağda olmalı. IP değişirse yeniden paketleme gerekir. Supabase test projesi ve restoran ayarları derlemeye dahil; parola veya gizli sunucu anahtarı yazılmadı.
+
+Paket içeriği denetlendi: mevcut dist JavaScript'i arşivdeki dosyayla aynı; güncel yetki uyarısı ve LAN QR kökü mevcut; .env, test verileri, web ve supabase kaynakları pakette yok. Arşiv yaklaşık 384 MB. EXE SHA256: 32F912A09F17CAEC88BE5438CFFA2521089FBA39F1E9D509299E44D7768BCFC7.
+
+EXE açılışı, kullanıcının yetkili personel hesabıyla gerçek Supabase girişi, 12 masa ve mevcut aktif siparişin görünmesi doğrulandı. EXE içindeki QR penceresi gerçek masa tokeniyle LAN adresini gösterdi. Kanıt `artifacts/packaged-live-qr.png`; teknik içerik kontrolü `artifacts/package-verification.json`. Eski `test:packaged` yerel demo varsaydığı için bu bağlantılı paket üzerinde çalıştırılmadı. EXE üzerinden yeni sipariş oluşturma/servis/yeniden bağlantı regresyonunun tamamı bu oturumda yapılmadı. Uygulama kullanıcıya açık bırakıldı. Paket Git dışında; bu işlemde commit/push yapılmadı.
+
+
+### Paket QR koduyla fiziksel sipariş — 21 Kasım 2026
+
+Kullanıcı yeni EXE içinde gösterilen QR kodunu fiziksel telefondan okutarak sipariş verdiğini ve siparişin EXE’de doğru masaya düştüğünü doğruladı. Böylece paketlenmiş Electron → QR → telefon → gerçek Supabase → aynı EXE’de sipariş alımı temel akışı kullanıcı kontrolüyle tamamlandı. Bu kayıt, yeni pakette tüm servis/çevrimdışı regresyonlarının yapıldığı anlamına gelmez. Ana bağlam, plan, README, kurulum ve kontrol listesi bu teslimle güncellendi.

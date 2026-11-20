@@ -29,7 +29,7 @@ Ayrı bir PowerShell penceresinde:
 npm run desktop:dev
 ```
 
-Supabase URL/anahtar/restoran değişkenleri tanımlı değilken yerel demo açılır. Eksik tanımlandıysa yapılandırma hatası; tam tanımlandıysa personel girişi beklenir. Eski `release/Dekas-win32-x64/Dekas.exe` ilk demo paketidir; son QR bağlantı kodu ve nokta düzenlemeleri için kaynak komutunu kullan.
+Supabase URL/anahtar/restoran değişkenleri tanımlı değilken yerel demo açılır. Eksik tanımlandıysa yapılandırma hatası; tam tanımlandıysa personel girişi beklenir. `release/Dekas-win32-x64/Dekas.exe` 21 Kasım’da güncel Supabase bağlantılı paketle yenilendi. Eski yerel demo anlatımını denemek için bağlantı değişkenleri olmadan kaynak sürümü çalıştır; mevcut EXE yetkili personel girişi ister.
 
 - [ ] Masalar, Siparişler, Mutfak, Garsonlar ve Ayarlar arasında geçiş rahat.
 - [ ] Logo noktasız; yazı büyüklükleri, masa kartları ve düğmeler uygun.
@@ -55,7 +55,7 @@ Supabase URL/anahtar/restoran değişkenleri tanımlı değilken yerel demo aç�
 - [x] Gerçek API ile yanıt kaybı fetch sınırında enjekte edilerek aynı kimlikle tekrarın aynı kayda döndüğü doğrulandı; kalıcı istek kaydı da yeniden açılarak denendi. Tarayıcı/OS yanıt kaybı ayrıca otomatik denenmedi.
 - [ ] Çıkış yapınca personel ekranı kapanıyor; yeni girişte sunucudaki veriler geliyor.
 
-Telefon için QR adresinde `localhost` kullanma; aynı ağdaki bilgisayarın web adresi veya yayınlanmış HTTPS adresi gerekir. Ayrıntılar kurulum rehberinde. Fiziksel telefon ve temel gerçek Auth/API testi yapıldı. Güncel Electron/paketlenmiş EXE ve ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı testleri bekliyor.
+Telefon için QR adresinde `localhost` kullanma; aynı ağdaki bilgisayarın web adresi veya yayınlanmış HTTPS adresi gerekir. Ayrıntılar kurulum rehberinde. Fiziksel telefon ve temel gerçek Auth/API testi yapıldı. Güncel EXE’de gerçek giriş, masa QR görüntüleme ve telefondan doğru masaya sipariş alımı doğrulandı. EXE’de tam servis/çevrimdışı regresyonu ve ikinci gerçek restoranla okuma/yazma ayrımı bekliyor.
 
 ## Önceki otomatik doğrulamalar
 
@@ -64,3 +64,6 @@ Son bağlantı geliştirmesinde 21 birim/SQL testi, masaüstü ve web üretim de
 Geri bildirimi ekran adı + yaptığın işlem + beklediğin sonuç + gördüğün sonuç şeklinde iletebilirsin. Anahtar veya parola paylaşman gerekmez.
 
 21 Kasım doğrulaması: yetki/ağ hatası ayrımı için beş yeni test dahil 26 test geçti; masaüstü ön yüz derlemesi başarılı. Gerçek yetkisiz hesap ekranı da kontrol edildi. Ayrıntılı test kapsamı entegrasyon planında.
+
+- [x] Kullanıcı yeni EXE’nin QR kodunu telefondan okuttu; gönderdiği siparişin EXE’de doğru masaya düştüğünü doğruladı (21 Kasım).
+- [ ] Yeni EXE üzerinde servis aşamaları ve bağlantı kesintisi/geri dönüş kontrollerinin tamamı.
