@@ -1,0 +1,4 @@
+import type { Metadata } from 'next';
+import './style.css';
+export const metadata: Metadata = {title:'Dekas · Masanızın menüsü',description:'Menüyü keşfedin, masanızdan sipariş verin.',robots:{index:false,follow:false}};
+export default function Layout({children}:{children:React.ReactNode}) { return <html lang="tr"><body>{children}</body></html>; }

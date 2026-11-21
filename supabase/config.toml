@@ -1,0 +1,4 @@
+project_id = "dekas"
+
+[functions.push-dispatch]
+verify_jwt = false
