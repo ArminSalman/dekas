@@ -8,3 +8,6 @@ artifacts/
 !.env.example
 .next/
 *.tsbuildinfo
+mobile/.expo/
+mobile/android/
+mobile/google-services.json

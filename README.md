@@ -1,6 +1,8 @@
 # Dekas — Windows masaüstü prototipi
 
-## Güncel durum — 21 Kasım 2026
+Android garson uygulamasının kaynakları `mobile/` altında. 0.1.1 test APK’si hazırlandı ve kullanıcı fiziksel telefonda Ahmet hesabıyla giriş yaptı. Giriş, atanmış görevler, sipariş onayı, servis ve çağrı kapatma kaynakları mevcut. Canlı kurulum ve test adımları [mobil rehberde](mobile/README.md), güncel doğrulama durumu [proje planında](PROJECT_PLAN.md).
+
+## Güncel durum — 22 Kasım 2026
 
 - `dekas-dev` Supabase test projesi kuruldu; migration ve seed SQL Editor üzerinden uygulandı. Örnek restoran, 12 masa, 8 ürün ve 4 garson doğrulandı. Migration SQL Editor ile uygulandığı için bulut migration geçmişinde CLI kaydı yoktur; başlangıç SQL dosyası yeniden uygulanmamalı.
 - Test personeli oluşturulup restorana bağlandı. Yerel ortam dosyaları hazır ve Git dışında; parola veya gizli sunucu anahtarı depoya eklenmedi.
@@ -10,10 +12,13 @@
 - 21 Kasım: kullanıcı fiziksel telefonda bağlantı kesilince işlem düğmelerinin pasifleşmesini, internet geri gelince yenilemeden etkinleşmesini ve ardından yeni siparişin ulaşmasını doğruladı. Personel ekranı bağlantı kesintisi/geri dönüş kontrolünün de çalıştığını bildirdi.
 - Gerçek Supabase API üzerinde yanıt kaybı fetch sınırında enjekte edildi: kaydedilen siparişin tekrarı aynı kimlik/makbuzla sonuçlandı; farklı içerikle aynı kimlik reddedildi. Anonim personel işlemleri, doğrudan sipariş tablosu okuma ve başka masadan makbuz okuma reddedildi. Bu test işletim sistemi ağ kesintisinin yerine geçmez.
 - Üyeliği olmayan gerçek test hesabında snapshot erişimi reddedildi. Yanıltıcı bağlantı uyarısı düzeltildi: artık “Restorana erişilemiyor” / “Bu restorana erişim yetkiniz yok.” gösteriliyor. Yetki reddinde eski snapshot ve QR temizlenir; ağ hatasında varsa eski snapshot salt okunur korunur.
-- Son düzeltmede 26 test ve masaüstü ön yüz üretim derlemesi geçti; mevcut 500 kB parça boyutu uyarısı sürüyor.
+- Personel erişim mesajı düzeltmesinde 26 test ve masaüstü ön yüz üretim derlemesi geçti; mevcut 500 kB parça boyutu uyarısı sürüyor.
 - Güncel Windows x64 paketi 21 Kasım’da `release/Dekas-win32-x64/Dekas.exe` yolunda oluşturuldu (Electron 39.8.10, kaynak 15b92c5). Gerçek Supabase girişi, 12 masa/mevcut sipariş ve LAN adresli masa QR penceresi EXE içinde gözlendi. Kullanıcı bu QR kodunu fiziksel telefonda okutup sipariş verdiğini ve siparişin EXE’de doğru masaya düştüğünü doğruladı.
-- Paket klasörünün bütün dosyaları birlikte tutulmalı. Bu taşınabilir test paketi imzalı kurulum değildir; müşteri web sunucusunu içermez/başlatmaz. QR kökü mevcut Wi-Fi adresi `http://192.168.1.107:3000`; IP değişirse yeniden derleme/paketleme gerekir. Paket ve yerel ortam dosyaları Git dışında kalır. EXE’de bütün servis/çevrimdışı regresyonları bu yeni paketle yeniden denenmedi.
-- Sıradaki açık işler: ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı ve yeni EXE’de kalan servis/çevrimdışı kontrolleri. Android/bildirimler ve kamera henüz başlamadı. Web yayında değil; telefon testi aynı Wi-Fi üzerinde yapıldı.
+- Paket klasörünün bütün dosyaları birlikte tutulmalı. Bu taşınabilir test paketi imzalı kurulum değildir; müşteri web sunucusunu içermez/başlatmaz. QR kökü mevcut Wi-Fi adresi `http://192.168.1.107:3000`; IP değişirse yeniden derleme/paketleme gerekir. Paket ve yerel ortam dosyaları Git dışında kalır.
+- Kullanıcı yeni EXE’de hazırlanıyor → hazır → servis edildi akışını ve bilgisayarın interneti kesilip geri geldiğinde işlemlerin durup yeniden çalışmasını doğruladı (21 Kasım).
+- Kullanıcı ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımını da yaptığını doğruladı (21 Kasım).
+- Android 0.1.1 paketi ve canlı mobil migration hazır. Fiziksel telefonda Ahmet girişi doğrulandı. 63 test ve mobil tip kontrolü geçti.
+- Sıradaki adım Expo FCM v1 anahtarı, Supabase gönderici/Cron kurulumu ve fiziksel mobil uçtan uca testler. Kullanıcı isteğiyle ilerleme kaydedilip çalışmaya ara verildi.
 
 
 
@@ -47,7 +52,7 @@ Garsonlar ekranında aktif masası olmayan personel pasife alınabilir. Hiç akt
 
 ## Sınırlar
 
-- Bağlantı ayarı yokken **yerel demo** çalışır. Supabase ayarları girildiğinde personel girişi ve ortak veritabanı kullanılır. Mobil push ve kamera yoktur; temel gerçek Supabase ve telefon akışı 20 Kasım’da doğrulandı; güncel EXE’de temel bulut girişi ve sipariş alımı doğrulandı; tam regresyon bekliyor.
+- Bağlantı ayarı yokken **yerel demo** çalışır. Supabase ayarları girildiğinde personel girişi ve ortak veritabanı kullanılır. Mobil push ve kamera yoktur; temel gerçek Supabase ve telefon akışı 20 Kasım’da doğrulandı; güncel EXE’de bulut girişi ve sipariş alımı doğrulandı. Servis ve bağlantı kesintisi/geri dönüş kontrolleri kullanıcı doğrulamasıyla tamamlandı.
 - Siparişler/ayarlar bu bilgisayarda Electron profilindeki yerel depoda tutulur. Uygulamayı tekrar açınca korunur. Ayarlar ekranından örnek veriler sıfırlanabilir.
 - Demo bağlantısı sunucunun sağlıklı olduğu iddiası değildir. Ağın çevrimdışı sinyali veya simülasyon işlemleri durdurur. Gerçek internet/sunucu erişimi, web entegrasyonunda doğrulanacak.
 - Geçici atama kuralı: en az aktif masası olan aktif garson; eşitlikte listedeki sıra. Aktif masanın ataması korunur.

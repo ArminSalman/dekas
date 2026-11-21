@@ -107,3 +107,11 @@ EXE açılışı, kullanıcının yetkili personel hesabıyla gerçek Supabase g
 ### Paket QR koduyla fiziksel sipariş — 21 Kasım 2026
 
 Kullanıcı yeni EXE içinde gösterilen QR kodunu fiziksel telefondan okutarak sipariş verdiğini ve siparişin EXE’de doğru masaya düştüğünü doğruladı. Böylece paketlenmiş Electron → QR → telefon → gerçek Supabase → aynı EXE’de sipariş alımı temel akışı kullanıcı kontrolüyle tamamlandı. Bu kayıt, yeni pakette tüm servis/çevrimdışı regresyonlarının yapıldığı anlamına gelmez. Ana bağlam, plan, README, kurulum ve kontrol listesi bu teslimle güncellendi.
+
+### Yeni EXE servis ve bağlantı kontrolü — 21 Kasım 2026
+
+Kullanıcı yeni EXE’de hazırlanıyor → hazır → servis edildi akışını ve bilgisayarın interneti kesilip geri geldiğinde işlemlerin durup yeniden çalışmasını doğruladı (21 Kasım). Bu iki kontrol kullanıcı doğrulamasıyla tamamlandı. İkinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı açık kalır. Android ve mobil bildirimler sonraki geliştirme aşamasıdır.
+
+### Restoran erişim ayrımı ve Android aşamasına geçiş — 21 Kasım 2026
+
+Kullanıcı ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımını da yaptığını doğruladı (21 Kasım). Ardından Android aşamasına geçilmesini istedi. Android kapsam ve teknik incelemesi başladı. Mevcut şemada personel üyeliği ile garson kimliği arasında bağlantı bulunmadığı yerel SQL üzerinden görüldü; mobil hesap eşleştirmesi ve işlem yetkileri tasarlanacak.

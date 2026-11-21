@@ -1,0 +1,101 @@
+# Dekas Garson
+
+React Native + Expo Android uygulaması. Supabase garson hesabıyla giriş, atanmış masalar, sipariş onayı, servis edildi işlemi ve garson çağrısı kapatma içerir. Açık/koyu tema ve bağlantı kesintisinde işlem engeli vardır.
+
+## Yerel çalıştırma
+
+`mobile/` klasöründe çalıştırın.
+
+```powershell
+npm ci
+Copy-Item .env.example .env.local
+npm start
+```
+
+`.env.local` içine mevcut Supabase proje adresi ve publishable anahtarını girin. Garson için aşağıdaki migration ve hesap eşleştirmesi gerekir. Sunucu anahtarı ve personel parolası bu dosyaya yazılmaz.
+
+Expo projesi 21 Kasım'da oluşturuldu. Proje kimliği `737eae3a-6750-4228-bf2e-168953643526`. Firebase projesi `dekas-dev`, Android paket adı `com.dekas.waiter`, uygulama adı Dekas Garson.
+
+## Supabase mobil şeması
+
+Mevcut `dekas-dev` projesine `supabase/migrations/202611210001_mobile.sql` SQL Editor üzerinden uygulandı. Yeni bir ortam kurulurken başlangıç migration’ından sonra bu dosya bir kez uygulanır. Bu migration mevcut personel hesaplarını `staff` rolünde tutar ve eski açık çağrılar için atama yapar. Başlangıç migration'ı tekrar uygulanmaz.
+
+Supabase Authentication üzerinden ayrı bir garson hesabı oluşturun. Mevcut masaüstü personel hesabını garson rolüne çevirmek, o hesabın masaüstü erişimini kaldırır. Aşağıdaki örnekte gerçek Auth kullanıcı UUID'sini kullanın.
+
+```sql
+insert into public.memberships(restaurant_id,user_id,role,waiter_id)
+values (
+  '10000000-0000-4000-8000-000000000001',
+  '<GARSON_AUTH_USER_UUID>'::uuid,
+  'waiter',
+  'ali'
+);
+```
+
+Başlangıç seed garsonları `ali`, `can`, `ece`, `mehmet`. Canlı test ortamına ayrıca `ahmet` profili eklendi. Bir garsona bir hesap bağlanabilir. Mobil uygulama kimliği sunucudan alır ve yalnız atanmış aktif görevleri gösterir. Garson `pending` siparişi onaylar, `ready` siparişi servis edildi olarak işaretler ve kendi masasının çağrısını kapatır.
+
+## Android APK
+
+Node/Expo paket sürümleri kilit dosyasında tutulur. Yerel üretim için Android SDK ve JDK 21 kullanıldı.
+
+```powershell
+npm run prebuild:android
+Set-Content -Encoding ASCII android/local.properties 'sdk.dir=C:/Users/armin/AppData/Local/Android/Sdk'
+Set-Location android
+.\gradlew.bat :app:assembleRelease '-Dorg.gradle.java.home=C:/Program Files/Android/Android Studio/jbr' '-PreactNativeArchitectures=arm64-v8a,x86_64' '-Pandroid.enableMinifyInReleaseBuilds=false' '-Dorg.gradle.jvmargs=-Xmx3072m -XX:MaxMetaspaceSize=1024m' --max-workers=4
+```
+
+Çıktı `android/app/build/outputs/apk/release/app-release.apk`. Expo'nun yerel test imzasını kullanır. Telefon kurulumu ve Google Play için kalıcı imzalı yayın ayrı doğrulanır. Windows'ta C++ nesne yolları `plugins/withShortCmakePaths.js` ile 250 karakter sınırına göre kısaltılır. `android/` üretilen dosyaları Git dışında tutulur.
+
+## Firebase ve Expo push kurulumu
+
+Firebase konsolunda `dekas-dev` projesine `com.dekas.waiter` Android uygulaması kaydedildi. Android yapılandırmasını indirip `mobile/google-services.json` olarak kaydedin ve yerel ortam dosyasına aşağıdaki satırı ekleyin.
+
+```dotenv
+GOOGLE_SERVICES_JSON=./google-services.json
+```
+
+Bu değişiklikten sonra Android projesini yeniden üretip APK'yi tekrar derleyin. Push için Firebase FCM v1 hizmet hesabı anahtarının Expo projesinin Android push credentials bölümüne eklenmesi gerekir. Bu sunucu anahtarı Git'e ve APK içine konulmaz. EAS bulut derlemesinde Android istemci yapılandırması bir dosya ortam değişkeniyle sağlanabilir.
+
+Uygulamada Hesap → Bildirimleri etkinleştir ile Android bildirim iznini verin. Uygulama, seçili restoran profili için push tokeni kaydeder. Profil değişince cihaz aboneliği değişir. Çıkış verileri ve işlem yetkisini hemen temizler. Çevrimdışı çıkışta sunucu cihaz kaydı kapatılamazsa kullanıcıya durum gösterilir ve sonraki girişte cihaz yeniden bağlanır. Bu arada eski bildirim metni genel görev bilgisidir, sipariş ayrıntılarına erişim oturum ve sunucu yetkisiyle doğrulanır.
+
+## Sunucu göndericisi
+
+`supabase/functions/push-dispatch` yalnız sunucuda çalışır. Rastgele güçlü bir `PUSH_DISPATCH_SECRET` hazırlayıp Supabase Edge Function secret olarak ekleyin. Expo push erişim koruması etkinse `EXPO_ACCESS_TOKEN` da gerekir. Supabase'in sunucu anahtarı yalnız Edge Function ortamında kullanılır.
+
+```powershell
+npx supabase functions deploy push-dispatch --project-ref <SUPABASE_PROJECT_REF>
+```
+
+`supabase/config.toml` içindeki `verify_jwt=false` ayarı özel Bearer secret kontrolüyle birlikte kullanılır. Fonksiyon yanlış veya eksik secret için 401 döndürür.
+
+Supabase Vault içinde `dekas_push_url` ve `dekas_push_secret` değerlerini oluşturun. URL, dağıtılan `push-dispatch` fonksiyonunun adresidir. Secret fonksiyon ortamındaki değerle aynı olmalı. Ardından `supabase/mobile-schedule.sql` ile 10 saniyelik Cron işi hazırlanır. Cron kullanımının proje limitleri kurulumda kontrol edilir.
+
+Gönderici aynı veritabanı işlemiyle oluşturulan olayları işler. Expo ticket ve daha sonra receipt ayrı takip edilir. Tamamlanan görevlerin receipt kontrolü sürer. Eski cihaza ait hata, yeni kullanıcıya bağlanmış tokeni kapatamaz. Gönderim yanıtının kaybında tekrar bildirim gelebilir. Bir bildirimin kabulü görevin görüldüğü olarak kaydedilmez.
+
+## Doğrulama
+
+Kök klasörde `npm test`, mobil klasörde `npm run typecheck` ve `npm run export:android` çalıştırılır. SQL testleri gerçek PostgreSQL motorlu PGlite üzerinde çalışır. Expo HTTP uçları testte kontrollü yanıtlarla sınanır.
+
+Fiziksel telefonda denenecek akış QR siparişi → mobil onay → mutfakta hazırlanma → hazır bildirimi → servis edildi. Çağrı bildirimi, arka plandaki/kapalı uygulamaya teslim, izin reddi, hesap/profil değişimi ve bağlantı geri dönüşü ayrıca kontrol edilir. Yeni mobil migration, canlı bildirim göndericisi ve fiziksel Android sonuçları tamamlanınca proje kontrol listesine kaydedilir.
+
+## Kaynaklar
+
+- [Expo push kurulumu](https://docs.expo.dev/push-notifications/push-notifications-setup/)
+- [Expo FCM v1 kimlik bilgileri](https://docs.expo.dev/push-notifications/fcm-credentials/)
+- [Expo ticket ve receipt davranışı](https://docs.expo.dev/push-notifications/sending-notifications/)
+- [Supabase React Native Auth](https://supabase.com/docs/guides/auth/quickstarts/react-native)
+
+## 21 Kasım güncel sonuç
+
+Güncel paket `release/Dekas-Garson-0.1.1.apk`, versionCode 2, 44.607.640 bayt. arm64-v8a ve x86_64 içerir. Önceki paketle aynı Android test imzası apksigner ile doğrulandı. R8 küçültme yerel test derlemesinde kapalıdır.
+
+SHA256 `1F4FCA7139A0B87B021C9F66C06E893F1281C09E06D91231D4A62EF8A6A3123E`.
+
+63 test, mobil/worker tip kontrolü, Android JavaScript export, APK derlemesi, masaüstü ve müşteri web üretim derlemeleri geçti. Mobil migration gerçek test projesine uygulandı ve anonim mobil/işçi API erişimi reddedildi.
+
+Mehmet hesabında invalid_credentials görüldü. Kullanıcının yeni Ahmet Auth hesabı, ahmet garson kaydına bağlandı. Kullanıcı fiziksel Android telefonda 0.1.1 uygulamasına Ahmet hesabıyla başarıyla giriş yaptı. Mobil sipariş/onay/servis ve push akışları fiziksel telefonda henüz tamamlanmadı.
+
+Sıradaki adım FCM v1 hizmet hesabı anahtarını Expo Android credentials bölümüne eklemek. Sonra push-dispatch fonksiyonu, server secret, Vault ve Cron kurulacak. Ardından Ahmet hesabıyla gerçek sipariş ve arka plan/kapalı uygulama bildirimleri test edilecek.
+
+Kullanıcı bu noktada belgelerin güncellenmesini, kaynakların pushlanmasını ve durulmasını istedi. Geçici APK indirme sunucusu kapatıldı. Yerel ortam dosyaları, Firebase Android yapılandırması, APK ve üretilen Android dizini Git dışında tutulur. Yeni klonda bu yerel ayarlar hazırlanıp paket tekrar derlenir. Expo fingerprint/minimatch üzerinden üç orta düzey bağımlılık uyarısı sürüyor.

@@ -1,10 +1,10 @@
 # Restoran ve kafe sistemi — proje bağlamı
 
-Son güncelleme: 21 Kasım 2026.
+Son güncelleme: 22 Kasım 2026.
 
 Bu belge kullanıcı kararlarını kaydeder; tamamlanmış uygulamanın kanıtı değildir. Öneriler ile açık kararlar ayrı tutulmalıdır.
 
-## Güncel durum — 21 Kasım 2026
+## Güncel durum — 22 Kasım 2026
 
 - `dekas-dev` Supabase test projesi kuruldu; migration ve seed SQL Editor üzerinden uygulandı. Örnek restoran, 12 masa, 8 ürün ve 4 garson doğrulandı. Migration SQL Editor ile uygulandığı için bulut migration geçmişinde CLI kaydı yoktur; başlangıç SQL dosyası yeniden uygulanmamalı.
 - Test personeli oluşturulup restorana bağlandı. Yerel ortam dosyaları hazır ve Git dışında; parola veya gizli sunucu anahtarı depoya eklenmedi.
@@ -14,10 +14,19 @@ Bu belge kullanıcı kararlarını kaydeder; tamamlanmış uygulamanın kanıtı
 - 21 Kasım: kullanıcı fiziksel telefonda bağlantı kesilince işlem düğmelerinin pasifleşmesini, internet geri gelince yenilemeden etkinleşmesini ve ardından yeni siparişin ulaşmasını doğruladı. Personel ekranı bağlantı kesintisi/geri dönüş kontrolünün de çalıştığını bildirdi.
 - Gerçek Supabase API üzerinde yanıt kaybı fetch sınırında enjekte edildi: kaydedilen siparişin tekrarı aynı kimlik/makbuzla sonuçlandı; farklı içerikle aynı kimlik reddedildi. Anonim personel işlemleri, doğrudan sipariş tablosu okuma ve başka masadan makbuz okuma reddedildi. Bu test işletim sistemi ağ kesintisinin yerine geçmez.
 - Üyeliği olmayan gerçek test hesabında snapshot erişimi reddedildi. Yanıltıcı bağlantı uyarısı düzeltildi: artık “Restorana erişilemiyor” / “Bu restorana erişim yetkiniz yok.” gösteriliyor. Yetki reddinde eski snapshot ve QR temizlenir; ağ hatasında varsa eski snapshot salt okunur korunur.
-- Son düzeltmede 26 test ve masaüstü ön yüz üretim derlemesi geçti; mevcut 500 kB parça boyutu uyarısı sürüyor.
+- Personel erişim mesajı düzeltmesinde 26 test ve masaüstü ön yüz üretim derlemesi geçti; mevcut 500 kB parça boyutu uyarısı sürüyor.
 - Güncel Windows x64 paketi 21 Kasım’da `release/Dekas-win32-x64/Dekas.exe` yolunda oluşturuldu (Electron 39.8.10, kaynak 15b92c5). Gerçek Supabase girişi, 12 masa/mevcut sipariş ve LAN adresli masa QR penceresi EXE içinde gözlendi. Kullanıcı bu QR kodunu fiziksel telefonda okutup sipariş verdiğini ve siparişin EXE’de doğru masaya düştüğünü doğruladı.
-- Paket klasörünün bütün dosyaları birlikte tutulmalı. Bu taşınabilir test paketi imzalı kurulum değildir; müşteri web sunucusunu içermez/başlatmaz. QR kökü mevcut Wi-Fi adresi `http://192.168.1.107:3000`; IP değişirse yeniden derleme/paketleme gerekir. Paket ve yerel ortam dosyaları Git dışında kalır. EXE’de bütün servis/çevrimdışı regresyonları bu yeni paketle yeniden denenmedi.
-- Sıradaki açık işler: ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı ve yeni EXE’de kalan servis/çevrimdışı kontrolleri. Android/bildirimler ve kamera henüz başlamadı. Web yayında değil; telefon testi aynı Wi-Fi üzerinde yapıldı.
+- Paket klasörünün bütün dosyaları birlikte tutulmalı. Bu taşınabilir test paketi imzalı kurulum değildir; müşteri web sunucusunu içermez/başlatmaz. QR kökü mevcut Wi-Fi adresi `http://192.168.1.107:3000`; IP değişirse yeniden derleme/paketleme gerekir. Paket ve yerel ortam dosyaları Git dışında kalır.
+- Kullanıcı yeni EXE’de hazırlanıyor → hazır → servis edildi akışını ve bilgisayarın interneti kesilip geri geldiğinde işlemlerin durup yeniden çalışmasını doğruladı (21 Kasım).
+- Kullanıcı ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımını da yaptığını doğruladı (21 Kasım).
+- Kullanıcı Android tasarımını onayladı ve garsonun bekleyen siparişleri telefondan onaylayabilmesini istedi. Expo 58 + React Native 0.88 kaynakları `mobile/` altında hazırlandı. Giriş/profil, atanmış görevler/masalar, onay, servis, çağrı kapatma, açık/koyu tema ve bağlantı yönetimi mevcut.
+- `202611210001_mobile.sql` gerçek `dekas-dev` Supabase projesine SQL Editor üzerinden uygulandı. Garson rolleri, dar yetkili RPC'ler, çağrı ataması, cihaz kaydı ve transactional push kuyruğu eklendi. Anonim `waiter_profiles` ve `claim_push_jobs` çağrıları gerçek API'de 42501 ile reddedildi.
+- Güncel Android paketi `release/Dekas-Garson-0.1.1.apk`, versionCode 2, 44.607.640 bayt. arm64-v8a ve x86_64 içerir. Test imzası doğrulandı. Yerel test derlemesinde R8 küçültme kapalı. SHA256 `1F4FCA7139A0B87B021C9F66C06E893F1281C09E06D91231D4A62EF8A6A3123E`.
+- 63 test, mobil/worker tip kontrolü, Android JavaScript export ve APK derlemesi geçti. Masaüstü ve müşteri web üretim derlemeleri de geçti. Bağımsız incelemenin altı önemli bulgusu düzeltildi. Expo fingerprint/minimatch üzerinden üç orta düzey bağımlılık uyarısı sürüyor.
+- Kullanıcıyla Firebase `dekas-dev` Spark projesi ve `com.dekas.waiter` Android uygulaması oluşturuldu. Expo proje kimliği `737eae3a-6750-4228-bf2e-168953643526`. Firebase Android istemci yapılandırması yerelde bağlandı ve Git dışında tutuldu.
+- Mehmet denemesinde `invalid_credentials` sonucu görüldü. Kullanıcının isteğiyle ayrı Ahmet Auth hesabı oluşturulup yeni `ahmet` garson kaydına bağlandı. Gerçek SQL'de aktiflik ve e-posta doğrulaması görüldü. Kullanıcı 0.1.1 uygulamasında fiziksel telefondan Ahmet profiline başarıyla giriş yaptı.
+- Sıradaki adım Firebase FCM v1 hizmet hesabı anahtarını Expo Android credentials bölümüne bağlamak. Ardından Supabase `push-dispatch` Edge Function, secret/Vault ve Cron kurulumu yapılacak. Sonrasında Ahmet hesabıyla QR siparişi → mobil onay → mutfak → hazır bildirimi → servis ve çağrı/bağlantı/kapalı uygulamaya push akışı fiziksel telefonda doğrulanacak.
+- Kullanıcının talebiyle bu noktada çalışma durduruldu. Geçici APK indirme sunucusu kapatıldı. Kamera aşaması başlamadı. Müşteri web testi aynı Wi-Fi üzerindeki geliştirme sunucusuyla yapıldı.
 
 ## Amaç
 
@@ -33,6 +42,7 @@ Masa servisi yapılan restoran ve kafelere satılabilecek, farklı işletmelerde
 - Masaya garson otomatik atanacak. Dağıtım algoritması ve devir kuralları henüz seçilmedi.
 - Restoran, siparişin doğrudan mutfağa veya önce personel onayına gitmesini uygulamadaki bir ayardan seçecek. Varsayılan mod ve onaylayan rol açık.
 - Müşteri sayfasında Garson çağır düğmesi olacak. Sipariş ve çağrılar ilgili garsona mobil bildirim olarak ulaşacak.
+- Android garson uygulamasında garson bekleyen siparişleri onaylayabilecek.
 - İnternet kesildiğinde işlemler devam etmeyecek; çevrimdışı işlem desteği istenmiyor. Yeniden bağlanma ve yarım kalmış isteklerin davranışı tasarlanmalı.
 - İlk denemelerde QR sayfasına erişen herkes sipariş verebilecek. Bu karar personel ekranlarının herkese açılması anlamına gelmez.
 - Açık ve koyu tema ile dokunmatik kullanım olacak. Açık tema turuncu-beyaz; koyu tema son renk düzeltmesine göre turuncu-gri. Kesin tonlar seçilmedi.
@@ -74,9 +84,9 @@ Kullanıcı son tarifinde masadaki müşteri sayısını/doluluğunu kamerayla k
 
 ## Sonraki çalışma için bağlam
 
-Aşağıdaki 11–12 Kasım kayıtları tarihsel durumu anlatır; tamamlanma durumu için üstteki 20 Kasım bölümünü esas al.
+Aşağıdaki 11–12 Kasım kayıtları tarihsel durumu anlatır; tamamlanma durumu için üstteki güncel durum bölümünü esas al.
 
-Ana ilerleme kaydı `PROJECT_PLAN.md` dosyasıdır. Kullanıcı yapılanları beğendiğini söyledi ve geliştirmeye devam edilmesini istedi; bütün masaüstü senaryolarını tek tek denediği varsayılmamalı. Güncel çalışma QR müşteri web sitesi ve ortak veritabanı aşamasının kalan hata/erişim kontrolleri ve Windows paket doğrulamasıdır.
+Ana ilerleme kaydı `PROJECT_PLAN.md` dosyasıdır. Kullanıcı yapılanları beğendiğini söyledi ve geliştirmeye devam edilmesini istedi; bütün masaüstü senaryolarını tek tek denediği varsayılmamalı. Güncel çalışma, kullanıcının testleri tamamladığını bildirmesi ve Android aşamasına geçme talimatıyla Android garson uygulaması ve bildirimlerin hazırlanmasıdır.
 
 QR müşteri web sitesi Next.js + TypeScript, ortak veri katmanı Supabase/PostgreSQL olarak uygulandı. Restoran üyeliği ve veri ayrımı SQL'de tanımlandı; gerçek servis üzerinde doğrulama bekliyor. Bu temel akış 20 Kasım’da gerçek Supabase ve telefonla doğrulandı; kalan kontroller yukarıdaki güncel durum bölümündedir. Garson çağrısı bu aşamada kaydedilir; mobil bildirim Android aşamasında eklenir. Web–masaüstü testi sonrasında Android, daha sonra kamera gelir.
 
@@ -112,3 +122,13 @@ Kullanıcının talebiyle [ArminSalman/dekas](https://github.com/ArminSalman/dek
 21 birim/SQL testi ve yerel Electron demo regresyonu geçti. Yerel tarayıcı testinde Next.js müşteri ekranı ile masaüstü React ekranı aynı PGlite SQL fonksiyonlarına bağlandı; sipariş, yanıt kaybı/tekrar, çağrı, QR, doğrudan/onaylı akış, mutfak/servis, yeniden bağlantı ve oturumdan çıkma denendi. Barındırılan Auth/PostgREST testte taklit edildi; gerçek Supabase, fiziksel telefon ve paketlenmiş EXE üzerinden bulut bağlantısı henüz doğrulanmadı. İlk EXE yeniden paketlenmedi; güncel geliştirme kaynak komutlarıyla çalıştırılır.
 
 Son dekoratif nokta değişikliği kaynak metinlerinden kontrol edildi; bu metin düzenlemesinden sonra tam test paketi yeniden çalıştırılmadı. Kullanıcının kontrol edeceği ekranlar ve beklenen davranışlar [USER_CHECKLIST.md](USER_CHECKLIST.md) içinde. QR/bağlantı değişiklikleri mevcut özellik dalında; bu belge güncellemesinde commit/push yapılmadı.
+
+## Android giriş incelemesi — 21 Kasım 2026
+
+Kullanıcı 0.1.0 APK’sini fiziksel telefona kurdu, girişte genel hata mesajı aldı. Supabase SQL sonucunda yeni hesabın email_confirmed=true, role=waiter, waiter_id=mehmet, active=true olduğu görüldü. İlk APK’nin doğru Supabase adresini ve publishable anahtarını içerdiği ikili dosyadan doğrulandı.
+
+0.1.1 (versionCode 2) kimlik bilgisi, doğrulama, ağ ve oran sınırı hatalarını ayıran mesajlarla derlendi. 63 test ve mobil tip kontrolü geçti. Güncellemenin test imzası önceki paketle aynı; dosya release/Dekas-Garson-0.1.1.apk (44.607.640 bayt), SHA256 1F4FCA7139A0B87B021C9F66C06E893F1281C09E06D91231D4A62EF8A6A3123E. 0.1.1 Mehmet hesabında invalid_credentials mesajını gösterdi. Ahmet hesabıyla girişin doğrulaması aşağıdadır. Geçici APK indirme sunucusu çalışma sonunda kapatıldı.
+
+## Ahmet hesabıyla fiziksel giriş — 21 Kasım 2026
+
+0.1.1 uygulaması Mehmet hesabında Supabase invalid_credentials hatasını gösterdi. Kullanıcının isteğiyle ayrı Ahmet hesabı oluşturuldu. Auth UID fd806b50-ffc1-41ec-a287-4144de4533f0, örnek restorandaki yeni ahmet garson kaydına bağlandı. Gerçek SQL sonucunda Ahmet / waiter / ahmet / active=true / email_confirmed=true görüldü. Kullanıcı fiziksel telefonda Ahmet profiliyle girişin başarılı olduğunu doğruladı. Kanıt artifacts/ahmet-account-linked.png. Sıradaki işler fiziksel sipariş/onay/servis kontrolü ve FCM v1/Expo anahtarı ile Edge Function/Cron kurulumudur.

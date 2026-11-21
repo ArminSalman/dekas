@@ -1,6 +1,6 @@
 # Dekas — Supabase test ortamı kurulumu
 
-Güncelleme: 21 Kasım 2026. Bu rehber yeni bir geliştirme projesi içindir. Mevcut `dekas-dev` test projesinde migration/seed zaten uygulandı; başlangıç migration tekrar çalıştırılmamalı. QR menüsü ve masaüstü bağlantı kodu hazır. Bağlantı ayarı yoksa Windows uygulaması yerel demoda açılır; geçerli ayarlar sağlandığında personel girişi ister. Eksik ayar veya sunucu hatasında demoya dönmez. Gerçek Auth/API ile temel giriş, sipariş ve çağrı akışı doğrulandı. Fiziksel telefon denemesi kullanıcı tarafından onaylandı; kalan kontroller proje planında.
+Güncelleme: 22 Kasım 2026. Bu rehber yeni bir geliştirme projesi içindir. Mevcut `dekas-dev` test projesinde migration/seed zaten uygulandı; başlangıç migration tekrar çalıştırılmamalı. QR menüsü ve masaüstü bağlantı kodu hazır. Bağlantı ayarı yoksa Windows uygulaması yerel demoda açılır; geçerli ayarlar sağlandığında personel girişi ister. Eksik ayar veya sunucu hatasında demoya dönmez. Gerçek Auth/API ile temel giriş, sipariş ve çağrı akışı doğrulandı. Fiziksel telefon denemesi kullanıcı tarafından onaylandı; kalan kontroller proje planında.
 
 ## 1. Test projesini oluştur
 
@@ -155,6 +155,14 @@ Kurulum sırasında paylaşılabilecek sonuç: projenin oluşturulduğu, migrati
 
 Telefonla geliştirme sunucusunu denerken `web/.env.local` dosyasına `DEKAS_DEV_HOST=192.168.1.107` gibi bilgisayarın güncel Wi-Fi IP adresini ekle (protokol/port yazma), ardından web sunucusunu yeniden başlat. Next.js geliştirme kaynaklarını yalnız localhost ve bu belirtilen adresten kabul eder. Bu ayar olmazsa sayfanın ilk metni açılıp “Menü yükleniyor” aşamasında kalabilir. IP değiştiğinde bu değeri de güncelle. Eski EXE yerine gerçek bağlantı testi için güncel personel arayüzünü veya kaynak masaüstü uygulamasını kullan.
 
-21 Kasım test durumu: kullanıcı telefon/personel ekranı bağlantı geri dönüşünü doğruladı. Gerçek API üzerinde enjekte edilmiş yanıt kaybı ve anonim erişim kontrolleri geçti. Üyeliği olmayan hesap giriş yapabilir ancak restoran verilerini alamaz; ekranda “Bu restorana erişim yetkiniz yok.” görünmelidir. İkinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı ve yeni EXE’nin tam servis/çevrimdışı regresyonu bekliyor.
+21 Kasım test durumu: kullanıcı telefon/personel ekranı bağlantı geri dönüşünü doğruladı. Gerçek API üzerinde enjekte edilmiş yanıt kaybı ve anonim erişim kontrolleri geçti. Üyeliği olmayan hesap giriş yapabilir ancak restoran verilerini alamaz; ekranda “Bu restorana erişim yetkiniz yok.” görünmelidir. Kullanıcı yeni EXE’de hazırlanıyor → hazır → servis edildi akışını ve bilgisayarın interneti kesilip geri geldiğinde işlemlerin durup yeniden çalışmasını doğruladı (21 Kasım). Kullanıcı ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımını da yaptığını doğruladı (21 Kasım).
 
 21 Kasım Windows paketi: `release/Dekas-win32-x64/Dekas.exe` güncel kodla hazırlandı. Gerçek personel girişi, LAN QR gösterimi ve fiziksel telefondan verilen siparişin EXE’de doğru masaya ulaşması doğrulandı. Web sunucusu ayrıca çalışmalı; mevcut paketin QR kökü `http://192.168.1.107:3000`. Bu paket yalnız yerel test dağıtımıdır.
+
+## Android aşamasının güncel durumu
+
+21 Kasım'da `202611210001_mobile.sql` gerçek test projesine SQL Editor üzerinden uygulandı. Başlangıç ve mobil migration’ların mevcut proje kurulumu tamamdır. Anonim waiter_profiles ve claim_push_jobs erişimi gerçek API'de reddedildi.
+
+Kullanıcı fiziksel telefonda Ahmet hesabıyla giriş yaptı. Garson ve staff rolleri, atanmış görev erişimi ve mobil komutlar yeni migration’da tanımlıdır. Tam mobil uçtan uca testler sıradadır.
+
+Bir sonraki kurulum adımı FCM v1 anahtarını Expo'ya eklemek, ardından push-dispatch Edge Function, sunucu secret/Vault ve `mobile-schedule.sql` ile Cron işini hazırlamaktır. Ayrıntılar [mobil rehberde](mobile/README.md). Kullanıcı bu noktada kaynakları pushlayıp durulmasını istedi.
