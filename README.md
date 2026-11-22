@@ -4,23 +4,12 @@ Android garson uygulamasının kaynakları `mobile/` altında. 0.1.1 test APK’
 
 ## Güncel durum — 22 Kasım 2026
 
-- `dekas-dev` Supabase test projesi kuruldu; migration ve seed SQL Editor üzerinden uygulandı. Örnek restoran, 12 masa, 8 ürün ve 4 garson doğrulandı. Migration SQL Editor ile uygulandığı için bulut migration geçmişinde CLI kaydı yoktur; başlangıç SQL dosyası yeniden uygulanmamalı.
-- Test personeli oluşturulup restorana bağlandı. Yerel ortam dosyaları hazır ve Git dışında; parola veya gizli sunucu anahtarı depoya eklenmedi.
-- Gerçek Supabase Auth/API ile personel girişi, iki masada doğrudan/onaylı sipariş, otomatik atama, mutfak–servis ve müşteri makbuz güncellemeleri denendi. Garson çağrısı görünüp kapatıldı. İlk iki akış Vite/React arayüzünde denendi; sonrasında aşağıda belirtilen yeni EXE’de giriş ve telefondan sipariş alımı ayrıca doğrulandı.
-- Kullanıcı fiziksel telefonda menü, sipariş ve garson çağırmanın çalıştığını doğruladı. Ek telefon siparişi personel ekranında servis edildi durumunda görüldü.
-- Telefonun ağ adresinde menünün yüklenmede kalması yeniden üretildi. Next.js geliştirme kaynakları için yalnız `DEKAS_DEV_HOST` adresine izin eklendi; aynı LAN adresinde menünün açıldığı doğrulandı. Kurulum rehberi ve ortam örneği güncellendi.
-- 21 Kasım: kullanıcı fiziksel telefonda bağlantı kesilince işlem düğmelerinin pasifleşmesini, internet geri gelince yenilemeden etkinleşmesini ve ardından yeni siparişin ulaşmasını doğruladı. Personel ekranı bağlantı kesintisi/geri dönüş kontrolünün de çalıştığını bildirdi.
-- Gerçek Supabase API üzerinde yanıt kaybı fetch sınırında enjekte edildi: kaydedilen siparişin tekrarı aynı kimlik/makbuzla sonuçlandı; farklı içerikle aynı kimlik reddedildi. Anonim personel işlemleri, doğrudan sipariş tablosu okuma ve başka masadan makbuz okuma reddedildi. Bu test işletim sistemi ağ kesintisinin yerine geçmez.
-- Üyeliği olmayan gerçek test hesabında snapshot erişimi reddedildi. Yanıltıcı bağlantı uyarısı düzeltildi: artık “Restorana erişilemiyor” / “Bu restorana erişim yetkiniz yok.” gösteriliyor. Yetki reddinde eski snapshot ve QR temizlenir; ağ hatasında varsa eski snapshot salt okunur korunur.
-- Personel erişim mesajı düzeltmesinde 26 test ve masaüstü ön yüz üretim derlemesi geçti; mevcut 500 kB parça boyutu uyarısı sürüyor.
-- Güncel Windows x64 paketi 21 Kasım’da `release/Dekas-win32-x64/Dekas.exe` yolunda oluşturuldu (Electron 39.8.10, kaynak 15b92c5). Gerçek Supabase girişi, 12 masa/mevcut sipariş ve LAN adresli masa QR penceresi EXE içinde gözlendi. Kullanıcı bu QR kodunu fiziksel telefonda okutup sipariş verdiğini ve siparişin EXE’de doğru masaya düştüğünü doğruladı.
-- Paket klasörünün bütün dosyaları birlikte tutulmalı. Bu taşınabilir test paketi imzalı kurulum değildir; müşteri web sunucusunu içermez/başlatmaz. QR kökü mevcut Wi-Fi adresi `http://192.168.1.107:3000`; IP değişirse yeniden derleme/paketleme gerekir. Paket ve yerel ortam dosyaları Git dışında kalır.
-- Kullanıcı yeni EXE’de hazırlanıyor → hazır → servis edildi akışını ve bilgisayarın interneti kesilip geri geldiğinde işlemlerin durup yeniden çalışmasını doğruladı (21 Kasım).
-- Kullanıcı ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımını da yaptığını doğruladı (21 Kasım).
-- Android 0.1.1 paketi ve canlı mobil migration hazır. Fiziksel telefonda Ahmet girişi doğrulandı. 63 test ve mobil tip kontrolü geçti.
-- Sıradaki adım Expo FCM v1 anahtarı, Supabase gönderici/Cron kurulumu ve fiziksel mobil uçtan uca testler. Kullanıcı isteğiyle ilerleme kaydedilip çalışmaya ara verildi.
-
-
+- Manuel masa atama/devir ve garson silmede otomatik dağıtım eklendi. **Masalar → masa seç → Atanacak garson → Garson ata/değiştir**. Silmek için **Garsonlar → Garson sil**. Açık siparişler/çağrılar aktarılır; geçmiş siparişler korunur. Masası olan garsonu silmek için devralacak başka aktif garson gerekir.
+- Güncel Windows paketi `release/waiter-management-20261122/Dekas-win32-x64/Dekas.exe`. Ayrı test profiliyle giriş ekranının açılması ve paket içindeki yeni kontroller doğrulandı. 21 Kasım paketi `release/Dekas-win32-x64/` altında eski sürüm olarak durur.
+- `dekas-dev` projesinde core, mobile ve waiter_management migration’ları ile seed uygulandı. Bu dosyaları mevcut projede tekrar çalıştırma. Canlı staff rolüyle 12 masa/yeni alanlar ve anonim komut erişiminin kapalı olduğu doğrulandı. Yeni özellik testi için gerçek garson silinmedi.
+- 75 birim/SQL testi, masaüstü üretim derlemesi, mobil tip kontrolü ve Chrome/PGlite arayüz testi geçti. Arayüz testindeki barındırılan Auth/HTTP taşıması taklit edildi. Yeni devir/silme işlemleri fiziksel telefonda henüz doğrulanmadı.
+- Android 0.1.1 APK’si değişmedi; Ahmet hesabıyla fiziksel giriş doğrulandı. Firebase Android istemci ayarı hazır. FCM v1/Expo sunucu anahtarı ve Supabase push-dispatch/secret/Vault/Cron kurulumu ile gerçek push testi bekliyor. Kamera başlamadı.
+- 22 Kasım Git teslimi yeni özelliklerin kaynaklarını, migration’ı, testleri ve güncel belgeleri `codex/qr-web-integration` dalında kapsar. EXE/APK ve yerel ayarlar Git dışında kalır. Ayrıntılı geçmiş [proje bağlamında](PROJECT_CONTEXT.md), sıradaki kontroller [kullanıcı kontrol listesinde](USER_CHECKLIST.md).
 
 Turuncu-beyaz / turuncu-antrasit temalı, dokunmatik kullanıma uygun restoran ve mutfak uygulaması. Electron + React + TypeScript + Vite.
 
@@ -28,7 +17,9 @@ Kaynak deposu: [ArminSalman/dekas](https://github.com/ArminSalman/dekas) — **p
 
 ## Çalıştırma
 
-Bu bilgisayarda 21 Kasım’da güncellenen, Supabase test ortamına bağlı Windows paketini `release/Dekas-win32-x64/Dekas.exe` dosyasından açın. Yanındaki dosyalarla aynı klasörde kalmalıdır; tek başına EXE kopyalanmaz. Bu yerel geliştirme paketi kod imzalı bir kurulum dosyası değildir. Paket GitHub'a yüklenmedi; yeni klonda `npm run package:win` ile oluşturulur.
+Telefonla QR testinde 22 Kasım paketinin adres kökü `http://192.168.1.169:3000`. Telefon aynı Wi-Fi’de olmalı ve müşteri web sunucusu ayrıca `npm run web:dev` ile çalışmalıdır. IP değişirse yerel ayarlar ve paket yenilenir; bu tarihli IP kalıcı yayın adresi değildir.
+
+Bu bilgisayardaki güncel, Supabase test ortamına bağlı Windows paketini `release/waiter-management-20261122/Dekas-win32-x64/Dekas.exe` dosyasından açın. Yanındaki dosyalarla aynı klasörde kalmalıdır; tek başına EXE kopyalanmaz. Bu yerel geliştirme paketi kod imzalı bir kurulum dosyası değildir. Paket GitHub'a yüklenmedi; yeni klonda `npm run package:win` ile oluşturulur.
 
 Kaynak üzerinden (Node.js 22.12+ veya 24):
 
@@ -40,7 +31,7 @@ npm start
 
 Geliştirme: `npm run desktop:dev`. Tarayıcı önizlemesi: `npm run dev`. Windows paketi: `npm run package:win`.
 
-## İlk deneme
+## Yerel demoda ilk deneme
 
 1. Masalar ekranında bir masa seçin ve **Deneme siparişi ekle** düğmesini kullanın.
 2. Ürün adetlerini seçip sipariş oluşturun. Garson otomatik atanır.
@@ -48,14 +39,14 @@ Geliştirme: `npm run desktop:dev`. Tarayıcı önizlemesi: `npm run dev`. Windo
 4. **Ayarlar → Sipariş akışı → Önce personel onayı** seçin. Yeni siparişi **Siparişler** ekranında onaylayın; ardından mutfakta görünür.
 5. Üstteki ay/güneş düğmesiyle temayı değiştirin. Ayarlarda bağlantı kesintisini deneyin; işlemler engellenir.
 
-Garsonlar ekranında aktif masası olmayan personel pasife alınabilir. Hiç aktif garson yoksa sipariş kaydedilir ve atama bekler; garson aktif olunca atanır. Bütün siparişleri servis edilen masa boşalır.
+Garsonlar ekranında aktif masası olmayan personel pasife alınabilir. Hiç aktif garson yoksa sipariş kaydedilir ve atama bekler; garson aktif olunca atanır. Bağlı sunucuda bütün siparişleri servis edilen ve açık çağrısı kalmayan masanın ataması bırakılır. Boş masaya elle yapılan atama, sonraki siparişte korunur ve görevler tamamlandığında bırakılır.
 
 ## Sınırlar
 
-- Bağlantı ayarı yokken **yerel demo** çalışır. Supabase ayarları girildiğinde personel girişi ve ortak veritabanı kullanılır. Mobil push ve kamera yoktur; temel gerçek Supabase ve telefon akışı 20 Kasım’da doğrulandı; güncel EXE’de bulut girişi ve sipariş alımı doğrulandı. Servis ve bağlantı kesintisi/geri dönüş kontrolleri kullanıcı doğrulamasıyla tamamlandı.
-- Siparişler/ayarlar bu bilgisayarda Electron profilindeki yerel depoda tutulur. Uygulamayı tekrar açınca korunur. Ayarlar ekranından örnek veriler sıfırlanabilir.
-- Demo bağlantısı sunucunun sağlıklı olduğu iddiası değildir. Ağın çevrimdışı sinyali veya simülasyon işlemleri durdurur. Gerçek internet/sunucu erişimi, web entegrasyonunda doğrulanacak.
-- Geçici atama kuralı: en az aktif masası olan aktif garson; eşitlikte listedeki sıra. Aktif masanın ataması korunur.
+- Bağlantı ayarı yokken **yerel demo** çalışır. Supabase ayarları girildiğinde personel girişi ve ortak veritabanı kullanılır. Mobil push kurulumu ve kamera bekler. Temel gerçek Supabase ve telefon akışı 20 Kasım’da, eski EXE’de bulut girişi/sipariş/servis ve bağlantı geri dönüşü 21 Kasım’da doğrulandı. 22 Kasım paketinde ayrı profille giriş ekranı ve yeni kontrollerin arşivde bulunması doğrulandı; yeni atama/silmenin fiziksel testi bekler.
+- Yerel demoda siparişler/ayarlar bu bilgisayarda Electron profilindeki yerel depoda tutulur; bağlı sürüm restoran verilerini Supabase’de saklar. Uygulamayı tekrar açınca korunur. Ayarlar ekranından örnek veriler sıfırlanabilir.
+- Demo bağlantısı sunucunun sağlıklı olduğu iddiası değildir. Ağın çevrimdışı sinyali veya simülasyon işlemleri durdurur. Temel gerçek bağlantı geri dönüşü 21 Kasım’da doğrulandı; yeni devir/silme özelliklerinin fiziksel kontrolleri ayrıca bekler.
+- Geçici atama kuralı: en az aktif masası olan aktif garson; eşitlikte listedeki sıra. Aktif masanın ataması elle devir veya garson silme işlemi yapılmadıkça korunur. Sunucu eşitlikte garson kimliğini, demo listedeki sırayı kullanır.
 - Varsayılan akış doğrudan mutfaktır. Ayar değişikliği mevcut siparişleri değiştirmez. Onay rolü bu demoda hesaplarla sınırlandırılmamıştır.
 - Masa doluluğu kamerayla ölçülse bile uzaktaki QR kullanıcısının masada olduğu tek başına kanıtlanamaz.
 
@@ -66,7 +57,10 @@ npm test
 npm run build
 npm run test:desktop
 npm run test:packaged
+node tests/waiter-management-smoke.mjs
 ```
+
+22 Kasım garson yönetimi arayüz testi gerçek Chrome ve PGlite kullanır; Auth/HTTP taşıması taklit edilir ve canlı Supabase verisine yazılmaz. `test:packaged` komutu varsayılan `release/Dekas-win32-x64/` paketini hedefler; yeni tarihli ayrı paketin açılış/arşiv doğrulaması ayrıca yapıldı.
 
 Mantık testleri sipariş yönlendirme, atama, geçersiz girdiler, çevrimdışı işlem engeli ve kayıt kurtarmayı kontrol eder. Masaüstü testi ayrı geçici profil kullanır; ikinci örnek koruması, iki tema, sipariş ekleme/onay/mutfak/servis, kalıcılık, bağlantı kesintisi ve 1024 piksel genişlik kontrol edilir. Ekran görüntüleri `artifacts/` altında oluşturulur.
 

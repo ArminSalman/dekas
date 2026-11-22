@@ -2,9 +2,11 @@
 
 Güncelleme: 22 Kasım 2026. Kullanıcı kararları: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
 
-Aşama sırası kullanıcı kararıdır. Aşağıdaki ekran ayrıntıları, teknik yaklaşım ve kontrol senaryoları asistan önerisidir. Kullanıcı önerilen teknoloji setini denemeyi kabul etti. İlk Windows yerel prototipi geliştirildi; QR/ortak veri istemcileri ve SQL hazır; gerçek Supabase ve fiziksel telefonla temel akış doğrulandı; güncel Windows paketi ve telefon–EXE sipariş alımı da doğrulandı; Android 0.1.1 paketinin fiziksel telefonda Ahmet hesabıyla girişi de doğrulandı. Bildirim kurulumu ve mobil uçtan uca kontroller aşağıda. Çalıştırma bilgileri README.md içindedir.
+Aşama sırası ve PROJECT_CONTEXT.md içinde kabul edilmiş olarak kaydedilen özellikler kullanıcı kararıdır. Henüz onaylanmamış ekran ayrıntıları ve gelecekteki seçenekler asistan önerisidir. Kullanıcı önerilen teknoloji setini denemeyi kabul etti. İlk Windows yerel prototipi geliştirildi; QR/ortak veri istemcileri ve SQL hazır; gerçek Supabase ve fiziksel telefonla temel akış doğrulandı; 21 Kasım Windows paketi ve telefon–EXE sipariş alımı da doğrulandı; Android 0.1.1 paketinin fiziksel telefonda Ahmet hesabıyla girişi de doğrulandı. Bildirim kurulumu ve mobil uçtan uca kontroller aşağıda. Çalıştırma bilgileri README.md içindedir.
 
 ## İlerleme özeti ve sıradaki işler
+
+22 Kasım ek geliştirmesi: manuel masa atama/devir ve garson silmede otomatik dağıtım tamamlandı. Yeni migration gerçek test projesine uygulandı. 75 test ve Chrome/PGlite arayüz testi geçti. Ayrıntılar [uygulama planında](docs/superpowers/plans/2026-11-22-waiter-management.md). Yeni Windows paketi `release/waiter-management-20261122/Dekas-win32-x64/Dekas.exe`; fiziksel cihazla devir/silme kontrolü [kontrol listesinde](USER_CHECKLIST.md).
 
 Bu dosya projenin ana ilerleme kaydıdır. İlk prototipin ayrıntılı görev ve test kaydı [uygulama planında](docs/superpowers/plans/2026-11-11-desktop-prototype.md) tutulur.
 
@@ -23,17 +25,24 @@ Bu dosya projenin ana ilerleme kaydıdır. İlk prototipin ayrıntılı görev v
 - [x] Üyeliği olmayan gerçek hesabın snapshot erişiminin reddi ve doğru hata ekranı.
 - [x] İkinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımı (21 Kasım, kullanıcı doğrulaması).
 - [x] Fiziksel telefonda menü/sipariş/çağrı ve personel React arayüzünde servis doğrulaması.
-- [x] Güncel Windows x64 paketi, gerçek giriş/QR ve telefondan doğru masaya sipariş alımı.
+- [x] 21 Kasım Windows x64 paketi, gerçek giriş/QR ve telefondan doğru masaya sipariş alımı.
 - [x] Yeni EXE’de servis akışı ve bağlantı kesintisi/geri dönüş (21 Kasım, kullanıcı doğrulaması).
 - [x] Android garson kaynakları, 0.1.1 test APK’si ve fiziksel telefonda Ahmet hesabıyla giriş.
+- [x] Manuel masa atama/devir ve garson silmede otomatik dağıtım; ileri migration canlı test projesine uygulandı.
+- [x] Yeni ayrı Windows paketi, 75 test ve Chrome/PGlite doğrulaması.
+- [ ] Yeni manuel atama/silme işlemlerinin fiziksel Android ile doğrulanması.
 - [ ] Canlı mobil bildirim kurulumu ve fiziksel uçtan uca mobil doğrulama.
 - [ ] Kamera entegrasyonu ve olay bazında doğrulama.
 
-**Hemen sıradaki adım:** Firebase FCM v1 anahtarını Expo'ya bağlamak, ardından Supabase push-dispatch Edge Function/secret/Vault/Cron kurulumunu tamamlamak. Daha sonra Ahmet hesabıyla fiziksel sipariş/onay/servis/çağrı ve arka plan bildirimi testleri yapılacak. Kullanıcı ilerlemeyi kaydedip pushladıktan sonra durulmasını istedi.
+**Hemen sıradaki kontrol:** Yeni EXE’de bir masayı başka garsona devret ve açık görevlerin fiziksel Android’de yeni garsona geçtiğini doğrula. Ardından silinebilir deneme garsonuyla otomatik dağıtım ve erişimin kapanması kontrol edilecek. Bunlar henüz kullanıcı tarafından doğrulanmadı.
 
-**Bu güncellemenin kapsamı:** Android kaynakları, rol ve cihaz migration’ı, push göndericisi, 0.1.1 APK, gerçek test ortamı kurulumu ve fiziksel telefonda Ahmet girişi. Ayrıntılı geçmiş ve test sınırları [entegrasyon planında](docs/superpowers/plans/2026-11-12-qr-integration.md).
+**Sıradaki altyapı işi:** Firebase FCM v1 anahtarını Expo’ya bağlamak; Supabase push-dispatch, secret/Vault ve Cron kurulumunu tamamlamak. Sonrasında QR siparişi → mobil onay → mutfak → hazır bildirimi → servis ve arka plan/kapalı uygulamaya push akışı fiziksel telefonda doğrulanacak. Kamera bundan sonraki aşamadır.
 
-## Güncel durum — 22 Kasım 2026
+**Git teslimi:** Kullanıcının 22 Kasım push talebi manuel atama/silme kaynaklarını, ileri migration’ı, testleri, yeni tasarım/uygulama planını ve güncel belgeleri `codex/qr-web-integration` dalında birlikte kapsar. Önceki Android commit’i `5aea8de`. Paketler ve yerel ayarlar Git dışında tutulur.
+
+**Bu güncellemenin kapsamı:** Manuel atama/silme, uygulanmış `202611220001_waiter_management.sql`, yeni ayrı Windows paketi ve test sonuçlarının kaydı. [Garson yönetimi planı](docs/superpowers/plans/2026-11-22-waiter-management.md) son değişikliği, [entegrasyon planı](docs/superpowers/plans/2026-11-12-qr-integration.md) önceki geçmişi içerir.
+
+## Önceki aşamaların doğrulama kaydı — 20–21 Kasım 2026
 
 - `dekas-dev` Supabase test projesi kuruldu; migration ve seed SQL Editor üzerinden uygulandı. Örnek restoran, 12 masa, 8 ürün ve 4 garson doğrulandı. Migration SQL Editor ile uygulandığı için bulut migration geçmişinde CLI kaydı yoktur; başlangıç SQL dosyası yeniden uygulanmamalı.
 - Test personeli oluşturulup restorana bağlandı. Yerel ortam dosyaları hazır ve Git dışında; parola veya gizli sunucu anahtarı depoya eklenmedi.
@@ -44,8 +53,8 @@ Bu dosya projenin ana ilerleme kaydıdır. İlk prototipin ayrıntılı görev v
 - Gerçek Supabase API üzerinde yanıt kaybı fetch sınırında enjekte edildi: kaydedilen siparişin tekrarı aynı kimlik/makbuzla sonuçlandı; farklı içerikle aynı kimlik reddedildi. Anonim personel işlemleri, doğrudan sipariş tablosu okuma ve başka masadan makbuz okuma reddedildi. Bu test işletim sistemi ağ kesintisinin yerine geçmez.
 - Üyeliği olmayan gerçek test hesabında snapshot erişimi reddedildi. Yanıltıcı bağlantı uyarısı düzeltildi: artık “Restorana erişilemiyor” / “Bu restorana erişim yetkiniz yok.” gösteriliyor. Yetki reddinde eski snapshot ve QR temizlenir; ağ hatasında varsa eski snapshot salt okunur korunur.
 - Personel erişim mesajı düzeltmesinde 26 test ve masaüstü ön yüz üretim derlemesi geçti; mevcut 500 kB parça boyutu uyarısı sürüyor.
-- Güncel Windows x64 paketi 21 Kasım’da `release/Dekas-win32-x64/Dekas.exe` yolunda oluşturuldu (Electron 39.8.10, kaynak 15b92c5). Gerçek Supabase girişi, 12 masa/mevcut sipariş ve LAN adresli masa QR penceresi EXE içinde gözlendi. Kullanıcı bu QR kodunu fiziksel telefonda okutup sipariş verdiğini ve siparişin EXE’de doğru masaya düştüğünü doğruladı.
-- Paket klasörünün bütün dosyaları birlikte tutulmalı. Bu taşınabilir test paketi imzalı kurulum değildir; müşteri web sunucusunu içermez/başlatmaz. QR kökü mevcut Wi-Fi adresi `http://192.168.1.107:3000`; IP değişirse yeniden derleme/paketleme gerekir. Paket ve yerel ortam dosyaları Git dışında kalır.
+- 21 Kasım Windows x64 paketi o gün `release/Dekas-win32-x64/Dekas.exe` yolunda oluşturuldu (Electron 39.8.10, kaynak 15b92c5). Gerçek Supabase girişi, 12 masa/mevcut sipariş ve LAN adresli masa QR penceresi EXE içinde gözlendi. Kullanıcı bu QR kodunu fiziksel telefonda okutup sipariş verdiğini ve siparişin EXE’de doğru masaya düştüğünü doğruladı.
+- Paket klasörünün bütün dosyaları birlikte tutulmalı. Bu taşınabilir test paketi imzalı kurulum değildir; müşteri web sunucusunu içermez/başlatmaz. Bu eski paketin o tarihteki QR kökü `http://192.168.1.107:3000`; IP değişirse yeniden derleme/paketleme gerekir. Paket ve yerel ortam dosyaları Git dışında kalır.
 - Kullanıcı yeni EXE’de hazırlanıyor → hazır → servis edildi akışını ve bilgisayarın interneti kesilip geri geldiğinde işlemlerin durup yeniden çalışmasını doğruladı (21 Kasım).
 - Kullanıcı ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımını da yaptığını doğruladı (21 Kasım).
 - Kullanıcı Android tasarımını onayladı ve garsonun bekleyen siparişleri telefondan onaylayabilmesini istedi. Expo 58 + React Native 0.88 kaynakları `mobile/` altında hazırlandı. Giriş/profil, atanmış görevler/masalar, onay, servis, çağrı kapatma, açık/koyu tema ve bağlantı yönetimi mevcut.
@@ -55,7 +64,7 @@ Bu dosya projenin ana ilerleme kaydıdır. İlk prototipin ayrıntılı görev v
 - Kullanıcıyla Firebase `dekas-dev` Spark projesi ve `com.dekas.waiter` Android uygulaması oluşturuldu. Expo proje kimliği `737eae3a-6750-4228-bf2e-168953643526`. Firebase Android istemci yapılandırması yerelde bağlandı ve Git dışında tutuldu.
 - Mehmet denemesinde `invalid_credentials` sonucu görüldü. Kullanıcının isteğiyle ayrı Ahmet Auth hesabı oluşturulup yeni `ahmet` garson kaydına bağlandı. Gerçek SQL'de aktiflik ve e-posta doğrulaması görüldü. Kullanıcı 0.1.1 uygulamasında fiziksel telefondan Ahmet profiline başarıyla giriş yaptı.
 - Sıradaki adım Firebase FCM v1 hizmet hesabı anahtarını Expo Android credentials bölümüne bağlamak. Ardından Supabase `push-dispatch` Edge Function, secret/Vault ve Cron kurulumu yapılacak. Sonrasında Ahmet hesabıyla QR siparişi → mobil onay → mutfak → hazır bildirimi → servis ve çağrı/bağlantı/kapalı uygulamaya push akışı fiziksel telefonda doğrulanacak.
-- Kullanıcının talebiyle bu noktada çalışma durduruldu. Geçici APK indirme sunucusu kapatıldı. Kamera aşaması başlamadı. Müşteri web testi aynı Wi-Fi üzerindeki geliştirme sunucusuyla yapıldı.
+- 21 Kasım’daki kayıt/push talebinden sonra çalışma durdurulmuştu. 22 Kasım’da kullanıcının manuel atama/silme talebiyle geliştirmeye devam edildi. Geçici APK indirme sunucusu kapatıldı. Kamera aşaması başlamadı. Müşteri web testi aynı Wi-Fi üzerindeki geliştirme sunucusuyla yapıldı.
 
 ## 1. Windows masaüstü uygulaması
 

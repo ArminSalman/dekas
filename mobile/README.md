@@ -2,6 +2,14 @@
 
 React Native + Expo Android uygulaması. Supabase garson hesabıyla giriş, atanmış masalar, sipariş onayı, servis edildi işlemi ve garson çağrısı kapatma içerir. Açık/koyu tema ve bağlantı kesintisinde işlem engeli vardır.
 
+## Güncel durum — 22 Kasım 2026
+
+Android test paketi 0.1.1 olarak kaldı; Ahmet hesabıyla fiziksel giriş doğrulandı. Masaüstüne manuel masa atama ve garson silmede otomatik dağıtım eklendi. `202611220001_waiter_management.sql` canlı `dekas-dev` projesine uygulandı. Devirde açık görevler yeni garsonun profiline geçer; silinen garsonun bu restorandaki erişimi kapanır, Auth hesabı ve diğer restoran üyelikleri korunur. Bu değişiklik için yeni APK gerekmez.
+
+Son otomatik doğrulamada kökte 75 test, mobil tip kontrolü ve Chrome/PGlite masaüstü arayüz testi geçti. Yeni EXE ayrı profille açıldı. Fiziksel Android’de masa devri/silme ve tam sipariş/onay/servis akışı henüz doğrulanmadı. Test adımları [kontrol listesinde](../USER_CHECKLIST.md).
+
+Sıradaki altyapı işi FCM v1 anahtarını Expo’ya bağlamak, ardından `push-dispatch`, secret/Vault ve Cron kurulumudur. Gerçek push henüz kurulmadı/doğrulanmadı. 22 Kasım Git teslimi garson yönetimi kaynaklarını, ileri migration’ı, testleri ve güncel belgeleri `codex/qr-web-integration` dalında kapsar; mevcut Android kaynakları bu dalda korunur. APK ve yerel ayarlar Git dışında tutulur.
+
 ## Yerel çalıştırma
 
 `mobile/` klasöründe çalıştırın.
@@ -18,7 +26,7 @@ Expo projesi 21 Kasım'da oluşturuldu. Proje kimliği `737eae3a-6750-4228-bf2e-
 
 ## Supabase mobil şeması
 
-Mevcut `dekas-dev` projesine `supabase/migrations/202611210001_mobile.sql` SQL Editor üzerinden uygulandı. Yeni bir ortam kurulurken başlangıç migration’ından sonra bu dosya bir kez uygulanır. Bu migration mevcut personel hesaplarını `staff` rolünde tutar ve eski açık çağrılar için atama yapar. Başlangıç migration'ı tekrar uygulanmaz.
+Mevcut `dekas-dev` projesine mobil ve garson yönetimi migration’ları SQL Editor üzerinden uygulandı; tekrar çalıştırılmaz. Yeni örnek ortamda sıra core → seed → `202611210001_mobile.sql` → `202611220001_waiter_management.sql` şeklindedir. Dosyalar kökteki `supabase/` altındadır; tam bağlantılar [kurulum rehberinde](../SUPABASE_SETUP.md). Mobil migration mevcut personel hesaplarını `staff` rolünde tutar ve eski açık çağrılar için atama yapar.
 
 Supabase Authentication üzerinden ayrı bir garson hesabı oluşturun. Mevcut masaüstü personel hesabını garson rolüne çevirmek, o hesabın masaüstü erişimini kaldırır. Aşağıdaki örnekte gerçek Auth kullanıcı UUID'sini kullanın.
 
@@ -86,7 +94,7 @@ Fiziksel telefonda denenecek akış QR siparişi → mobil onay → mutfakta haz
 - [Expo ticket ve receipt davranışı](https://docs.expo.dev/push-notifications/sending-notifications/)
 - [Supabase React Native Auth](https://supabase.com/docs/guides/auth/quickstarts/react-native)
 
-## 21 Kasım güncel sonuç
+## 21 Kasım APK ve fiziksel giriş kaydı
 
 Güncel paket `release/Dekas-Garson-0.1.1.apk`, versionCode 2, 44.607.640 bayt. arm64-v8a ve x86_64 içerir. Önceki paketle aynı Android test imzası apksigner ile doğrulandı. R8 küçültme yerel test derlemesinde kapalıdır.
 
@@ -98,4 +106,4 @@ Mehmet hesabında invalid_credentials görüldü. Kullanıcının yeni Ahmet Aut
 
 Sıradaki adım FCM v1 hizmet hesabı anahtarını Expo Android credentials bölümüne eklemek. Sonra push-dispatch fonksiyonu, server secret, Vault ve Cron kurulacak. Ardından Ahmet hesabıyla gerçek sipariş ve arka plan/kapalı uygulama bildirimleri test edilecek.
 
-Kullanıcı bu noktada belgelerin güncellenmesini, kaynakların pushlanmasını ve durulmasını istedi. Geçici APK indirme sunucusu kapatıldı. Yerel ortam dosyaları, Firebase Android yapılandırması, APK ve üretilen Android dizini Git dışında tutulur. Yeni klonda bu yerel ayarlar hazırlanıp paket tekrar derlenir. Expo fingerprint/minimatch üzerinden üç orta düzey bağımlılık uyarısı sürüyor.
+21 Kasım’da kullanıcı belgelerin güncellenmesini, kaynakların pushlanmasını ve durulmasını istedi; bu gönderim tamamlandı. 22 Kasım’da manuel atama/silme isteğiyle geliştirmeye devam edildi. Geçici APK indirme sunucusu kapatılmıştı; yeniden açıldığı varsayılmamalı. Yerel ortam dosyaları, Firebase Android yapılandırması, APK ve üretilen Android dizini Git dışında tutulur. Yeni klonda bu yerel ayarlar hazırlanıp paket tekrar derlenir. Expo fingerprint/minimatch üzerinden kaydedilen üç orta düzey bağımlılık uyarısı için bu belge güncellemesinde yeniden tarama yapılmadı.

@@ -2,6 +2,8 @@
 
 21 Kasım 2026. Kullanıcı tasarımı onaylayıp geliştirmeye başlama talimatı verdi. Uygulama durumu proje planında tutulur.
 
+22 Kasım kapsam notu: Bu belgede ilk Android aşaması için kapsam dışında bırakılan manuel masa devri, kullanıcının sonraki isteğiyle Windows personel ekranına eklendi. Garson silmede otomatik dağıtım da aynı değişikliktedir. Ek kararlar ve davranışlar [garson yönetimi tasarımında](2026-11-22-waiter-management-design.md) kayıtlıdır; Android’de yönetim ekranı eklenmedi, mevcut profil/görev ekranı sunucudaki atamayı izler.
+
 ## Amaç ve kabul edilmiş kapsam
 
 Windows ve QR sistemiyle aynı Supabase verisini kullanan Android garson uygulaması hazırlanacak. Garson atanmış masalarını, siparişlerini ve çağrılarını takip edecek. Siparişler ve çağrılar ilgili garsonun telefonuna bildirim olarak ulaşacak. Kullanıcı Android aşamasına geçilmesini ve garsonun telefondan bekleyen siparişleri de onaylayabilmesini istedi.

@@ -6,6 +6,18 @@ Bu belge kullanıcı kararlarını kaydeder; tamamlanmış uygulamanın kanıtı
 
 ## Güncel durum — 22 Kasım 2026
 
+- 22 Kasım: kullanıcı manuel garson atama ve garson silme istedi; silmede masaların kalan aktif garsonlara otomatik dağıtılmasını seçti. Masa detayında boş/aktif masa ataması ve devir, Garsonlar ekranında silme onayı eklendi. Açık siparişler/çağrılar devredilir, tamamlanmış siparişlerin garsonu korunur. Masası varken başka aktif garson yoksa silme reddedilir. Son kural uygulayıcı güvenlik kararıdır.
+- Yeni `202611220001_waiter_management.sql`, gerçek `dekas-dev` projesine SQL Editor üzerinden uygulandı. Önceki migration’lar yeniden çalıştırılmadı. Silme geçmişi koruyan kaldırmadır; garson ekipten gizlenir, bu restoranın garson üyeliği kaldırılır ve cihazları devre dışı bırakılır. Auth hesabı/diğer restoran üyelikleri korunur. Demo eski yerel kayıtları okuyabilir. Canlı personel sorgusunda 12 masa, yeni alanlar ve anonim komut erişiminin kapalı olduğu doğrulandı; gerçek kullanıcı silinmedi.
+- Manuel atama hem önceki garsonu hem atama sürümünü doğrular. A → B → A devrinde eski ekran komutu reddedilir; push olayları da atama sürümüne bağlıdır. Bağımsız incelemede bulunan kilit sırası, eski atama, snapshot tutarlılığı ve iptal odağı sorunları giderildi. 75 test, masaüstü üretim derlemesi ve mobil tip kontrolü geçti; gerçek Chrome/PGlite arayüz testi de geçti. Barındırılan Auth/HTTP arayüz testinde taklit edildi; yeni işlemler fiziksel telefonda henüz denenmedi.
+- Yeni Windows paketi ayrı `release/waiter-management-20261122/Dekas-win32-x64/Dekas.exe` yolunda oluşturuldu ve ayrı profille giriş ekranına açılması doğrulandı. Paket arşivinde yeni kontroller/atama sürümü/güncel QR kökü bulundu, mobil dosyaların eklenmediği kontrol edildi. Önceki açık EXE korunur. Yeni QR kökü güncel Wi-Fi adresi `http://192.168.1.169:3000`; web sunucusu ayrıca çalışmalıdır. Android 0.1.1 ve FCM kurulumunun önceki durumu değişmedi.
+
+- 22 Kasım Git teslimi `codex/qr-web-integration` dalında manuel atama/silme kaynaklarını, ileri migration’ı, testleri ve güncel belgeleri birlikte kapsar. Önceki Android commit’i `5aea8de`; güncel commit Git geçmişinden izlenir. Paketler ve yerel ayarlar Git dışında.
+- Sıradaki kullanıcı kontrolü yeni EXE’den manuel atama ve silmede dağıtımın fiziksel Android’e yansımasıdır. Sonraki altyapı işi FCM v1/Expo ile Supabase gönderici/secret/Vault/Cron kurulumu ve tam mobil uçtan uca testtir. Bu kayıt güncellemesi yeni geliştirme veya yayın başlatmaz.
+
+## Önceki aşamaların doğrulama kaydı — 20–21 Kasım 2026
+
+Aşağıdaki paket yolları, IP adresi ve test sayıları o tarihlerdeki sonuçlardır. Güncel paket ve doğrulama durumu üstteki 22 Kasım bölümündedir.
+
 - `dekas-dev` Supabase test projesi kuruldu; migration ve seed SQL Editor üzerinden uygulandı. Örnek restoran, 12 masa, 8 ürün ve 4 garson doğrulandı. Migration SQL Editor ile uygulandığı için bulut migration geçmişinde CLI kaydı yoktur; başlangıç SQL dosyası yeniden uygulanmamalı.
 - Test personeli oluşturulup restorana bağlandı. Yerel ortam dosyaları hazır ve Git dışında; parola veya gizli sunucu anahtarı depoya eklenmedi.
 - Gerçek Supabase Auth/API ile personel girişi, iki masada doğrudan/onaylı sipariş, otomatik atama, mutfak–servis ve müşteri makbuz güncellemeleri denendi. Garson çağrısı görünüp kapatıldı. İlk iki akış Vite/React arayüzünde denendi; sonrasında aşağıda belirtilen yeni EXE’de giriş ve telefondan sipariş alımı ayrıca doğrulandı.
@@ -15,8 +27,8 @@ Bu belge kullanıcı kararlarını kaydeder; tamamlanmış uygulamanın kanıtı
 - Gerçek Supabase API üzerinde yanıt kaybı fetch sınırında enjekte edildi: kaydedilen siparişin tekrarı aynı kimlik/makbuzla sonuçlandı; farklı içerikle aynı kimlik reddedildi. Anonim personel işlemleri, doğrudan sipariş tablosu okuma ve başka masadan makbuz okuma reddedildi. Bu test işletim sistemi ağ kesintisinin yerine geçmez.
 - Üyeliği olmayan gerçek test hesabında snapshot erişimi reddedildi. Yanıltıcı bağlantı uyarısı düzeltildi: artık “Restorana erişilemiyor” / “Bu restorana erişim yetkiniz yok.” gösteriliyor. Yetki reddinde eski snapshot ve QR temizlenir; ağ hatasında varsa eski snapshot salt okunur korunur.
 - Personel erişim mesajı düzeltmesinde 26 test ve masaüstü ön yüz üretim derlemesi geçti; mevcut 500 kB parça boyutu uyarısı sürüyor.
-- Güncel Windows x64 paketi 21 Kasım’da `release/Dekas-win32-x64/Dekas.exe` yolunda oluşturuldu (Electron 39.8.10, kaynak 15b92c5). Gerçek Supabase girişi, 12 masa/mevcut sipariş ve LAN adresli masa QR penceresi EXE içinde gözlendi. Kullanıcı bu QR kodunu fiziksel telefonda okutup sipariş verdiğini ve siparişin EXE’de doğru masaya düştüğünü doğruladı.
-- Paket klasörünün bütün dosyaları birlikte tutulmalı. Bu taşınabilir test paketi imzalı kurulum değildir; müşteri web sunucusunu içermez/başlatmaz. QR kökü mevcut Wi-Fi adresi `http://192.168.1.107:3000`; IP değişirse yeniden derleme/paketleme gerekir. Paket ve yerel ortam dosyaları Git dışında kalır.
+- 21 Kasım Windows x64 paketi o gün `release/Dekas-win32-x64/Dekas.exe` yolunda oluşturuldu (Electron 39.8.10, kaynak 15b92c5). Gerçek Supabase girişi, 12 masa/mevcut sipariş ve LAN adresli masa QR penceresi EXE içinde gözlendi. Kullanıcı bu QR kodunu fiziksel telefonda okutup sipariş verdiğini ve siparişin EXE’de doğru masaya düştüğünü doğruladı.
+- Paket klasörünün bütün dosyaları birlikte tutulmalı. Bu taşınabilir test paketi imzalı kurulum değildir; müşteri web sunucusunu içermez/başlatmaz. Bu eski paketin o tarihteki QR kökü `http://192.168.1.107:3000`; IP değişirse yeniden derleme/paketleme gerekir. Paket ve yerel ortam dosyaları Git dışında kalır.
 - Kullanıcı yeni EXE’de hazırlanıyor → hazır → servis edildi akışını ve bilgisayarın interneti kesilip geri geldiğinde işlemlerin durup yeniden çalışmasını doğruladı (21 Kasım).
 - Kullanıcı ikinci gerçek restoranla oturum açmış hesapların okuma/yazma ayrımını da yaptığını doğruladı (21 Kasım).
 - Kullanıcı Android tasarımını onayladı ve garsonun bekleyen siparişleri telefondan onaylayabilmesini istedi. Expo 58 + React Native 0.88 kaynakları `mobile/` altında hazırlandı. Giriş/profil, atanmış görevler/masalar, onay, servis, çağrı kapatma, açık/koyu tema ve bağlantı yönetimi mevcut.
@@ -26,7 +38,7 @@ Bu belge kullanıcı kararlarını kaydeder; tamamlanmış uygulamanın kanıtı
 - Kullanıcıyla Firebase `dekas-dev` Spark projesi ve `com.dekas.waiter` Android uygulaması oluşturuldu. Expo proje kimliği `737eae3a-6750-4228-bf2e-168953643526`. Firebase Android istemci yapılandırması yerelde bağlandı ve Git dışında tutuldu.
 - Mehmet denemesinde `invalid_credentials` sonucu görüldü. Kullanıcının isteğiyle ayrı Ahmet Auth hesabı oluşturulup yeni `ahmet` garson kaydına bağlandı. Gerçek SQL'de aktiflik ve e-posta doğrulaması görüldü. Kullanıcı 0.1.1 uygulamasında fiziksel telefondan Ahmet profiline başarıyla giriş yaptı.
 - Sıradaki adım Firebase FCM v1 hizmet hesabı anahtarını Expo Android credentials bölümüne bağlamak. Ardından Supabase `push-dispatch` Edge Function, secret/Vault ve Cron kurulumu yapılacak. Sonrasında Ahmet hesabıyla QR siparişi → mobil onay → mutfak → hazır bildirimi → servis ve çağrı/bağlantı/kapalı uygulamaya push akışı fiziksel telefonda doğrulanacak.
-- Kullanıcının talebiyle bu noktada çalışma durduruldu. Geçici APK indirme sunucusu kapatıldı. Kamera aşaması başlamadı. Müşteri web testi aynı Wi-Fi üzerindeki geliştirme sunucusuyla yapıldı.
+- 21 Kasım’da kullanıcının talebiyle kayıt/push tamamlanıp çalışma durdurulmuştu; 22 Kasım’da manuel atama/silme talebiyle geliştirmeye devam edildi. Geçici APK indirme sunucusu kapatıldı. Kamera aşaması başlamadı. Müşteri web testi aynı Wi-Fi üzerindeki geliştirme sunucusuyla yapıldı.
 
 ## Amaç
 
@@ -40,6 +52,7 @@ Masa servisi yapılan restoran ve kafelere satılabilecek, farklı işletmelerde
 - Kamera entegrasyonu ikinci aşamada, temel uygulamalardan sonra ele alınacak.
 - QR ile menüye ulaşılıp sipariş verilecek. Sipariş ilgili masaya bağlanarak restoran ekranına ve mutfağa iletilecek.
 - Masaya garson otomatik atanacak. Dağıtım algoritması ve devir kuralları henüz seçilmedi.
+- Masaüstünden masaya elle garson atanabilecek/değiştirilebilecek. Garson silinince masaları kalan aktif garsonlara otomatik dağıtılacak (22 Kasım kullanıcı kararı).
 - Restoran, siparişin doğrudan mutfağa veya önce personel onayına gitmesini uygulamadaki bir ayardan seçecek. Varsayılan mod ve onaylayan rol açık.
 - Müşteri sayfasında Garson çağır düğmesi olacak. Sipariş ve çağrılar ilgili garsona mobil bildirim olarak ulaşacak.
 - Android garson uygulamasında garson bekleyen siparişleri onaylayabilecek.
@@ -66,7 +79,7 @@ Kullanıcı son tarifinde masadaki müşteri sayısını/doluluğunu kamerayla k
 
 - Her masaya ayrı site yerine aynı web sitesinde işletme ve masa bilgisine göre açılan ortak sayfa.
 - Arayüzleri ortak sunucuya bağlamak; masaüstünün ana ekran olması bütün işlemlerin o bilgisayarda çalışmasını zorunlu kılmaz.
-- Garson atamasında vardiya, bölge veya iş yükü kullanmak; gerektiğinde elle devir sağlamak.
+- Garson atamasında vardiya, bölge veya iş yükü kullanmak. Elle devir 22 Kasım’da kullanıcı kapsamına alındı.
 - Görüldü, üstlenildi, tamamlandı durumları ve yanıtsız görevlerin başka sorumluya aktarılması.
 - Uygulama kapalıyken bildirim davranışını tasarlamak ve test etmek.
 - Kamera tespitlerini önce personelin doğruladığı denemelerde değerlendirmek.
@@ -86,7 +99,7 @@ Kullanıcı son tarifinde masadaki müşteri sayısını/doluluğunu kamerayla k
 
 Aşağıdaki 11–12 Kasım kayıtları tarihsel durumu anlatır; tamamlanma durumu için üstteki güncel durum bölümünü esas al.
 
-Ana ilerleme kaydı `PROJECT_PLAN.md` dosyasıdır. Kullanıcı yapılanları beğendiğini söyledi ve geliştirmeye devam edilmesini istedi; bütün masaüstü senaryolarını tek tek denediği varsayılmamalı. Güncel çalışma, kullanıcının testleri tamamladığını bildirmesi ve Android aşamasına geçme talimatıyla Android garson uygulaması ve bildirimlerin hazırlanmasıdır.
+Ana ilerleme kaydı `PROJECT_PLAN.md` dosyasıdır. Kullanıcı yapılanları beğendiğini söyledi ve geliştirmeye devam edilmesini istedi; bütün masaüstü senaryolarını tek tek denediği varsayılmamalı. Android geliştirmesi ve fiziksel girişten sonra 22 Kasım’da manuel atama/silme eklendi. Şimdiki teslim, fiziksel kontrolde kullanılacak yeni EXE ve uygulanmış garson yönetimi migration’ıdır; kalan mobil/bildirim işleri güncel durum bölümündedir.
 
 QR müşteri web sitesi Next.js + TypeScript, ortak veri katmanı Supabase/PostgreSQL olarak uygulandı. Restoran üyeliği ve veri ayrımı SQL'de tanımlandı; gerçek servis üzerinde doğrulama bekliyor. Bu temel akış 20 Kasım’da gerçek Supabase ve telefonla doğrulandı; kalan kontroller yukarıdaki güncel durum bölümündedir. Garson çağrısı bu aşamada kaydedilir; mobil bildirim Android aşamasında eklenir. Web–masaüstü testi sonrasında Android, daha sonra kamera gelir.
 

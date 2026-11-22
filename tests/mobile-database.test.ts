@@ -43,6 +43,7 @@ beforeAll(async () => {
   const legacyToken = (await db.query<{ token: string }>('select token from public.dining_tables where restaurant_id=$1 and number=12', [restaurant])).rows[0].token;
   await db.query('select public.call_waiter($1)', [legacyToken]);
   await db.exec(readFileSync('supabase/migrations/202611210001_mobile.sql', 'utf8'));
+  await db.exec(readFileSync('supabase/migrations/202611220001_waiter_management.sql', 'utf8'));
   legacyAssignment = (await db.query<{ waiter_id: string | null }>('select waiter_id from public.dining_tables where restaurant_id=$1 and number=12', [restaurant])).rows[0].waiter_id;
   await db.exec('delete from public.waiter_calls; update public.dining_tables set waiter_id=null');
   token = (await db.query<{ token: string }>('select token from public.dining_tables where restaurant_id=$1 and number=1', [restaurant])).rows[0].token;
