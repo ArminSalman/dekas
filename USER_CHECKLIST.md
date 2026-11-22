@@ -2,6 +2,20 @@
 
 Güncelleme: 22 Kasım 2026. İşaretli kontrollerde kullanıcı doğrulaması veya gözlenen arayüz testi belirtilir; diğerleri bekler.
 
+## Yeni garson yönetimi — 22 Kasım
+
+- [x] Manuel atama/devir, silme onayı/iptali ve otomatik masa dağıtımı Chrome/PGlite arayüz testinde geçti. Geçmiş, erişim ve bildirim sürümleri SQL/domain testlerinde doğrulandı; toplam 75 test geçti.
+- [x] Yeni migration `dekas-dev` projesine uygulandı; canlı staff rolüyle 12 masa/yeni alanlar ve anonim erişimin kapalı olduğu okundu. Gerçek garson silinmedi.
+- [x] Yeni Windows paketi ayrı test profiliyle giriş ekranına açıldı; paket içinde yeni kontroller ve güncel QR kökü doğrulandı. Bu kontrol gerçek hesapla sipariş/devrin fiziksel testi değildir.
+- [ ] Yeni `release/waiter-management-20261122/Dekas-win32-x64/Dekas.exe` uygulamasında bir masa seçip aktif garsona elle ata/değiştir.
+- [ ] Atanmış masa, açık sipariş ve çağrının yeni garsonun Android ekranına geçtiğini, eski garsonda kalmadığını doğrula.
+- [ ] Silinebilir ayrı bir deneme garsonunda silme onayını dene; masalar kalan aktif garsonlara dağıtılmalı, geçmiş siparişlerin adı kalmalı ve silinen profil restoran verisine erişememeli. Kullanılan Ahmet hesabını bu deneme için silmek gerekmez.
+- [ ] Masası olan son aktif garsonun silinmesinin engellendiğini doğrula.
+
+Bu güncelleme için Android 0.1.1 APK’sini değiştirmek gerekmez. Gerçek push kurulumu hâlâ aşağıdaki Android listesinde bekliyor.
+
+İlk kullanıcı kontrolü yeni EXE ile manuel atama ve silmede dağıtımı denemektir. Sonraki kurulum işi FCM v1/Expo ve Supabase gönderici/Cron’dur. QR testi için 22 Kasım paketindeki kök `http://192.168.1.169:3000`; telefon aynı Wi-Fi’de olmalı ve müşteri web sunucusu ayrıca çalışmalıdır. IP değişirse paket/yerel ayarlar yenilenir.
+
 ## 1. Şimdi kontrol edilebilen QR menü önizlemesi
 
 Proje klasöründe PowerShell aç:
@@ -29,7 +43,7 @@ Ayrı bir PowerShell penceresinde:
 npm run desktop:dev
 ```
 
-Supabase URL/anahtar/restoran değişkenleri tanımlı değilken yerel demo açılır. Eksik tanımlandıysa yapılandırma hatası; tam tanımlandıysa personel girişi beklenir. `release/Dekas-win32-x64/Dekas.exe` 21 Kasım’da güncel Supabase bağlantılı paketle yenilendi. Eski yerel demo anlatımını denemek için bağlantı değişkenleri olmadan kaynak sürümü çalıştır; mevcut EXE yetkili personel girişi ister.
+Supabase URL/anahtar/restoran değişkenleri tanımlı değilken yerel demo açılır. Eksik tanımlandıysa yapılandırma hatası; tam tanımlandıysa personel girişi beklenir. Güncel bağlı paket `release/waiter-management-20261122/Dekas-win32-x64/Dekas.exe` yolundadır ve personel girişi ister. Yerel demoyu denemek için bağlantı değişkenleri olmadan kaynak sürümü çalıştır. 21 Kasım paketi eski sürüm olarak ayrı klasörde tutulur.
 
 - [ ] Masalar, Siparişler, Mutfak, Garsonlar ve Ayarlar arasında geçiş rahat.
 - [ ] Logo noktasız; yazı büyüklükleri, masa kartları ve düğmeler uygun.
@@ -42,7 +56,7 @@ Supabase URL/anahtar/restoran değişkenleri tanımlı değilken yerel demo aç�
 
 ## 3. Supabase kurulduktan sonra yapılacak gerçek bağlantı kontrolü
 
-Önce [Supabase kurulum rehberini](SUPABASE_SETUP.md) uygula: proje, migration/seed, personel hesabı ve restoran üyeliği; ardından kök ve web klasöründeki ortam ayarları. İki uygulamayı yukarıdaki komutlarla ayrı terminallerde çalıştır.
+Yeni bir ortam için [Supabase kurulum rehberini](SUPABASE_SETUP.md) uygula. Mevcut `dekas-dev` ortamında başlangıç, mobil ve garson yönetimi migration’ları ile seed zaten uygulandı; yeniden çalıştırma. İki uygulamayı yukarıdaki komutlarla ayrı terminallerde çalıştır veya güncel EXE’yi açıp müşteri web sunucusunu ayrıca başlat.
 
 - [x] Personel hesabıyla doğru restoran ve 12 masa geliyor (gerçek Auth/API arayüz testi).
 - [x] Üyeliği olmayan gerçek hesabın restoran snapshot erişimi reddedildi; doğru yetki mesajı gözlendi.

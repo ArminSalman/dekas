@@ -3,8 +3,8 @@ export type Routing = 'direct' | 'approval';
 export interface Product { id: string; name: string; price: number; category: string }
 export interface Item { productId: string; quantity: number; name: string; unitPrice: number }
 export interface Order { id: string; tableId: number; waiterId: string | null; status: Status; items: Item[]; createdAt: number }
-export interface Table { id: number; seats: number; area: string; waiterId: string | null }
-export interface Waiter { id: string; name: string; active: boolean; color: string }
+export interface Table { id: number; seats: number; area: string; waiterId: string | null; assignmentVersion?: number }
+export interface Waiter { id: string; name: string; active: boolean; color: string; deleted?: boolean }
 export interface State { version: 1; tables: Table[]; waiters: Waiter[]; orders: Order[]; settings: { routing: Routing }; online: boolean }
 export const products: Product[] = [
   { id: 'chicken', name: 'Izgara tavuk', price: 280, category: 'Ana yemek' },
@@ -24,7 +24,11 @@ export const activeOrders = (s: State, tableId?: number) => s.orders.filter(o =>
 export const orderTotal = (order: Order) => order.items.reduce((a, i) => a + i.unitPrice * i.quantity, 0);
 function guard(s: State) { if (!s.online) throw new Error('Bağlantı yok. İşlem yapmak için bağlantıyı yeniden açın.'); }
 function chooseWaiter(s: State): string | null {
-  return s.waiters.filter(w => w.active).sort((a, b) => s.tables.filter(t => t.waiterId === a.id).length - s.tables.filter(t => t.waiterId === b.id).length)[0]?.id ?? null;
+  return s.waiters.filter(w => w.active && !w.deleted).sort((a, b) => s.tables.filter(t => t.waiterId === a.id).length - s.tables.filter(t => t.waiterId === b.id).length)[0]?.id ?? null;
+}
+function updateAssignment(table: Table, waiterId: string | null) {
+  if (table.waiterId !== waiterId) table.assignmentVersion = (table.assignmentVersion ?? 0) + 1;
+  table.waiterId = waiterId;
 }
 export function initialState(seed = true): State {
   let s: State = {
@@ -50,7 +54,7 @@ export function createOrder(state: State, tableId: number, items: {productId: st
     return { ...i, name: p.name, unitPrice: p.price };
   });
   const s = structuredClone(state); const table = s.tables.find(t => t.id === tableId)!;
-  table.waiterId ??= chooseWaiter(s);
+  if (table.waiterId === null) updateAssignment(table, chooseWaiter(s));
   s.orders.push({ id, tableId, waiterId: table.waiterId, status: s.settings.routing === 'direct' ? 'queued' : 'pending', items: mapped, createdAt: now });
   return s;
 }
@@ -59,16 +63,47 @@ export function transitionOrder(state: State, id: string): State {
   if (!order || order.status === 'served') throw new Error('Bu sipariş ilerletilemiyor.');
   const next: Record<Exclude<Status, 'served'>, Status> = { pending: 'queued', queued: 'preparing', preparing: 'ready', ready: 'served' };
   order.status = next[order.status];
-  if (!activeOrders(s, order.tableId).length) s.tables.find(t => t.id === order.tableId)!.waiterId = null;
+  if (!activeOrders(s, order.tableId).length) updateAssignment(s.tables.find(t => t.id === order.tableId)!, null);
   return s;
 }
 export function setWaiterActive(state: State, id: string, active: boolean): State {
   guard(state); const s = structuredClone(state); const waiter = s.waiters.find(w => w.id === id);
-  if (!waiter) throw new Error('Garson bulunamadı.');
+  if (!waiter || waiter.deleted) throw new Error('Garson bulunamadı.');
   if (!active && s.tables.some(t => t.waiterId === id)) throw new Error('Aktif masaları olan garson pasife alınamaz. Önce siparişleri tamamlayın.');
   waiter.active = active;
   if (active) for (const table of s.tables.filter(t => !t.waiterId && activeOrders(s, t.id).length)) {
-    table.waiterId = chooseWaiter(s);
+    updateAssignment(table, chooseWaiter(s));
+    for (const order of activeOrders(s, table.id)) order.waiterId = table.waiterId;
+  }
+  return s;
+}
+
+export function assignWaiter(state: State, tableId: number, waiterId: string, expectedAssignmentVersion?: number): State {
+  guard(state);
+  const s = structuredClone(state);
+  const table = s.tables.find(t => t.id === tableId);
+  if (!table) throw new Error('Masa bulunamadı.');
+  if (expectedAssignmentVersion !== undefined && (table.assignmentVersion ?? 0) !== expectedAssignmentVersion) throw new Error('Masa ataması değişti. Listeyi yenileyin.');
+  if (!s.waiters.some(w => w.id === waiterId && w.active && !w.deleted)) throw new Error('Aktif garson seçin.');
+  updateAssignment(table, waiterId);
+  for (const order of activeOrders(s, tableId)) order.waiterId = waiterId;
+  return s;
+}
+
+export function deleteWaiter(state: State, id: string): State {
+  guard(state);
+  const s = structuredClone(state);
+  const waiter = s.waiters.find(w => w.id === id);
+  if (!waiter) throw new Error('Garson bulunamadı.');
+  if (waiter.deleted) return s;
+  const tables = s.tables.filter(t => t.waiterId === id).sort((a, b) => a.id - b.id);
+  if (tables.length && !s.waiters.some(w => w.id !== id && w.active && !w.deleted)) {
+    throw new Error('Masaları devretmek için en az bir başka aktif garson gerekli.');
+  }
+  waiter.active = false;
+  waiter.deleted = true;
+  for (const table of tables) {
+    updateAssignment(table, chooseWaiter(s));
     for (const order of activeOrders(s, table.id)) order.waiterId = table.waiterId;
   }
   return s;
