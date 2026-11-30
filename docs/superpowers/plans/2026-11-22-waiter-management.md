@@ -58,3 +58,7 @@
 - Windows package created separately at release/waiter-management-20261122/Dekas-win32-x64/Dekas.exe. Package excludes mobile native caches/config and uses the current LAN QR root http://192.168.1.169:3000. Old running package remains intact. APK unchanged; real push setup still pending.
 - Packaged EXE launched successfully with an isolated profile and displayed the real-config login screen. ASAR inspection confirmed the new controls/version checks/current QR root and absence of mobile files. No live login or data mutation was performed in that package check.
 - The user subsequently requested a Git push on 22 November. This delivery includes feature sources, tests, the forward migration and updated documentation on codex/qr-web-integration. Packages and local configuration remain Git-ignored.
+
+## 1 Aralık 2026 — kullanıcı testleri
+
+1 Aralık 2026: kullanıcı üç temel testin başarılı olduğunu bildirdi: Ahmet’e manuel masa atama ve Android’de görüntüleme, başka garsona devir ve geri atama, deneme garsonunu silerek otomatik masa dağıtımı. Açık sipariş/çağrı devri, geçmiş kayıtlar, silinen profilin erişimi ve son aktif garson koruması ayrı ayrı fiziksel olarak doğrulanmadı. FCM v1/Expo ve Supabase push altyapısı henüz tamamlanmadı.

@@ -9,6 +9,7 @@ import { disableNotifications, enableNotifications } from './notifications';
 import type { WaiterProfile } from './types';
 import { closeWaiterSession, recoverWaiterConnection } from './lifecycle';
 import { loginFailureMessage } from './auth-error';
+import { checkingNotification, type NotificationState } from './notification-state';
 
 export function useWaiter() {
   const [feed] = useState(() => new WaiterFeed(waiterApi));
@@ -18,11 +19,12 @@ export function useWaiter() {
   const [profiles, setProfiles] = useState<WaiterProfile[]>([]);
   const [profile, setProfile] = useState<WaiterProfile | null>(null);
   const [profileError, setProfileError] = useState('');
-  const [notificationStatus, setNotificationStatus] = useState('Bildirim izni kontrol ediliyor.');
+  const [notificationStatus, setNotificationStatus] = useState<NotificationState>(checkingNotification);
   const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState('');
   const authGeneration = useRef(0);
   const pushGeneration = useRef(0);
+  const manualPush = useRef<number | null>(null);
   const closing = useRef(false);
   const profileRef = useRef(profile);
   profileRef.current = profile;
@@ -33,8 +35,8 @@ export function useWaiter() {
     const apply = (next: Session | null) => {
       if (!alive || closing.current) return;
       authGeneration.current++;
-      pushGeneration.current++;
-      feed.selectProfile(null);
+      pushGeneration.current++; manualPush.current = null; setNotificationStatus(checkingNotification);
+      profileRef.current = null; feed.selectProfile(null);
       setProfile(null); setProfiles([]); setProfileError('');
       setSession(next); setAuthLoaded(true);
     };
@@ -57,7 +59,7 @@ export function useWaiter() {
       setProfiles(next); setProfileError('');
       const selected = profileRef.current;
       const matching = next.find(item => item.restaurantId === selected?.restaurantId);
-      if (selected && (!matching || !matching.active)) { profileRef.current = null; feed.selectProfile(null); setProfile(null); }
+      if (selected && (!matching || !matching.active)) { pushGeneration.current++; manualPush.current = null; setNotificationStatus(checkingNotification); profileRef.current = null; feed.selectProfile(null); setProfile(null); }
       if (!selected && next.length === 1 && next[0].active) {
         profileRef.current = next[0]; feed.selectProfile(next[0].restaurantId); setProfile(next[0]);
       }
@@ -104,17 +106,19 @@ export function useWaiter() {
 
   async function registerPush(requestPermission = false) {
     const selected = profileRef.current;
-    if (!selected || closing.current) return;
+    if (!selected || closing.current || manualPush.current !== null) return;
     const version = ++pushGeneration.current;
+    if (requestPermission) { manualPush.current = version; setNotificationStatus(checkingNotification); }
     try {
       const status = await enableNotifications(selected.restaurantId, requestPermission, () => version === pushGeneration.current && !closing.current);
       if (version === pushGeneration.current) setNotificationStatus(status);
-    } catch { if (version === pushGeneration.current) setNotificationStatus('Push kaydı tamamlanamadı. Firebase/Expo ayarlarını ve bağlantıyı kontrol edin.'); }
+    } catch { if (version === pushGeneration.current) setNotificationStatus({ kind: 'error', message: 'Push kaydı tamamlanamadı. Firebase/Expo ayarlarını ve bağlantıyı kontrol edin.' }); }
+    finally { if (manualPush.current === version) manualPush.current = null; }
   }
   useEffect(() => { if (profile) void registerPush(false); }, [profile?.restaurantId, session?.user.id]);
 
   async function selectProfile(next: WaiterProfile | null) {
-    pushGeneration.current++;
+    pushGeneration.current++; manualPush.current = null; setNotificationStatus(checkingNotification);
     feed.selectProfile(null);
     profileRef.current = null;
     setProfile(null);
@@ -139,7 +143,7 @@ export function useWaiter() {
     try {
       const clean = await closeWaiterSession({
         invalidate: () => {
-          authGeneration.current++; pushGeneration.current++; client?.auth.stopAutoRefresh();
+          authGeneration.current++; pushGeneration.current++; manualPush.current = null; setNotificationStatus(checkingNotification); client?.auth.stopAutoRefresh();
           profileRef.current = null; feed.selectProfile(null); setProfile(null); setProfiles([]); setSession(null);
         },
         unregister: () => disableNotifications(),

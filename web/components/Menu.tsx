@@ -68,7 +68,7 @@ export default function Menu({token,preview=false}:{token:string;preview?:boolea
     lock.current=true;setBusy(true);
     try{const result=await client.current!.rpc('call_waiter',{p_token:token});if(result.error)throw result.error;setMessage(result.data.message);}catch{setError('Çağrı doğrulanamadı. Yeniden deneyebilirsiniz.');}finally{lock.current=false;setBusy(false);}
   }
-  return <main className={`customer ${dark?'dark':''}`}><header className="customer-header"><a className="wordmark" href="/">dekas</a><button aria-label="Temayı değiştir" onClick={()=>setDark(!dark)}>{dark?'☀':'☾'}</button></header>
+  return <main className={`customer ${dark?'dark':''}`}><header className="customer-header"><a className="wordmark" href="/"><img src="/dekas-mark.svg" alt=""/><span>dekas</span></a><button aria-label="Temayı değiştir" onClick={()=>setDark(!dark)}>{dark?'☀':'☾'}</button></header>
     <div className="menu-body">{preview&&<div className="notice">Önizleme · Gerçek sipariş alınmaz</div>}
     <section className="hero"><p className="eyebrow">{menu?.restaurantName??'DEKAS'}</p><div className="hero-title"><h1>İyi ki geldiniz</h1>{menu&&<span className="table-chip">Masa {String(menu.tableNumber).padStart(2,'0')}</span>}</div><p>Canınız ne çekiyor? Seçin, masanıza getirelim.</p></section>
     {!online&&<div className="notice" role="alert">İnternet bağlantısı yok. İşlemler durduruldu.</div>}
