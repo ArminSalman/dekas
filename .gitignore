@@ -11,3 +11,6 @@ artifacts/
 mobile/.expo/
 mobile/android/
 mobile/google-services.json
+
+supabase/.temp/
+*firebase-adminsdk*.json

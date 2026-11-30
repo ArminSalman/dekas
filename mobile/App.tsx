@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, Pressable, RefreshControl,
+import { ActivityIndicator, Alert, Image, KeyboardAvoidingView, Linking, Platform, Pressable, RefreshControl,
   ScrollView, StyleSheet, Text, TextInput, View, useColorScheme } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -10,6 +10,7 @@ import { useWaiter } from './src/useWaiter';
 import { themes, type Colors } from './src/theme';
 import type { WaiterCommand, WaiterOrder } from './src/types';
 import { notificationDestination } from './src/lifecycle';
+import { notificationAction } from './src/notification-state';
 
 const labels = { pending: 'Onay bekliyor', queued: 'Sipariş alındı', preparing: 'Hazırlanıyor', ready: 'Servise hazır' };
 const money = (amount: number) => `${amount.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ₺`;
@@ -99,7 +100,7 @@ function WaiterApp() {
       <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.login}>
-          <Text style={styles.brand}>dekas</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Image source={require('./assets/dekas-mark.png')} style={{ width: 41, height: 41 }} accessibilityIgnoresInvertColors/><Text style={[styles.brand, { color: colors.text }]}>dekas</Text></View>
           <Text style={styles.eyebrow}>GARSON</Text>
           <View style={{ height: 40 }} />
           <Text style={styles.title}>Servis başlıyor</Text>
@@ -122,7 +123,7 @@ function WaiterApp() {
 
   if (!waiter.profile) return <SafeAreaView style={styles.page}>
     <ScrollView contentContainerStyle={styles.content}>
-      <Text style={styles.brand}>dekas</Text><Text style={styles.title}>Restoranınızı seçin</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Image source={require('./assets/dekas-mark.png')} style={{ width: 41, height: 41 }} accessibilityIgnoresInvertColors/><Text style={[styles.brand, { color: colors.text }]}>dekas</Text></View><Text style={styles.title}>Restoranınızı seçin</Text>
       {!!(waiter.profileError || waiter.authError) && <Text style={styles.warning}>{waiter.profileError || waiter.authError}</Text>}
       {waiter.profiles.map(profile => <View key={profile.restaurantId} style={styles.card}>
         <Text style={styles.cardTitle}>{profile.restaurantName}</Text><Text style={styles.description}>{profile.waiterName}{profile.active ? '' : ' · Hesap pasif'}</Text>
@@ -153,7 +154,7 @@ function WaiterApp() {
   return <SafeAreaView style={styles.page} edges={['top', 'left', 'right']}>
     <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
     <View style={styles.header}>
-      <View><Text style={styles.brand}>dekas</Text><Text style={styles.small}>{waiter.profile.restaurantName}</Text></View>
+      <View><View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Image source={require('./assets/dekas-mark.png')} style={{ width: 41, height: 41 }} accessibilityIgnoresInvertColors/><Text style={[styles.brand, { color: colors.text }]}>dekas</Text></View><Text style={styles.small}>{waiter.profile.restaurantName}</Text></View>
       <View style={styles.connection}><View style={[styles.dot, { backgroundColor: waiter.online ? colors.success : colors.warning }]} /><Text style={styles.small}>{waiter.online ? 'Bağlı' : 'Bağlantı bekleniyor'}</Text></View>
     </View>
     <ScrollView contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={waiter.loading} onRefresh={() => { void waiter.refresh(); }} tintColor={colors.primary} />}>
@@ -183,8 +184,10 @@ function WaiterApp() {
       {tab === 'account' && <>
         <Text style={styles.title}>Hesabınız</Text>
         <View style={styles.card}><Text style={styles.cardTitle}>{waiter.profile.waiterName}</Text><Text style={styles.body}>{waiter.session.user.email}</Text><Text style={styles.small}>{waiter.profile.restaurantName}</Text></View>
-        <View style={styles.card}><Text style={styles.cardTitle}>Bildirimler</Text><Text style={styles.description}>{waiter.notificationStatus}</Text>
-          {button('Bildirimleri etkinleştir', () => { void waiter.registerPush(true); }, !waiter.online, true)}
+        <View style={styles.card}><Text style={styles.cardTitle}>Bildirimler</Text><Text accessibilityLiveRegion="polite" style={styles.description}>{waiter.notificationStatus.message}</Text>
+          {waiter.notificationStatus.kind === 'enabled'
+            ? <Text accessibilityLiveRegion="polite" style={[styles.label, { color: colors.success }]}>✓ Bildirimler etkin</Text>
+            : button(notificationAction(waiter.notificationStatus), () => { void waiter.registerPush(true); }, !waiter.online || waiter.notificationStatus.kind === 'checking', true)}
           {button('Telefon bildirim ayarlarını aç', () => { void Linking.openSettings(); }, false, true)}
         </View>
         {button(theme === 'light' ? 'Koyu temaya geç' : 'Açık temaya geç', changeTheme, false, true)}

@@ -1,12 +1,25 @@
 # Restoran ve kafe sistemi — prototip planı
 
-Güncelleme: 22 Kasım 2026. Kullanıcı kararları: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
+## Güncel özet ve devam noktası
+
+**Duraklama noktası — 1 Aralık 2026:** Garson yönetiminin üç temel testi ve 0.1.1 ile dört gerçek push senaryosu kullanıcı tarafından başarıyla doğrulandı. FCM v1/Expo, Supabase Edge Function, secret/Vault ve Cron kurulu. Güncel Windows test paketi `release/brand-20261201/Dekas-win32-x64/Dekas.exe`; güncel Android test paketi `release/Dekas-Garson-0.1.3.apk`. Yeni paketlerde logo, otomatik LAN adresi ve bildirim durum göstergesi mevcut; fiziksel doğrulama henüz yapılmadı. 81 otomatik test, masaüstü/web üretim derlemeleri ve mobil tip kontrolü geçti. Paketler ve yerel gizli ayarlar Git dışında tutulur.
+
+**Sonraki oturumda:**
+
+- [ ] Yeni Windows paketini açıp giriş, logo ve otomatik QR adresini kontrol et; web sunucusunu yeniden başlatıp telefonda menüyü aç.
+- [ ] Android 0.1.3’ü eski sürümün üzerine kur; logo, açılış ekranı ve yeşil bildirim durumunu kontrol et. Yeni sipariş, hazır sipariş, çağrı ve kapalı uygulama push testlerini tekrar et.
+- [ ] QR → mobil onay → mutfak → hazır → mobil servis akışını, çağrı kapatmayı, bağlantı geri dönüşünü, izin değişimini ve profil/oturum değişimini doğrula. Garson devri/silme ayrıntılarını kontrol et.
+- [ ] Kalıcı HTTPS müşteri sitesi yayın ortamını seç; basılı QR kodlarının yerel IP’ye bağımlılığını kaldır. Sonrasında kamera aşamasına geç; saha/pilot test daha sonra.
+
+Aşağıdaki önceki tarihli kayıtlar tarihsel bağlamdır; güncel durum için bu özeti esas alın.
+
+Güncelleme: 1 Aralık 2026. Kullanıcı kararları: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
 
 Aşama sırası ve PROJECT_CONTEXT.md içinde kabul edilmiş olarak kaydedilen özellikler kullanıcı kararıdır. Henüz onaylanmamış ekran ayrıntıları ve gelecekteki seçenekler asistan önerisidir. Kullanıcı önerilen teknoloji setini denemeyi kabul etti. İlk Windows yerel prototipi geliştirildi; QR/ortak veri istemcileri ve SQL hazır; gerçek Supabase ve fiziksel telefonla temel akış doğrulandı; 21 Kasım Windows paketi ve telefon–EXE sipariş alımı da doğrulandı; Android 0.1.1 paketinin fiziksel telefonda Ahmet hesabıyla girişi de doğrulandı. Bildirim kurulumu ve mobil uçtan uca kontroller aşağıda. Çalıştırma bilgileri README.md içindedir.
 
 ## İlerleme özeti ve sıradaki işler
 
-22 Kasım ek geliştirmesi: manuel masa atama/devir ve garson silmede otomatik dağıtım tamamlandı. Yeni migration gerçek test projesine uygulandı. 75 test ve Chrome/PGlite arayüz testi geçti. Ayrıntılar [uygulama planında](docs/superpowers/plans/2026-11-22-waiter-management.md). Yeni Windows paketi `release/waiter-management-20261122/Dekas-win32-x64/Dekas.exe`; fiziksel cihazla devir/silme kontrolü [kontrol listesinde](USER_CHECKLIST.md).
+22 Kasım ek geliştirmesi: manuel masa atama/devir ve garson silmede otomatik dağıtım tamamlandı. Yeni migration gerçek test projesine uygulandı. 75 test ve Chrome/PGlite arayüz testi geçti. Ayrıntılar [uygulama planında](docs/superpowers/plans/2026-11-22-waiter-management.md). Yeni Windows paketi `release/waiter-management-20261122/Dekas-win32-x64/Dekas.exe`; 1 Aralık kullanıcı testleri [kontrol listesinde](USER_CHECKLIST.md).
 
 Bu dosya projenin ana ilerleme kaydıdır. İlk prototipin ayrıntılı görev ve test kaydı [uygulama planında](docs/superpowers/plans/2026-11-11-desktop-prototype.md) tutulur.
 
@@ -30,17 +43,26 @@ Bu dosya projenin ana ilerleme kaydıdır. İlk prototipin ayrıntılı görev v
 - [x] Android garson kaynakları, 0.1.1 test APK’si ve fiziksel telefonda Ahmet hesabıyla giriş.
 - [x] Manuel masa atama/devir ve garson silmede otomatik dağıtım; ileri migration canlı test projesine uygulandı.
 - [x] Yeni ayrı Windows paketi, 75 test ve Chrome/PGlite doğrulaması.
-- [ ] Yeni manuel atama/silme işlemlerinin fiziksel Android ile doğrulanması.
-- [ ] Canlı mobil bildirim kurulumu ve fiziksel uçtan uca mobil doğrulama.
+- [x] Manuel masa atama, devir ve silmede otomatik dağıtımın temel kullanıcı testleri (1 Aralık).
+- [x] Canlı mobil bildirim kurulumu ve dört temel fiziksel push testi (1 Aralık).
+- [ ] Mobil onay/servis, bağlantı ve diğer ayrıntılı uçtan uca kontroller.
 - [ ] Kamera entegrasyonu ve olay bazında doğrulama.
 
-**Hemen sıradaki kontrol:** Yeni EXE’de bir masayı başka garsona devret ve açık görevlerin fiziksel Android’de yeni garsona geçtiğini doğrula. Ardından silinebilir deneme garsonuyla otomatik dağıtım ve erişimin kapanması kontrol edilecek. Bunlar henüz kullanıcı tarafından doğrulanmadı.
+**Kullanıcı doğrulaması:** 1 Aralık 2026: kullanıcı üç temel testin başarılı olduğunu bildirdi: Ahmet’e manuel masa atama ve Android’de görüntüleme, başka garsona devir ve geri atama, deneme garsonunu silerek otomatik masa dağıtımı. Açık sipariş/çağrı devri, geçmiş kayıtlar, silinen profilin erişimi ve son aktif garson koruması ayrı ayrı fiziksel olarak doğrulanmadı.
 
-**Sıradaki altyapı işi:** Firebase FCM v1 anahtarını Expo’ya bağlamak; Supabase push-dispatch, secret/Vault ve Cron kurulumunu tamamlamak. Sonrasında QR siparişi → mobil onay → mutfak → hazır bildirimi → servis ve arka plan/kapalı uygulamaya push akışı fiziksel telefonda doğrulanacak. Kamera bundan sonraki aşamadır.
+**Sıradaki iş:** Üstteki yeni paket regresyon testleri ve tam mobil uçtan uca doğrulama; FCM/Expo ve Supabase bildirimi kurulmuştur.
 
 **Git teslimi:** Kullanıcının 22 Kasım push talebi manuel atama/silme kaynaklarını, ileri migration’ı, testleri, yeni tasarım/uygulama planını ve güncel belgeleri `codex/qr-web-integration` dalında birlikte kapsar. Önceki Android commit’i `5aea8de`. Paketler ve yerel ayarlar Git dışında tutulur.
 
 **Bu güncellemenin kapsamı:** Manuel atama/silme, uygulanmış `202611220001_waiter_management.sql`, yeni ayrı Windows paketi ve test sonuçlarının kaydı. [Garson yönetimi planı](docs/superpowers/plans/2026-11-22-waiter-management.md) son değişikliği, [entegrasyon planı](docs/superpowers/plans/2026-11-12-qr-integration.md) önceki geçmişi içerir.
+
+## 1 Aralık — canlı push ve yerel QR güncellemesi
+
+1 Aralık 2026: Firebase FCM v1 anahtarı Expo’da `com.dekas.waiter` uygulamasına atandı; `push-dispatch` canlı `dekas-dev` projesine dağıtıldı, secret ve Vault kayıtları oluşturuldu, 10 saniyelik Cron (jobid 1) çalıştı ve HTTP 200 kullanıcı tarafından doğrulandı. Android bildirim cihazı etkin kaydedildi. Kullanıcı yeni sipariş, servise hazır, garson çağrısı ve uygulama kapalıyken push testlerinin tamamının çalıştığını bildirdi. Mobil onay/servis ve diğer ayrıntılı kontroller ayrıca doğrulanmayı bekler.
+
+Yerel QR testi sırasında Wi-Fi adresi 192.168.1.169’dan 192.168.1.107’ye değişmişti. Yeni kaynakta masaüstü QR açarken güncel özel IPv4 adresini seçer (Wi-Fi öncelikli), Next.js başlatılırken yerel özel IPv4 adreslerini izin listesine alır. Adres değişince web geliştirme sunucusunu yeniden başlatıp QR’ı tekrar açmak gerekir; eski basılı QR ve kalıcı HTTPS yayın bu çözümün kapsamı dışındadır. Fiziksel yeni paket testi bekler.
+
+1 Aralık 2026: Android Hesap ekranı bildirim durumu için `enabled`, `disabled`, `checking`, `error` ayrımı kaynakta eklendi. Android izni ve etkin cihaz kaydı doğrulanınca yeşil “✓ Bildirimler etkin” gösterilir; izin yoksa etkinleştirme, hata varsa tekrar deneme görünür. Profil/oturum değişimlerinde durum sıfırlanır ve eski kayıt yanıtı etkisiz kalır. 0.1.2 (versionCode 3) kaynak sürümü hazır, 81 test ve mobil tip kontrolü geçti. Asistan ortamında Gradle önbelleği erişimi engellendi; kullanıcı kendi PowerShell oturumunda derlemeyi başarıyla tamamladı. APK `release/Dekas-Garson-0.1.2.apk` (44.608.976 bayt), versionCode 3, paket adı `com.dekas.waiter`, önceki sürümle aynı test imzası doğrulandı. SHA256 `0CBD88CAAB12032E73FD006F1A68D8A63CE68B0DB3C68805D7271138DD5B3C9E`. 0.1.1 korunuyor; fiziksel ekran ve push regresyon testi bekliyor.
 
 ## Önceki aşamaların doğrulama kaydı — 20–21 Kasım 2026
 
@@ -184,3 +206,7 @@ Kaynaklar ilk kez 11 Kasım 2026 tarihinde incelendi; kurulum rehberindeki Supab
 ## Kaynak kodunun teslimi
 
 [ArminSalman/dekas](https://github.com/ArminSalman/dekas) private deposu oluşturuldu. İlk prototip `master` dalına `807cafd` commit'iyle Git üzerinden gönderildi. Windows paketi yerelde bulunur; derleme çıktıları ve bağımlılıklar kaynak deposuna dahil edilmedi.
+
+## 1 Aralık — onaylanan marka kimliği
+
+1 Aralık 2026: Kullanıcı turuncu d monogramı, servis kapağı ve onay işaretinden oluşan Dekas logosunu onayladı. Vektör ana simge `assets/brand/mark.svg`, Windows ICO ve web/Android türevleri eklendi; masaüstü giriş/kenar menüsü, QR müşteri ana sayfası/menü başlığı, favicon, Android giriş/profil/başlık ve launcher/adaptive/splash/bildirim simgeleri güncellendi. Android kaynak sürümü 0.1.3 (versionCode 4); native prebuild tamamlandı. Kullanıcı kendi PowerShell oturumunda derlemeyi başarıyla tamamladı; `release/Dekas-Garson-0.1.3.apk` (44.628.898 bayt), versionCode 4, `com.dekas.waiter` ve 0.1.2 ile aynı test imzası doğrulandı. SHA256 `E938EA24722F7A0B7B90A03D26D0EFFFA86B6B6207597AEAF2D77E338FB30CBA`. Fiziksel logo/bildirim durum ekranı ve push regresyon testi bekler. Windows logo test paketi `release/brand-20261201/Dekas-win32-x64/Dekas.exe` önceki Electron ikilileri ve yeni arşivle oluşturuldu; EXE içindeki ikon kaynakları doğrulandı, fiziksel açılış bekliyor. 81 test, masaüstü/web üretim derlemeleri ve mobil tip kontrolü geçti. Önceki EXE/APK korundu.

@@ -68,7 +68,9 @@ export default function ConnectedApp(){
   async function showQr(tableId:number){
     try{
       const token=data?.tables.find(t=>t.id===tableId)?.token;
-      const base=new URL(env.VITE_CUSTOMER_BASE_URL??'');
+      const network=(window as Window & {dekasNetwork?: {resolveCustomerBase:(value:string)=>Promise<string>}}).dekasNetwork;
+      const configured=env.VITE_CUSTOMER_BASE_URL??'';
+      const base=new URL(network?await network.resolveCustomerBase(configured):configured);
       if(!token||!['http:','https:'].includes(base.protocol)||base.username||base.password)throw new Error('Ayar dosyasında geçerli müşteri web adresi gerekli.');
       const url=new URL(`/t/${token}`,base).href;
       setQr({tableId,url,image:await QRCode.toDataURL(url,{width:280,margin:2})});
@@ -80,5 +82,5 @@ export default function ConnectedApp(){
   return <div className="remote-login"><form className="remote-card" onSubmit={async e=>{
     e.preventDefault();if(!client||busy)return;setBusy(true);setError('');
     try{const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;setPassword('');}catch{setError('Giriş yapılamadı. E-posta, parola ve bağlantıyı kontrol edin.');}finally{setBusy(false);}
-  }}><div className="brand">dekas</div><h1>{configError?'Bağlantı ayarları eksik':session?(accessDenied?'Restorana erişilemiyor':'Restoran yükleniyor'):'Restoranınıza giriş yapın'}</h1><p>Ortak siparişler ve mutfak ekranı</p>{(configError||error)&&<p role="alert" className="alert">{configError||error}</p>}{!configError&&loaded&&!session&&<><label>E-posta<input type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Parola<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button className="button primary full" disabled={busy}>{busy?'Giriş yapılıyor…':'Giriş yap'}</button></>}{!loaded&&<p>Oturum kontrol ediliyor…</p>}{session&&<><p>{accessDenied?'Bu hesabın restoran üyeliğini yöneticinizden kontrol etmesini isteyin.':'Bağlantı üç saniyede bir yeniden kontrol edilir.'}</p><button type="button" className="button secondary" onClick={logout}>Çıkış yap</button></>}<small>Hesabınızın restoran üyeliği Supabase üzerinden tanımlanmalıdır.</small></form></div>;
+  }}><div className="brand"><img className="dekas-brand-mark" src="./dekas-mark.svg" alt=""/><span>dekas</span></div><h1>{configError?'Bağlantı ayarları eksik':session?(accessDenied?'Restorana erişilemiyor':'Restoran yükleniyor'):'Restoranınıza giriş yapın'}</h1><p>Ortak siparişler ve mutfak ekranı</p>{(configError||error)&&<p role="alert" className="alert">{configError||error}</p>}{!configError&&loaded&&!session&&<><label>E-posta<input type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Parola<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button className="button primary full" disabled={busy}>{busy?'Giriş yapılıyor…':'Giriş yap'}</button></>}{!loaded&&<p>Oturum kontrol ediliyor…</p>}{session&&<><p>{accessDenied?'Bu hesabın restoran üyeliğini yöneticinizden kontrol etmesini isteyin.':'Bağlantı üç saniyede bir yeniden kontrol edilir.'}</p><button type="button" className="button secondary" onClick={logout}>Çıkış yap</button></>}<small>Hesabınızın restoran üyeliği Supabase üzerinden tanımlanmalıdır.</small></form></div>;
 }

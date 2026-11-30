@@ -5,6 +5,7 @@ import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import { rpc } from './api';
+import type { NotificationResult } from './notification-state';
 
 Notifications.setNotificationHandler({ handleNotification: async () => ({
   shouldPlaySound: true, shouldSetBadge: false, shouldShowBanner: true, shouldShowList: true,
@@ -30,8 +31,8 @@ async function unregisterInstallation() {
 export function disableNotifications(isCurrent = () => true) {
   return serializeDeviceWrite(async () => { if (isCurrent()) await unregisterInstallation(); });
 }
-export async function enableNotifications(restaurantId: string, requestPermission: boolean, isCurrent = () => true) {
-  if (Platform.OS !== 'android' || !Device.isDevice) return 'Push testi için fiziksel Android telefon gerekli.';
+export async function enableNotifications(restaurantId: string, requestPermission: boolean, isCurrent = () => true): Promise<NotificationResult> {
+  if (Platform.OS !== 'android' || !Device.isDevice) return { kind: 'error', message: 'Push testi için fiziksel Android telefon gerekli.' };
   await Notifications.setNotificationChannelAsync('tasks', {
     name: 'Siparişler ve çağrılar', importance: Notifications.AndroidImportance.HIGH,
     vibrationPattern: [0, 250, 150, 250], lightColor: '#EC6B32',
@@ -40,14 +41,16 @@ export async function enableNotifications(restaurantId: string, requestPermissio
   if (!permission.granted && requestPermission) permission = await Notifications.requestPermissionsAsync();
   if (!permission.granted) {
     await disableNotifications(isCurrent);
-    return 'Bildirim izni kapalı. Görevleri uygulamadan takip edebilirsiniz.';
+    return { kind: 'disabled', message: 'Bildirim izni kapalı. Görevleri uygulamadan takip edebilirsiniz.' };
   }
   const projectId = Constants.easConfig?.projectId ?? Constants.expoConfig?.extra?.eas?.projectId;
-  if (!projectId) return 'Push kurulumu için Expo proje kimliği gerekli.';
+  if (!projectId) return { kind: 'error', message: 'Push kurulumu için Expo proje kimliği gerekli.' };
   const token = await Notifications.getExpoPushTokenAsync({ projectId });
-  await serializeDeviceWrite(async () => {
+  const registered = await serializeDeviceWrite(async () => {
     const id = await installationId();
-    if (isCurrent()) await rpc('register_waiter_device', { p_restaurant: restaurantId, p_installation: id, p_token: token.data });
+    if (!isCurrent()) return false;
+    await rpc('register_waiter_device', { p_restaurant: restaurantId, p_installation: id, p_token: token.data });
+    return isCurrent();
   });
-  return 'Sipariş ve çağrı bildirimleri açık.';
+  return registered ? { kind: 'enabled', message: 'Sipariş ve çağrı bildirimleri açık.' } : { kind: 'disabled', message: 'Bildirim kaydı iptal edildi.' };
 }

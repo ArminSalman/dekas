@@ -1,6 +1,19 @@
 # Dekas — Supabase test ortamı kurulumu
 
-Güncelleme: 22 Kasım 2026. Bu rehber yeni bir geliştirme projesi içindir. Mevcut `dekas-dev` test projesinde migration/seed zaten uygulandı; başlangıç migration tekrar çalıştırılmamalı. QR menüsü ve masaüstü bağlantı kodu hazır. Bağlantı ayarı yoksa Windows uygulaması yerel demoda açılır; geçerli ayarlar sağlandığında personel girişi ister. Eksik ayar veya sunucu hatasında demoya dönmez. Gerçek Auth/API ile temel giriş, sipariş ve çağrı akışı doğrulandı. Fiziksel telefon denemesi kullanıcı tarafından onaylandı; kalan kontroller proje planında.
+## Güncel özet ve devam noktası
+
+**Duraklama noktası — 1 Aralık 2026:** Garson yönetiminin üç temel testi ve 0.1.1 ile dört gerçek push senaryosu kullanıcı tarafından başarıyla doğrulandı. FCM v1/Expo, Supabase Edge Function, secret/Vault ve Cron kurulu. Güncel Windows test paketi `release/brand-20261201/Dekas-win32-x64/Dekas.exe`; güncel Android test paketi `release/Dekas-Garson-0.1.3.apk`. Yeni paketlerde logo, otomatik LAN adresi ve bildirim durum göstergesi mevcut; fiziksel doğrulama henüz yapılmadı. 81 otomatik test, masaüstü/web üretim derlemeleri ve mobil tip kontrolü geçti. Paketler ve yerel gizli ayarlar Git dışında tutulur.
+
+**Sonraki oturumda:**
+
+- [ ] Yeni Windows paketini açıp giriş, logo ve otomatik QR adresini kontrol et; web sunucusunu yeniden başlatıp telefonda menüyü aç.
+- [ ] Android 0.1.3’ü eski sürümün üzerine kur; logo, açılış ekranı ve yeşil bildirim durumunu kontrol et. Yeni sipariş, hazır sipariş, çağrı ve kapalı uygulama push testlerini tekrar et.
+- [ ] QR → mobil onay → mutfak → hazır → mobil servis akışını, çağrı kapatmayı, bağlantı geri dönüşünü, izin değişimini ve profil/oturum değişimini doğrula. Garson devri/silme ayrıntılarını kontrol et.
+- [ ] Kalıcı HTTPS müşteri sitesi yayın ortamını seç; basılı QR kodlarının yerel IP’ye bağımlılığını kaldır. Sonrasında kamera aşamasına geç; saha/pilot test daha sonra.
+
+Aşağıdaki önceki tarihli kayıtlar tarihsel bağlamdır; güncel durum için bu özeti esas alın.
+
+Güncelleme: 1 Aralık 2026. Bu rehber yeni bir geliştirme projesi içindir. Mevcut `dekas-dev` test projesinde migration/seed zaten uygulandı; başlangıç migration tekrar çalıştırılmamalı. QR menüsü ve masaüstü bağlantı kodu hazır. Bağlantı ayarı yoksa Windows uygulaması yerel demoda açılır; geçerli ayarlar sağlandığında personel girişi ister. Eksik ayar veya sunucu hatasında demoya dönmez. Gerçek Auth/API ile temel giriş, sipariş ve çağrı akışı doğrulandı. Fiziksel telefon denemesi kullanıcı tarafından onaylandı; kalan kontroller proje planında.
 
 ## 1. Test projesini oluştur
 
@@ -132,7 +145,7 @@ Windows EXE içine bağlantı ayarları derleme anında girer. `.env.local` değ
 
 ## 7. Gerçek Supabase uçtan uca kontrol
 
-20–21 Kasım’da temel giriş, iki masada doğrudan/onaylı servis, çağrı, bağlantı geri dönüşü ve restoran erişim ayrımı doğrulandı. Aşağıdaki liste yeni kurulumlarda tekrar kullanılabilecek bir referanstır. 22 Kasım özelliklerinin fiziksel cihaz kontrolleri [kullanıcı kontrol listesinde](USER_CHECKLIST.md) ayrıca bekler.
+20–21 Kasım’da temel giriş, iki masada doğrudan/onaylı servis, çağrı, bağlantı geri dönüşü ve restoran erişim ayrımı doğrulandı. Aşağıdaki liste yeni kurulumlarda tekrar kullanılabilecek bir referanstır. 1 Aralık temel garson yönetimi testleri başarılı bildirildi; ayrıntılar [kullanıcı kontrol listesinde](USER_CHECKLIST.md).
 
 1. Masaüstünde test personeliyle giriş yap; doğru restoranın 12 masasını gör.
 2. Masa 1 QR bağlantısını telefonda aç. Telefon için `localhost` kendi telefonudur; ortak ağdaki bilgisayar adresi veya yayınlanmış HTTPS adresi gerekir. Web dağıtımı henüz seçilmedi.
@@ -173,4 +186,12 @@ Yeni fonksiyonlar personel oturumuyla manuel masa atama ve garson kaldırmayı s
 
 Kullanıcı fiziksel telefonda Ahmet hesabıyla giriş yaptı. Garson ve staff rolleri, atanmış görev erişimi ve mobil komutlar yeni migration’da tanımlıdır. Tam mobil uçtan uca testler sıradadır.
 
-Bir sonraki kurulum adımı FCM v1 anahtarını Expo'ya eklemek, ardından push-dispatch Edge Function, sunucu secret/Vault ve `mobile-schedule.sql` ile Cron işini hazırlamaktır. Ayrıntılar [mobil rehberde](mobile/README.md). Manuel atama/silmenin fiziksel Android kontrolü de bekliyor. 22 Kasım Git teslimi yeni Windows kaynaklarını, ileri migration’ı, testleri ve güncel belgeleri aynı özellik dalında kapsar. EXE/APK ve yerel ayarlar Git dışında tutulur.
+Bir sonraki kurulum adımı FCM v1 anahtarını Expo'ya eklemek, ardından push-dispatch Edge Function, sunucu secret/Vault ve `mobile-schedule.sql` ile Cron işini hazırlamaktır. Ayrıntılar [mobil rehberde](mobile/README.md). 1 Aralık 2026: kullanıcı üç temel testin başarılı olduğunu bildirdi: Ahmet’e manuel masa atama ve Android’de görüntüleme, başka garsona devir ve geri atama, deneme garsonunu silerek otomatik masa dağıtımı. Açık sipariş/çağrı devri, geçmiş kayıtlar, silinen profilin erişimi ve son aktif garson koruması ayrı ayrı fiziksel olarak doğrulanmadı. 22 Kasım Git teslimi yeni Windows kaynaklarını, ileri migration’ı, testleri ve güncel belgeleri aynı özellik dalında kapsar. EXE/APK ve yerel ayarlar Git dışında tutulur.
+
+## 1 Aralık — canlı push ve yerel QR güncellemesi
+
+1 Aralık 2026: Firebase FCM v1 anahtarı Expo’da `com.dekas.waiter` uygulamasına atandı; `push-dispatch` canlı `dekas-dev` projesine dağıtıldı, secret ve Vault kayıtları oluşturuldu, 10 saniyelik Cron (jobid 1) çalıştı ve HTTP 200 kullanıcı tarafından doğrulandı. Android bildirim cihazı etkin kaydedildi. Kullanıcı yeni sipariş, servise hazır, garson çağrısı ve uygulama kapalıyken push testlerinin tamamının çalıştığını bildirdi. Mobil onay/servis ve diğer ayrıntılı kontroller ayrıca doğrulanmayı bekler.
+
+Yerel QR testi sırasında Wi-Fi adresi 192.168.1.169’dan 192.168.1.107’ye değişmişti. Yeni kaynakta masaüstü QR açarken güncel özel IPv4 adresini seçer (Wi-Fi öncelikli), Next.js başlatılırken yerel özel IPv4 adreslerini izin listesine alır. Adres değişince web geliştirme sunucusunu yeniden başlatıp QR’ı tekrar açmak gerekir; eski basılı QR ve kalıcı HTTPS yayın bu çözümün kapsamı dışındadır. Fiziksel yeni paket testi bekler.
+
+1 Aralık 2026: Android Hesap ekranı bildirim durumu için `enabled`, `disabled`, `checking`, `error` ayrımı kaynakta eklendi. Android izni ve etkin cihaz kaydı doğrulanınca yeşil “✓ Bildirimler etkin” gösterilir; izin yoksa etkinleştirme, hata varsa tekrar deneme görünür. Profil/oturum değişimlerinde durum sıfırlanır ve eski kayıt yanıtı etkisiz kalır. 0.1.2 (versionCode 3) kaynak sürümü hazır, 81 test ve mobil tip kontrolü geçti. Asistan ortamında Gradle önbelleği erişimi engellendi; kullanıcı kendi PowerShell oturumunda derlemeyi başarıyla tamamladı. APK `release/Dekas-Garson-0.1.2.apk` (44.608.976 bayt), versionCode 3, paket adı `com.dekas.waiter`, önceki sürümle aynı test imzası doğrulandı. SHA256 `0CBD88CAAB12032E73FD006F1A68D8A63CE68B0DB3C68805D7271138DD5B3C9E`. 0.1.1 korunuyor; fiziksel ekran ve push regresyon testi bekliyor.
